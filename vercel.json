@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "name": "nadia-co-togo",
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/pages/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/pages/admin.html",
+      "permanent": true
+    },
+    {
+      "source": "/boutique",
+      "destination": "/pages/nadia_co_boutique.html",
+      "permanent": true
+    },
+    {
+      "source": "/traiteur",
+      "destination": "/pages/nadia_co_traiteur.html",
+      "permanent": true
+    },
+    {
+      "source": "/mode",
+      "destination": "/pages/nadia_co_mode.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/nadia_co_contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos",
+      "destination": "/pages/nadia_co_apropos.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit",
+      "destination": "/pages/nadia_co_produit.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "trailingSlash": false
+}

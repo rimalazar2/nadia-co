@@ -1,0 +1,14 @@
+{
+  "name": "nadia-co",
+  "version": "1.0.0",
+  "description": "Nadia & co — Saveurs artisanales & Élégance africaine",
+  "private": true,
+  "scripts": {
+    "start": "node dev-server.js",
+    "dev": "node dev-server.js",
+    "optimize": "node scripts/optimize-images.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
+}

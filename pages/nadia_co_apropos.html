@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>.material-icons{font-family:'Material Icons';font-weight:normal;font-style:normal;display:inline-block;line-height:1;text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;direction:ltr;font-size:inherit;vertical-align:middle;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}</style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>À propos — Nadia & co · Lomé, Togo</title>
+<!-- ═══ SEO ═══ -->
+<meta name="description" content="Découvrez l'histoire de Nadia & co, boutique et traiteur de prestige à Lomé, Togo. Passionnée par la gastronomie artisanale et la mode africaine.">
+<meta name="keywords" content="Nadia & co histoire, qui sommes-nous, boutique Lomé, traiteur Togo, mode africaine, artisanat togolais">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nadia-co.vercel.app/nadia_co_apropos.html">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nadia & co">
+<meta property="og:title" content="À propos — Nadia & co · Lomé, Togo">
+<meta property="og:description" content="L'histoire de Nadia & co : une passion double pour la gastronomie artisanale et l'élégance africaine.">
+<meta property="og:url" content="https://nadia-co.vercel.app/nadia_co_apropos.html">
+<meta property="og:locale" content="fr_TG">
+<meta property="og:image" content="https://nadia-co.vercel.app/og-image.jpg">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="À propos — Nadia & co · Lomé, Togo">
+<meta name="twitter:description" content="L'histoire de Nadia & co : gastronomie artisanale et mode africaine à Lomé.">
+<meta name="twitter:image" content="https://nadia-co.vercel.app/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;cursor:none}
+:root{--bx:#6B0F1A;--bxl:#8B1A28;--or:#C9943A;--orl:#E8B95A;--cr:#FAF6EF;--crd:#F0E8D8;--nr:#1A0A0D;--mt:#8B7355}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--nr);color:#fff;overflow-x:hidden}
+
+/* ═══ CURSOR CUSTOM ═══ */
+.cursor{position:fixed;width:10px;height:10px;background:var(--or);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(201,148,58,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease-out}
+.cursor.h{width:5px;height:5px}.cursor-ring.h{width:54px;height:54px;border-color:rgba(201,148,58,.9)}
+
+/* ═══ NAV STICKY ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 4rem;transition:all .5s cubic-bezier(.23,1,.32,1);flex-wrap:wrap;gap:.8rem}
+nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,148,58,.15);padding:1rem 4rem;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;color:#fff;letter-spacing:.05em}
+.logo span{color:var(--or)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.nav-links a.active,.nav-links a:hover{color:#fff}
+.nav-links a.active::after,.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);padding:.65rem 1.6rem;border-radius:2px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:none;font-family:'Jost',sans-serif;transition:all .3s;box-shadow:0 4px 20px rgba(201,148,58,.3)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,148,58,.5)}
+
+/* ═══ HERO VANTA BIRDS ═══ */
+#about-hero{width:100%;height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+#about-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(to top,var(--nr),transparent);z-index:2;pointer-events:none}
+#about-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,rgba(107,15,26,.4),transparent 60%);z-index:2;pointer-events:none}
+.hero-wrap{position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:0 5rem;padding-top:80px}
+.hero-kicker{font-size:.65rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.2rem;animation:fadeUp .8s .2s both}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;color:#fff;line-height:1;margin-bottom:1.5rem;animation:fadeUp .9s .35s both}
+.hero-h1 em{font-style:italic;background:linear-gradient(135deg,var(--or),var(--orl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.hero-quote{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.45);max-width:500px;line-height:1.7;animation:fadeUp .9s .5s both;border-left:2px solid rgba(201,148,58,.4);padding-left:1.5rem}
+/* Scroll hint */
+.scroll-hint{position:absolute;bottom:2.5rem;left:5rem;z-index:10;display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:fadeUp .9s 1s both}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,rgba(201,148,58,.8),transparent);animation:scrollPulse 2s infinite}
+.scroll-lbl{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,148,58,.45)}
+
+/* ═══ MARQUEE ═══ */
+.marquee-band{background:linear-gradient(135deg,var(--or),var(--orl));padding:.9rem 0;overflow:hidden}
+.mtrack{display:flex;white-space:nowrap;animation:marqueeScroll 22s linear infinite}
+.mi{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2.5rem;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--nr);flex-shrink:0}
+.msep{opacity:.4}
+
+/* ═══ PORTRAIT SECTION ═══ */
+.portrait-sec{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;overflow:hidden}
+.portrait-left{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1A0008,var(--bx),#2D0A00);overflow:hidden}
+.portrait-left::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9943A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+/* Anneaux orbitaux */
+.pr-ring1{position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(201,148,58,.15);top:50%;left:50%;transform:translate(-50%,-50%)}
+.pr-ring2{position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,148,58,.07);top:50%;left:50%;transform:translate(-50%,-50%)}
+.pr-ring3{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(201,148,58,.04);top:50%;left:50%;transform:translate(-50%,-50%)}
+.pr-emoji{font-size:11rem;filter:drop-shadow(0 40px 80px rgba(201,148,58,.3));animation:floatP 4s ease-in-out infinite;position:relative;z-index:2}
+@keyframes floatP{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+/* Floating badges orbitaux */
+.pb{position:absolute;background:rgba(26,10,13,.85);backdrop-filter:blur(12px);border:1px solid rgba(201,148,58,.2);border-radius:14px;padding:.8rem 1.2rem;white-space:nowrap;z-index:3}
+.pb1{top:20%;right:5%;animation:floatBadge 3.5s ease-in-out infinite}
+.pb2{bottom:22%;left:8%;animation:floatBadge 4s ease-in-out .8s infinite}
+.pb3{top:55%;right:2%;animation:floatBadge 3.2s ease-in-out .4s infinite}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pb-icon{font-size:1.1rem;margin-bottom:.2rem}
+.pb-val{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff;line-height:1}
+.pb-lbl{font-size:.6rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase}
+/* Portrait right — texte */
+.portrait-right{background:var(--cr);padding:7rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.p-tag{font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin-bottom:1rem}
+.p-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--bx);line-height:1.2;margin-bottom:1.5rem}
+.p-ttl em{font-style:italic}
+.p-body{font-size:.9rem;color:var(--mt);font-weight:300;line-height:2;margin-bottom:1.5rem;max-width:460px}
+.p-sign{font-family:'Cormorant Garamond',serif;font-size:2rem;font-style:italic;font-weight:600;color:var(--bx);margin-top:1rem}
+
+/* ═══ STATS BENTO ═══ */
+.stats-sec{background:var(--nr);padding:6rem 4rem;border-top:1px solid rgba(255,255,255,.04)}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat-card{border-radius:20px;padding:2.5rem;text-align:center;border:1px solid rgba(201,148,58,.1);transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);transform:scaleX(0);transition:transform .4s}
+.stat-card:hover::before{transform:scaleX(1)}
+.stat-card:hover{border-color:rgba(201,148,58,.35);background:rgba(201,148,58,.04);transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:var(--or);line-height:1;margin-bottom:.5rem}
+.stat-lbl{font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* ═══ SERVICES BENTO GRID ═══ */
+.services-sec{background:var(--nr);padding:6rem 4rem}
+.serv-inner{max-width:1200px;margin:0 auto}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:4rem}
+.serv-card{border-radius:20px;padding:2.5rem;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.serv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bx),var(--or));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.serv-card:hover::after{transform:scaleX(1)}
+.serv-card:hover{transform:translateY(-8px)}
+.sc-food{background:linear-gradient(135deg,rgba(107,15,26,.4),rgba(107,15,26,.15));border:1px solid rgba(201,148,58,.2)}
+.sc-food:hover{box-shadow:0 24px 48px rgba(107,15,26,.3);border-color:rgba(201,148,58,.4)}
+.sc-mode{background:linear-gradient(135deg,rgba(10,60,20,.4),rgba(10,60,20,.15));border:1px solid rgba(37,211,102,.15)}
+.sc-mode:hover{box-shadow:0 24px 48px rgba(10,60,20,.3);border-color:rgba(37,211,102,.3)}
+.sc-livr{background:linear-gradient(135deg,rgba(201,148,58,.15),rgba(201,148,58,.05));border:1px solid rgba(201,148,58,.25)}
+.sc-livr:hover{box-shadow:0 24px 48px rgba(201,148,58,.2);border-color:rgba(201,148,58,.45)}
+.sc-icon{font-size:2.5rem;margin-bottom:1.2rem;display:block;transition:transform .4s}
+.serv-card:hover .sc-icon{transform:scale(1.15) rotate(-5deg)}
+.sc-ttl{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.6rem}
+.sc-ttl em{font-style:italic;color:var(--orl)}
+.sc-desc{font-size:.8rem;color:rgba(255,255,255,.45);font-weight:300;line-height:1.8;margin-bottom:1.4rem}
+.sc-link{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--or);text-transform:uppercase;transition:opacity .3s;display:inline-block}
+.sc-link:hover{opacity:.7}
+
+/* ═══ TIMELINE INTERACTIVE ═══ */
+.tl-sec{background:var(--nr);padding:7rem 4rem;border-top:1px solid rgba(255,255,255,.04)}
+.tl-inner{max-width:900px;margin:0 auto}
+.tl-list{margin-top:4rem;position:relative}
+.tl-list::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--or) 10%,var(--or) 90%,transparent)}
+.tl-item{display:grid;grid-template-columns:60px 1fr;gap:2rem;margin-bottom:3.5rem;position:relative}
+.tl-dot-wrap{display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+.tl-circle{width:40px;height:40px;border-radius:50%;background:var(--nr);border:2px solid var(--or);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.85rem;font-weight:700;color:var(--or);flex-shrink:0;transition:all .4s;position:relative}
+.tl-item:hover .tl-circle{background:var(--or);color:var(--nr);box-shadow:0 0 0 6px rgba(201,148,58,.15)}
+.tl-content{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:1.8rem;transition:all .4s cubic-bezier(.23,1,.32,1)}
+.tl-item:hover .tl-content{border-color:rgba(201,148,58,.2);background:rgba(201,148,58,.04);transform:translateX(6px);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.tl-year{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:.5rem}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.tl-desc{font-size:.82rem;color:rgba(255,255,255,.4);font-weight:300;line-height:1.8}
+.tl-emoji{font-size:1.5rem;float:right;margin-left:1rem;filter:drop-shadow(0 4px 12px rgba(201,148,58,.3))}
+
+/* ═══ VALEURS ═══ */
+.val-sec{background:var(--cr);padding:7rem 4rem}
+.val-inner{max-width:1200px;margin:0 auto}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:4rem}
+.val-card{background:#fff;border-radius:20px;padding:2.5rem;border:1px solid rgba(201,148,58,.1);transition:all .45s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.val-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bx),var(--or));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.val-card:hover::before{transform:scaleX(1)}
+.val-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(107,15,26,.1);border-color:rgba(201,148,58,.3)}
+.val-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block;transition:transform .4s}
+.val-card:hover .val-icon{transform:scale(1.15) rotate(-5deg)}
+.val-num-bg{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:rgba(107,15,26,.05);position:absolute;top:.5rem;right:1rem;line-height:1;pointer-events:none}
+.val-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--bx);margin-bottom:.6rem}
+.val-title em{font-style:italic}
+.val-desc{font-size:.82rem;color:var(--mt);font-weight:300;line-height:1.85}
+
+/* ═══ TÉMOIGNAGES ═══ */
+.testi-sec{background:var(--nr);padding:7rem 4rem;position:relative;overflow:hidden}
+.testi-sec::before{content:'"';position:absolute;top:-6rem;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:28rem;font-weight:700;color:rgba(201,148,58,.03);line-height:1;pointer-events:none}
+.testi-inner{max-width:1100px;margin:0 auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.t-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:2rem;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.t-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);transform:scaleX(0);transition:transform .4s}
+.t-card:hover::before{transform:scaleX(1)}
+.t-card:hover{border-color:rgba(201,148,58,.2);background:rgba(201,148,58,.04);transform:translateY(-5px);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.t-quote-mark{color:var(--or);font-size:2rem;opacity:.35;margin-bottom:.8rem;line-height:1;font-family:'Cormorant Garamond',serif}
+.t-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:1.5rem}
+.t-author{display:flex;align-items:center;gap:.8rem}
+.t-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:600;color:#fff;flex-shrink:0}
+.t-name{font-weight:600;font-size:.82rem;color:#fff}
+.t-role{font-size:.7rem;color:rgba(255,255,255,.3);font-weight:300}
+.t-stars{color:var(--or);font-size:.8rem;margin-left:auto}
+
+/* ═══ CTA ═══ */
+.cta-sec{background:linear-gradient(135deg,var(--bx),#3D0008,var(--bx));padding:8rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9943A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.cta-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:#fff;margin-bottom:1rem;position:relative}
+.cta-ttl em{font-style:italic;color:var(--orl)}
+.cta-sub{font-size:.9rem;color:rgba(255,255,255,.42);margin-bottom:2.5rem;position:relative}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.cb-p{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);padding:1.1rem 2.5rem;border:none;border-radius:2px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-family:'Jost',sans-serif;transition:all .4s;box-shadow:0 8px 32px rgba(201,148,58,.4)}
+.cb-p:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(201,148,58,.6)}
+.cb-o{background:transparent;color:#fff;padding:1.1rem 2.5rem;border:1px solid rgba(255,255,255,.2);border-radius:2px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-family:'Jost',sans-serif;transition:all .4s}
+.cb-o:hover{border-color:var(--or);color:var(--or)}
+
+/* ═══ FOOTER ═══ */
+footer{background:#0D0508;padding:5rem 4rem 2.5rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto 3rem}
+.fb{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--or);margin-bottom:.8rem}
+.fb span{color:#fff}
+.fd{font-size:.8rem;color:rgba(255,255,255,.3);font-weight:300;line-height:1.9;max-width:260px;margin-bottom:1.5rem}
+.fsoc{display:flex;gap:.6rem}
+.fsc{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,148,58,.22);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:rgba(201,148,58,.55);transition:all .3s}
+.fsc:hover{background:var(--or);border-color:var(--or);color:var(--nr)}
+.fh{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:1.4rem}
+.fl{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fl a{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s}
+.fl a:hover{color:var(--or)}
+.f-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:2rem;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.72rem;color:rgba(255,255,255,.18)}
+
+/* ═══ TOAST ═══ */
+#toast{position:fixed;bottom:7rem;right:2.5rem;z-index:999;background:rgba(26,10,13,.96);backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.25);border-radius:14px;padding:1rem 1.5rem;font-size:.82rem;font-weight:500;color:#fff;transform:translateY(120px) scale(.95);opacity:0;transition:all .45s cubic-bezier(.23,1,.32,1);max-width:320px;display:flex;align-items:center;gap:.9rem;pointer-events:none}
+#toast.show{transform:translateY(0) scale(1);opacity:1}
+.t-ic{width:36px;height:36px;border-radius:10px;background:rgba(201,148,58,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+@keyframes scrollPulse{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal{opacity:0;transform:translateY(36px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.88);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+.hamburger{display:none;cursor:pointer;width:28px;height:20px;position:relative;z-index:601;background:none;border:none;padding:0;flex-direction:column;justify-content:space-between}
+.hamburger span{display:block;width:100%;height:2px;background:var(--or);border-radius:2px;transition:all .3s cubic-bezier(.23,1,.32,1);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.hamburger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,10,13,.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.23,1,.32,1)}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,5vw,2rem);font-weight:300;color:#fff;text-decoration:none;transition:color .3s;letter-spacing:.05em}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--or)}
+.mobile-menu .nav-cta-m{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);padding:.85rem 2.2rem;border:none;border-radius:2px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:'Jost',sans-serif;margin-top:.5rem;transition:all .3s;cursor:pointer}
+.mobile-menu .nav-cta-m:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,148,58,.5)}
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){.portrait-sec{grid-template-columns:1fr}.portrait-left{min-height:500px}.portrait-right{padding:5rem 3rem}.stats-inner{grid-template-columns:repeat(2,1fr)}.val-grid{grid-template-columns:repeat(2,1fr)}.testi-grid{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.serv-grid{grid-template-columns:1fr}}
+@media(max-width:800px){nav{padding:1rem 1.5rem}.hamburger{display:flex}.nav-links{display:none}.tl-sec,.val-sec,.testi-sec,.cta-sec,.stats-sec,.services-sec{padding:4rem 1.5rem}.val-grid{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}.hero-wrap{padding:0 1.5rem;padding-top:100px}.pb1,.pb2,.pb3{display:none}}
+@media(max-width:500px){.stats-inner{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.cta-btns{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- ═══ CURSOR ═══ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <button class="hamburger" id="hamburger" aria-label="Menu de navigation"><span></span><span></span><span></span></button>
+  <div class="logo">Nadia <span>&</span> co</div>
+  <ul class="nav-links">
+    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+    <li><a href="nadia_co_boutique.html" data-i18n="nav.boutique">Boutique</a></li>
+    <li><a href="nadia_co_traiteur.html" data-i18n="nav.traiteur">Traiteur</a></li>
+    <li><a href="nadia_co_mode.html" data-i18n="nav.mode">Mode</a></li>
+    <li><a href="nadia_co_apropos.html" class="active" data-i18n="nav.apropos">À propos</a></li>
+    <li><a href="nadia_co_contact.html" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.location='nadia_co_boutique.html'">Boutique</button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="nadia_co_boutique.html">Boutique</a>
+  <a href="nadia_co_traiteur.html">Traiteur</a>
+  <a href="nadia_co_mode.html">Mode</a>
+  <a href="nadia_co_blog.html">Blog</a><a href="nadia_co_apropos.html" class="active">À propos</a>
+  <a href="nadia_co_contact.html">Contact</a>
+  <button class="nav-cta-m" onclick="window.location='nadia_co_boutique.html'">Boutique</button>
+</div>
+
+<!-- ═══ HERO VANTA BIRDS ═══ -->
+<section id="about-hero">
+  <div class="hero-wrap">
+    <div class="hero-kicker" data-i18n="about.kicker">Notre histoire · Nos valeurs · Notre passion</div>
+    <h1 class="hero-h1" data-i18n="about.title1">Nadia & co<em data-i18n="about.title2">au-delà<br>du commerce</em></h1>
+    <div class="hero-quote" data-i18n="about.quote">"Ce que nous faisons est une extension de nous-mêmes — chaque plat, chaque tissu, chaque accessoire porte notre cœur."<br><br>— Garba Nadia, Fondatrice</div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-lbl" data-i18n="float.decouvrir">Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-band">
+  <div class="mtrack">
+    <span class="mi">Notre histoire <span class="msep">✦</span></span>
+    <span class="mi">Artisanat togolais <span class="msep">✦</span></span>
+    <span class="mi">Passion & authenticité <span class="msep">✦</span></span>
+    <span class="mi">Lomé, Togo <span class="msep">✦</span></span>
+    <span class="mi">Mode africaine <span class="msep">✦</span></span>
+    <span class="mi">Gastronomie artisanale <span class="msep">✦</span></span>
+    <span class="mi">Fait avec amour <span class="msep">✦</span></span>
+    <span class="mi">Notre histoire <span class="msep">✦</span></span>
+    <span class="mi">Artisanat togolais <span class="msep">✦</span></span>
+    <span class="mi">Passion & authenticité <span class="msep">✦</span></span>
+    <span class="mi">Lomé, Togo <span class="msep">✦</span></span>
+    <span class="mi">Mode africaine <span class="msep">✦</span></span>
+    <span class="mi">Gastronomie artisanale <span class="msep">✦</span></span>
+    <span class="mi">Fait avec amour <span class="msep">✦</span></span>
+  </div>
+</div>
+
+<!-- ═══ PORTRAIT ═══ -->
+<section class="portrait-sec">
+  <div class="portrait-left reveal-left">
+    <div class="pr-ring1"></div>
+    <div class="pr-ring2"></div>
+    <div class="pr-ring3"></div>
+    <div class="pr-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="width:11rem;height:11rem;color:rgba(201,148,58,.5)"><path d="M6 13.87V18h12v-4.13M6 13.87A4 4 0 018 6.26V3h8v3.26a4 4 0 012 7.61M6 13.87v-1.5m12 1.5v-1.5"/></svg></div>
+    <!-- Floating badges orbitaux -->
+    <div class="pb pb1">
+      <div class="pb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem;color:var(--or)"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="pb-val">500+</div>
+      <div class="pb-lbl" data-i18n="about.clients">Clients satisfaits</div>
+    </div>
+    <div class="pb pb2">
+      
+      <div class="pb-val">100%</div>
+      <div class="pb-lbl" data-i18n="misc.passion">Passion & amour</div>
+    </div>
+    <div class="pb pb3">
+      
+      <div class="pb-val">Lomé</div>
+      <div class="pb-lbl" data-i18n="misc.togolaise">Togolaise de cœur</div>
+    </div>
+  </div>
+  <div class="portrait-right reveal-right">
+    <div class="p-tag" data-i18n="about.tag">La fondatrice</div>
+    <h2 class="p-ttl" data-i18n="about.name">Garba Nadia,<br><em data-i18n="about.name2">une femme, une vision</em></h2>
+    <p class="p-body" data-i18n="about.body1">Née à Lomé, Nadia a grandi dans une famille où la cuisine et l'élégance n'étaient pas séparées — la table était toujours belle, les tenues toujours soignées. Cette double passion l'a naturellement conduite à créer Nadia & co.</p>
+    <p class="p-body" data-i18n="about.body2">Un espace où la gastronomie artisanale rencontre la mode africaine de prestige. Chaque amuse-bouche préparé, chaque pagne sélectionné, chaque accessoire proposé porte cette conviction profonde : le quotidien mérite d'être vécu avec raffinement et authenticité.</p>
+    <p class="p-body" data-i18n="about.body3">Aujourd'hui, Nadia & co est devenue une référence à Lomé — mais surtout, une famille pour ses clients qui reviennent non pas par habitude, mais par amour.</p>
+    <div class="p-sign" data-i18n="about.sign">— Garba Nadia</div>
+  </div>
+</section>
+
+<!-- ═══ STATS BENTO ═══ -->
+<section class="stats-sec">
+  <div class="stats-inner reveal">
+    <div class="stat-card d1">
+      <div class="stat-num" data-target="500" data-suffix="+">0</div>
+      <div class="stat-lbl" data-i18n="about.clients">Clients satisfaits</div>
+    </div>
+    <div class="stat-card d2">
+      <div class="stat-num" data-target="4" data-suffix="">0</div>
+      <div class="stat-lbl" data-i18n="about.produits">Univers produits</div>
+    </div>
+    <div class="stat-card d3">
+      <div class="stat-num" data-target="48" data-suffix="h">0</div>
+      <div class="stat-lbl" data-i18n="about.delai">Délai livraison max</div>
+    </div>
+    <div class="stat-card d4">
+      <div class="stat-num" data-target="100" data-suffix="%">0</div>
+      <div class="stat-lbl" data-i18n="about.maison">Fait maison</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services-sec">
+  <div class="serv-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin-bottom:.7rem" data-i18n="about.services">Nos services</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:300;color:#fff;line-height:1.2" data-i18n="about.servicet">Tout ce que nous <em style="font-style:italic;color:var(--orl)" data-i18n="about.servicet2">faisons pour vous</em></div>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card sc-food reveal d1">
+        <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
+        <div class="sc-ttl" data-i18n="about.serv1t">Traiteur <em data-i18n="about.serv1t2">d'exception</em></div>
+        <p class="sc-desc" data-i18n="about.serv1d">Amuse-bouches, canapés, verrines — préparés le jour J avec des ingrédients frais. Parfait pour mariages, baptêmes, événements professionnels et réceptions privées.</p>
+        <span class="sc-link" onclick="window.location='nadia_co_traiteur.html'" data-i18n="about.serv1l">Voir nos menus</span>
+      </div>
+      <div class="serv-card sc-mode reveal d2">
+        <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
+        <div class="sc-ttl" data-i18n="about.serv2t">Mode <em data-i18n="about.serv2t2">authentique</em></div>
+        <p class="sc-desc" data-i18n="about.serv2d">Chaussures artisanales, pagnes Bazin, foulards bogolan et accessoires de prestige. Chaque pièce célèbre l'élégance africaine contemporaine.</p>
+        <span class="sc-link" onclick="window.location='nadia_co_mode.html'" data-i18n="about.serv2l">Explorer la mode</span>
+      </div>
+      <div class="serv-card sc-livr reveal d3">
+
+        <div class="sc-ttl" data-i18n="about.serv3t">Livraison <em data-i18n="about.serv3t2">rapide</em></div>
+        <p class="sc-desc" data-i18n="about.serv3d">Commandez aujourd'hui, recevez sous 48h à Lomé. Nadia gère personnellement chaque livraison pour garantir la perfection jusqu'à votre porte.</p>
+        <span class="sc-link" onclick="window.location='nadia_co_boutique.html'" data-i18n="about.serv3l">Commander</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="tl-sec">
+  <div class="tl-inner">
+    <div class="reveal">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin-bottom:.7rem" data-i18n="about.parcours">Notre parcours</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;color:#fff;line-height:1.2" data-i18n="about.parcourst">Une histoire qui <em style="font-style:italic;color:var(--orl)" data-i18n="about.parcourst2">grandit</em></div>
+    </div>
+    <div class="tl-list" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ═══ VALEURS ═══ -->
+<section class="val-sec">
+  <div class="val-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin-bottom:.7rem" data-i18n="about.valeurs">Nos valeurs</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;color:var(--bx);line-height:1.2" data-i18n="about.valeurst">Ce qui nous <em style="font-style:italic" data-i18n="about.valeurst2">anime</em> <span data-i18n="about.valeurstd">chaque jour</span></div>
+    </div>
+    <div class="val-grid" id="values"></div>
+  </div>
+</section>
+
+<!-- ═══ TÉMOIGNAGES ═══ -->
+<section class="testi-sec">
+  <div class="testi-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(201,148,58,.7);margin-bottom:.7rem" data-i18n="about.temoignages">Ils parlent de nous</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:300;color:var(--orl);line-height:1.2" data-i18n="about.temoignagest">La parole de nos <em style="font-style:italic" data-i18n="about.temoignagest2">clients</em></div>
+    </div>
+    <div class="testi-grid reveal" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-sec reveal">
+  <div class="cta-ttl" data-i18n="about.ctattl">Rejoignez la famille<br><em data-i18n="about.ctattl2">Nadia & co</em></div>
+  <p class="cta-sub" data-i18n="about.ctasub">Des centaines de clients nous font confiance. Votre tour ?</p>
+  <div class="cta-btns">
+    <button class="cb-p" onclick="window.location='nadia_co_boutique.html'" data-i18n="about.ctabtn1">Découvrir la boutique</button>
+    <button class="cb-o" onclick="window.location='nadia_co_contact.html'" data-i18n="about.ctabtn2">Nous contacter</button>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="newsletter-sec" id="newsletter">
+  <div class="nl-inner reveal">
+    <div class="nl-card">
+      <div class="nl-glow"></div>      <div class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.8rem;height:2.8rem;color:var(--or)"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+      <div class="nl-label" data-i18n="nl.label">Newsletter</div>
+      <div class="nl-title" data-i18n="nl.title">Restez <em data-i18n="nl.title2">inspiré(e)</em></div>
+      <p class="nl-desc" data-i18n="nl.desc">Soyez la première à découvrir nos nouvelles collections, menus traiteur exclusifs et offres spéciales.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" id="nl-email" aria-label="Adresse email" placeholder="votre@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')subscribeNewsletter()"/>
+        <button class="nl-btn" id="nl-btn" onclick="subscribeNewsletter()">S'abonner</button>
+      </div>
+      <div class="nl-footer"><span class="nl-count" id="nl-count">0</span> <span data-i18n="nl.subscribers">abonnés</span> · <span class="nl-guarantee"><span data-i18n="nl.guarantee">1 email/semaine max</span></span></div>
+    </div>
+  </div>
+</section>
+<style>
+.newsletter-sec{background:var(--nr);padding:6rem 4rem;position:relative;overflow:hidden;border-top:1px solid rgba(201,148,58,.08)}
+.newsletter-sec::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,15,26,.15),transparent 70%);pointer-events:none}
+.newsletter-sec::after{content:'';position:absolute;bottom:-150px;left:-150px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,148,58,.08),transparent 70%);pointer-events:none}
+.nl-inner{max-width:700px;margin:0 auto;position:relative;z-index:2}
+.nl-card{background:linear-gradient(160deg,rgba(26,10,13,.6),rgba(20,8,12,.8));backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.15);border-radius:28px;padding:4rem 3.5rem;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.nl-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,148,58,.08),transparent 65%);pointer-events:none}
+.nl-icon{font-size:2.8rem;margin-bottom:1rem;display:block;animation:pulse 2.5s infinite}
+.nl-label{font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or);margin-bottom:.6rem}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:#fff;line-height:1.2;margin-bottom:.8rem}
+.nl-title em{font-style:italic;background:linear-gradient(135deg,var(--or),var(--orl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nl-desc{font-size:.82rem;color:rgba(255,255,255,.4);font-weight:300;line-height:1.85;max-width:460px;margin:0 auto 2rem}
+.nl-form{display:flex;gap:.5rem;max-width:460px;margin:0 auto}
+.nl-input{flex:1;background:rgba(255,255,255,.04);border:1.5px solid rgba(201,148,58,.2);border-radius:12px;padding:.95rem 1.3rem;font-family:'Jost',sans-serif;font-size:.88rem;color:#fff;outline:none;transition:all .3s}
+.nl-input:focus{border-color:var(--or);background:rgba(201,148,58,.04);box-shadow:0 0 0 3px rgba(201,148,58,.06)}
+.nl-input::placeholder{color:rgba(255,255,255,.2)}
+.nl-input.error{border-color:#ff5252;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.nl-btn{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);border:none;padding:.95rem 2rem;border-radius:12px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'Jost',sans-serif;cursor:none;transition:all .35s;white-space:nowrap;box-shadow:0 4px 16px rgba(201,148,58,.3)}
+.nl-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.nl-btn:hover::before{transform:translateX(100%)}
+.nl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,148,58,.5)}
+.nl-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.nl-btn.done{background:rgba(10,120,50,.7);color:rgba(37,211,102,.9)}
+.nl-footer{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.2rem;font-size:.72rem;color:rgba(255,255,255,.25)}
+.nl-count{font-weight:700;color:var(--or);font-size:.9rem}
+.nl-guarantee{color:rgba(255,255,255,.18)}
+@media(max-width:800px){.newsletter-sec{padding:4rem 1.5rem}.nl-card{padding:3rem 1.8rem}.nl-form{flex-direction:column}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="shared.js"></script>
+<script>
+const NL_KEY='nadia_newsletter';
+function getSubscribers(){try{return JSON.parse(localStorage.getItem(NL_KEY))||[]}catch(e){return[]}}
+function saveSubs(s){localStorage.setItem(NL_KEY,JSON.stringify(s));const e=document.getElementById('nl-count');if(e)e.textContent=s.length}
+function subscribeNewsletter(){
+  const inp=document.getElementById('nl-email');const email=inp.value.trim().toLowerCase();const btn=document.getElementById('nl-btn');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){inp.classList.add('error');showToast('Email invalide');setTimeout(()=>inp.classList.remove('error'),500);return}
+  let subs=getSubscribers();
+  if(subs.find(s=>s.email===email)){inp.classList.add('error');showToast('Déjà abonné(e)');setTimeout(()=>inp.classList.remove('error'),500);return}
+  subs.push({email,date:new Date().toISOString().split('T')[0]});
+  saveSubs(subs);btn.textContent='✓ Abonné !';btn.classList.add('done');btn.disabled=true;
+  showToast('Merci ! Vous êtes abonné(e)');inp.value='';
+  setTimeout(()=>{btn.textContent="S'abonner";btn.classList.remove('done');btn.disabled=false},3000);
+}
+document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('nl-count');if(e)e.textContent=getSubscribers().length});
+</script>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="fb">Nadia <span>&</span> co</div>
+      <p class="fd" data-i18n="footer.desc">Votre référence togolaise pour les saveurs artisanales et la mode de prestige. Fait avec amour à Lomé.</p>
+      <div class="fsoc"><a href="https://facebook.com/" class="fsc" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://instagram.com/" class="fsc" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></a><a href="https://wa.me/22893286083" class="fsc" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a><a href="https://tiktok.com/" class="fsc" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a></div>
+    </div>
+    <div>
+      <div class="fh" data-i18n="footer.navigation">Navigation</div>
+      <ul class="fl">
+        <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+        <li><a href="nadia_co_boutique.html" data-i18n="nav.boutique">Boutique</a></li>
+        <li><a href="nadia_co_traiteur.html" data-i18n="nav.traiteur">Traiteur</a></li>
+        <li><a href="nadia_co_mode.html" data-i18n="nav.mode">Mode</a></li>
+        <li><a href="nadia_co_contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fh" data-i18n="footer.contact">Contact</div>
+      <ul class="fl">
+        <li><a href="tel:+22893286083">+228 93 28 60 83</a></li>
+        <li><a href="mailto:garbanadia09@gmail.com">garbanadia09@gmail.com</a></li>
+        <li><a href="nadia_co_contact.html" data-i18n="misc.lome">Lomé, Togo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span data-i18n="footer.copyright">© 2026 Nadia & co — Tous droits réservés</span>
+    <span style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="mentions_legales.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">Mentions légales</a>
+      <a href="politique_confidentialite.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">Confidentialité</a>
+      <a href="cgv.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">CGV</a>
+    </span>
+    <span><span data-i18n="footer.made">Fait avec amour à Lomé</span> · <a href="admin.html" style="color:rgba(255,255,255,.12);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.12)'"></a></span>
+  </div>
+</footer>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast"><div class="t-ic" id="t-ic"></div><span id="t-msg"></span></div>
+
+<!-- ═══ WHATSAPP SVG OFFICIEL + ROTATION 3D ═══ -->
+<div id="wa-universal" style="position:fixed;bottom:2rem;left:2rem;z-index:9000">
+  <div id="wa-tip" style="position:absolute;bottom:74px;left:50%;transform:translateX(-50%) translateY(0);background:rgba(18,8,10,.96);backdrop-filter:blur(16px);border:1px solid rgba(37,211,102,.3);border-radius:12px;padding:.6rem 1.2rem;font-size:.72rem;color:rgba(37,211,102,.95);font-family:'Jost',sans-serif;font-weight:600;white-space:nowrap;opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)" data-i18n="wa.tip">Commandez via WhatsApp</div>
+</div>
+<style>
+@keyframes waSpin{0%{transform:perspective(400px) rotateY(0deg)}25%{transform:perspective(400px) rotateY(25deg) scale(1.04)}50%{transform:perspective(400px) rotateY(0deg)}75%{transform:perspective(400px) rotateY(-25deg) scale(1.04)}100%{transform:perspective(400px) rotateY(0deg)}}
+@keyframes waSpinFull{from{transform:perspective(400px) rotateY(0deg) scale(1.08)}to{transform:perspective(400px) rotateY(360deg) scale(1.08)}}
+#wa-btn:hover{animation:waSpinFull .9s linear infinite!important;filter:drop-shadow(0 10px 28px rgba(37,211,102,.8))!important}
+</style>
+
+<script>
+// ═══ CURSOR ═══
+const cursor=document.getElementById('cursor'),cring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function aC(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(aC)})();
+document.querySelectorAll('button,a,.val-card,.t-card,.tl-item,.stat-card,.serv-card,.pb,.fsc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('h');cring.classList.add('h')});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('h');cring.classList.remove('h')});
+});
+
+// ═══ VANTA BIRDS ═══
+VANTA.BIRDS({
+  el:'#about-hero',mouseControls:true,touchControls:true,gyroControls:false,
+  minHeight:200,minWidth:200,scale:1,scaleMobile:1,
+  backgroundColor:0x0d0208,color1:0x6b0f1a,color2:0xc9943a,
+  colorMode:'variance',birdSize:1.2,wingSpan:20,speedLimit:5,
+  separation:50,alignment:50,cohesion:50,quantity:3
+});
+
+// ═══ NAV STICKY ═══
+document.getElementById('hamburger')?.addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobile-menu').classList.toggle('open');});
+document.querySelectorAll('.mobile-menu a')?.forEach(function(a){a.addEventListener('click',function(){document.getElementById('hamburger')?.classList.remove('open');document.getElementById('mobile-menu')?.classList.remove('open');});});
+window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('sc',window.scrollY>60));
+
+// ═══ TIMELINE (traduisible) ═══
+function renderTimeline(){
+  const TL=[
+    {y:'2021',t:getText('tl.0.t'),d:getText('tl.0.d'),e:'eco'},
+    {y:'2022',t:getText('tl.1.t'),d:getText('tl.1.d'),e:'home'},
+    {y:'2023',t:getText('tl.2.t'),d:getText('tl.2.d'),e:'checkroom'},
+    {y:'2024',t:getText('tl.3.t'),d:getText('tl.3.d'),e:'celebration'},
+    {y:'2025',t:getText('tl.4.t'),d:getText('tl.4.d')},
+    {y:'2026',t:getText('tl.5.t'),d:getText('tl.5.d'),e:'star'},
+  ];
+  document.getElementById('timeline').innerHTML=TL.map((t,i)=>`
+  <div class="tl-item reveal" style="transition-delay:${i*.1}s">
+    <div class="tl-dot-wrap"><div class="tl-circle">${String(i+1).padStart(2,'0')}</div></div>
+    <div class="tl-content">
+      <div class="tl-emoji"><span class="material-icons">${t.e}</span></div>
+      <div class="tl-year">${t.y}</div>
+      <div class="tl-title">${t.t}</div>
+      <div class="tl-desc">${t.d}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ═══ VALEURS (traduisible) ═══
+function renderValues(){
+  const VALS=[
+    {i:'',n:'01',t:getText('val.0.t'),d:getText('val.0.d')},
+    {i:'',n:'02',t:getText('val.1.t'),d:getText('val.1.d')},
+    {i:'handshake',n:'03',t:getText('val.2.t'),d:getText('val.2.d')},
+    {i:'auto_awesome',n:'04',t:getText('val.3.t'),d:getText('val.3.d')},
+    {i:'eco',n:'05',t:getText('val.4.t'),d:getText('val.4.d')},
+    {i:'track_changes',n:'06',t:getText('val.5.t'),d:getText('val.5.d')},
+  ];
+  document.getElementById('values').innerHTML=VALS.map((v,i)=>`
+  <div class="val-card reveal" style="transition-delay:${i*.1}s">
+    <div class="val-num-bg">${v.n}</div>
+    <span class="val-icon">${v.i ? '<span class="material-icons">' + v.i + '</span>' : ''}</span>
+    <div class="val-title">${v.t}</div>
+    <p class="val-desc">${v.d}</p>
+  </div>`).join('');
+}
+
+// ═══ TÉMOIGNAGES (traduisible) ═══
+function renderTestimonials(){
+  const TESTIS=[
+    {q:getText('testi.0.q'),n:getText('testi.0.n'),r:getText('testi.0.r'),i:'AK',s:'★★★★★',bg:'linear-gradient(135deg,var(--bx),var(--or))'},
+    {q:getText('testi.1.q'),n:getText('testi.1.n'),r:getText('testi.1.r'),i:'FM',s:'★★★★★',bg:'linear-gradient(135deg,#0A3D6B,#1A6B8B)'},
+    {q:getText('testi.2.q'),n:getText('testi.2.n'),r:getText('testi.2.r'),i:'KD',s:'★★★★★',bg:'linear-gradient(135deg,#3D0A6B,#6B1A8B)'},
+  ];
+  document.getElementById('testi-grid').innerHTML=TESTIS.map((t,i)=>`
+  <div class="t-card reveal" style="transition-delay:${i*.15}s">
+    <div class="t-quote-mark">"</div>
+    <div class="t-text">${t.q}</div>
+    <div class="t-author">
+      <div class="t-avatar" style="background:${t.bg}">${t.i}</div>
+      <div><div class="t-name">${t.n}</div><div class="t-role">${t.r}</div></div>
+      <div class="t-stars">${t.s}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ═══ Initialisation + RefreshLang ═══
+renderTimeline(); renderValues(); renderTestimonials();
+window.refreshLang = function(){ renderTimeline(); renderValues(); renderTestimonials(); };
+
+// ═══ SCROLL REVEAL + COUNTER ANIMÉ ═══
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Counter animé pour les stats
+      e.target.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+        const target=+el.dataset.target;
+        const suffix=el.dataset.suffix||'';
+        let current=0;
+        const step=target/60;
+        const timer=setInterval(()=>{
+          current=Math.min(current+step,target);
+          el.textContent=Math.round(current)+suffix;
+          if(current>=target)clearInterval(timer);
+        },16);
+      });
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>revObs.observe(el));
+
+// ═══ TOAST ═══
+let _tt;
+function showToast(msg,icon='✓'){
+  clearTimeout(_tt);
+  document.getElementById('t-msg').textContent=msg;
+  document.getElementById('t-ic').innerHTML=icon?'<span class="material-icons">'+icon+'</span>':'';
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  _tt=setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>

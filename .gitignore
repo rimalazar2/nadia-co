@@ -1,0 +1,16 @@
+# ── Dépendances ──
+node_modules/
+
+# ── Images optimisées (régénérées via : npm run optimize) ──
+images-thumb/
+images-webp/
+
+# ── Logs ──
+*.log
+npm-debug.log*
+
+# ── OS / Éditeurs ──
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

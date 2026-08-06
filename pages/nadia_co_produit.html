@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>.material-icons{font-family:'Material Icons';font-weight:normal;font-style:normal;display:inline-block;line-height:1;text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;direction:ltr;font-size:inherit;vertical-align:middle;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}</style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Escarpins Élégance — Nadia & co · Lomé, Togo</title>
+<!-- ═══ SEO ═══ -->
+<meta name="description" content="Escarpins Élégance Nadia & co — Talons raffinés pour femme active, cuir premium aux finitions impeccables. Fabriqué artisanalement à Lomé, Togo.">
+<meta name="keywords" content="escarpins élégance, chaussures femme, talons cuir, chaussures artisanales Lomé, mode africaine, chaussures Togo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nadia-co.vercel.app/nadia_co_produit.html">
+<!-- Open Graph -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Nadia & co">
+<meta property="og:title" content="Escarpins Élégance — Nadia & co">
+<meta property="og:description" content="Talons raffinés pour femme active, cuir premium. Fabriqué à Lomé, Togo. Prix : 35 000 FCFA.">
+<meta property="og:url" content="https://nadia-co.vercel.app/nadia_co_produit.html">
+<meta property="og:locale" content="fr_TG">
+<meta property="og:image" content="https://nadia-co.vercel.app/og-image.jpg">
+<meta property="product:price:amount" content="35000">
+<meta property="product:price:currency" content="XOF">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Escarpins Élégance — Nadia & co">
+<meta name="twitter:description" content="Talons raffinés cuir premium — 35 000 FCFA. Fabriqué artisanalement à Lomé.">
+<meta name="twitter:image" content="https://nadia-co.vercel.app/og-image.jpg">
+<!-- JSON-LD Product -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Escarpins Élégance",
+  "description": "Talons raffinés pour femme active, cuir premium aux finitions impeccables. Un incontournable de l'élégance africaine moderne.",
+  "sku": "NCO-ESC-001",
+  "brand": {
+    "@type": "Brand",
+    "name": "Nadia & co"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "35000",
+    "priceCurrency": "XOF",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nadia-co.vercel.app/nadia_co_produit.html"
+  },
+  "image": "https://nadia-co.vercel.app/og-image.jpg"
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.halo.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bx:#6B0F1A;--bxl:#8B1A28;--or:#C9943A;--orl:#E8B95A;--cr:#FAF6EF;--crd:#F0E8D8;--nr:#1A0A0D;--mt:#8B7355}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--nr);color:#fff;overflow-x:hidden}
+*{cursor:none}
+.cur{position:fixed;width:10px;height:10px;background:var(--or);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference}
+.cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(201,148,58,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease-out}
+.cur.h{width:5px;height:5px}.cur-ring.h{width:52px;height:52px;border-color:rgba(201,148,58,.9)}
+.prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--bx),var(--or));z-index:700;transition:width .1s linear;pointer-events:none}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:600;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3.5rem;background:rgba(26,10,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,148,58,.12);flex-wrap:wrap;gap:.5rem}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#fff}
+.logo span{color:var(--or)}
+.bc{display:flex;align-items:center;gap:.4rem;font-size:.68rem;color:rgba(255,255,255,.3)}
+.bc a{color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s}
+.bc a:hover{color:var(--or)}
+.bc .sep{color:rgba(255,255,255,.15)}
+.bc .cur2{color:rgba(255,255,255,.7)}
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.nav-w{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.4);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s}
+.nav-w:hover,.nav-w.liked{border-color:rgba(255,100,100,.4);color:#ff4b4b}
+.nav-cb{display:flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);padding:.6rem 1.3rem;border-radius:2px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:none;border:none;font-family:'Jost',sans-serif;transition:all .3s}
+.nav-cb:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,148,58,.4)}
+/* HERO */
+#prod-hero{width:100%;height:55vh;min-height:320px;position:relative;display:flex;align-items:flex-end;padding:3rem 4rem;overflow:hidden}
+#prod-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,13,1) 0%,rgba(26,10,13,.3) 60%,transparent 100%);z-index:2;pointer-events:none}
+.hl{position:relative;z-index:3;animation:fU .8s .2s both}
+.hl-cat{font-size:.6rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:.4rem}
+.hl-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:300;color:#fff;line-height:1.05}
+.hl-name em{font-style:italic;color:var(--orl)}
+/* LAYOUT */
+.pl{display:grid;grid-template-columns:1fr 460px;gap:0;min-height:100vh}
+.gs{padding:3rem 3rem 4rem 4rem}
+/* GALLERY */
+.md{position:relative;border-radius:24px;overflow:hidden;height:500px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;transition:background .6s;background:linear-gradient(160deg,#1A0A0D,#3D1508,#1A0010)}
+.md::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9943A' fill-opacity='0.04'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.gorb{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,148,58,.18),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:gP 3s ease-in-out infinite}
+@keyframes gP{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.pb-m{position:absolute;top:1.2rem;left:1.2rem;z-index:3;background:rgba(201,148,58,.9);color:var(--nr);padding:.25rem .85rem;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.zh{position:absolute;top:1rem;right:1rem;background:rgba(26,10,13,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.35rem .7rem;font-size:.6rem;color:rgba(255,255,255,.35);z-index:3;transition:opacity .3s}
+.md:hover .zh{opacity:0}
+.pe{font-size:11rem;filter:drop-shadow(0 30px 80px rgba(201,148,58,.35));user-select:none;position:relative;z-index:2;animation:fMain 4s ease-in-out infinite;transition:opacity .2s,transform .2s}
+@keyframes fMain{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}
+.md:hover .pe{transform:scale(1.12) translateY(-8px) rotate(0deg)!important;animation:none;filter:drop-shadow(0 40px 100px rgba(201,148,58,.55))}
+.ts{display:flex;gap:.7rem}
+.th{flex:1;height:96px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;border:2px solid transparent;cursor:none;transition:all .35s cubic-bezier(.23,1,.32,1)}
+.th.on{border-color:var(--or);transform:translateY(-4px);box-shadow:0 8px 24px rgba(201,148,58,.3)}
+.th:hover:not(.on){border-color:rgba(201,148,58,.35);transform:translateY(-2px)}
+.t1{background:linear-gradient(135deg,#1A0A0D,#3D1508)}.t2{background:linear-gradient(135deg,#0A0D1A,#0F2040)}.t3{background:linear-gradient(135deg,#0A1A0D,#0F3A18)}.t4{background:linear-gradient(135deg,#1A150A,#3D2D0A)}.t5{background:linear-gradient(135deg,#1A0A1A,#3D0F3D)}
+/* SCROLLYTELLING */
+.ss{margin-top:4rem}
+.sb{padding:2.5rem 0;border-top:1px solid rgba(255,255,255,.05);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;opacity:0;transform:translateY(28px);transition:all .8s cubic-bezier(.23,1,.32,1)}
+.sb.v{opacity:1;transform:translateY(0)}
+.sb-i{font-size:3.8rem;text-align:center;filter:drop-shadow(0 8px 20px rgba(201,148,58,.25));transition:transform .4s}
+.sb:hover .sb-i{transform:scale(1.15) rotate(-5deg)}
+.sb-l{font-size:.56rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:.4rem}
+.sb-t{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.sb-t em{font-style:italic;color:var(--orl)}
+.sb-d{font-size:.8rem;color:rgba(255,255,255,.4);font-weight:300;line-height:1.82}
+/* REVIEWS */
+.rs{margin-top:4rem}
+.rh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.rb{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:600;color:#fff;line-height:1}
+.rst{color:var(--or);font-size:1.1rem;display:block;margin-bottom:.15rem}
+.rc2{font-size:.68rem;color:rgba(255,255,255,.25)}
+.rbars{display:flex;flex-direction:column;gap:.28rem;min-width:160px}
+.rr{display:flex;align-items:center;gap:.5rem}
+.rl2{font-size:.62rem;color:rgba(255,255,255,.25);width:10px;text-align:right}
+.rt{flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.rf{height:100%;background:var(--or);border-radius:2px;transition:width 1.2s ease}
+.arb{background:transparent;border:1px solid rgba(201,148,58,.25);color:var(--or);padding:.55rem 1.2rem;border-radius:100px;font-size:.67rem;font-weight:600;letter-spacing:.1em;cursor:none;font-family:'Jost',sans-serif;transition:all .3s;text-transform:uppercase}
+.arb:hover{background:rgba(201,148,58,.1)}
+.rl3{display:flex;flex-direction:column;gap:1rem}
+.rc{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:1.4rem;transition:all .35s}
+.rc:hover{border-color:rgba(201,148,58,.2);background:rgba(201,148,58,.03);transform:translateY(-2px)}
+.rct{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem}
+.rca{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--bx),var(--or));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#fff;flex-shrink:0}
+.rcn{font-weight:600;font-size:.82rem;color:#fff}
+.rcb{display:inline-block;background:rgba(10,120,50,.2);border:1px solid rgba(37,211,102,.2);color:rgba(37,211,102,.7);padding:.1rem .5rem;border-radius:100px;font-size:.52rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-left:.4rem;vertical-align:middle}
+.rcd{font-size:.65rem;color:rgba(255,255,255,.22);margin-top:.1rem}
+.rcs{color:var(--or);font-size:.75rem}
+.rctx{font-size:.8rem;color:rgba(255,255,255,.45);font-weight:300;line-height:1.78}
+.rch{font-size:.65rem;color:rgba(255,255,255,.18);margin-top:.7rem;cursor:none;transition:color .3s}
+.rch:hover{color:var(--or)}
+/* BUY PANEL */
+.bp{position:sticky;top:80px;height:calc(100vh - 80px);overflow-y:auto;padding:3rem 3.5rem 3rem 2rem;display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.04);scrollbar-width:thin;scrollbar-color:rgba(201,148,58,.2) transparent}
+.bp::-webkit-scrollbar{width:2px}
+.bp::-webkit-scrollbar-thumb{background:rgba(201,148,58,.2)}
+.pct{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:.5rem;animation:fU .7s .2s both}
+.pn{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:300;color:#fff;line-height:1.1;margin-bottom:.5rem;animation:fU .7s .3s both}
+.pn em{font-style:italic;color:var(--orl)}
+.ps2{font-size:.83rem;color:rgba(255,255,255,.42);font-weight:300;line-height:1.78;margin-bottom:1.1rem;animation:fU .7s .4s both}
+.pr{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;animation:fU .7s .45s both}
+.prs{color:var(--or);font-size:.88rem}
+.prc{font-weight:600;font-size:.83rem}
+.prn{font-size:.72rem;color:rgba(255,255,255,.28)}
+.pblock{background:rgba(201,148,58,.06);border:1px solid rgba(201,148,58,.14);border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:1rem;animation:fU .7s .5s both;display:flex;align-items:center;justify-content:space-between}
+.pm{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;color:var(--orl)}
+.psub{text-align:right}
+.po{font-size:.8rem;color:rgba(255,255,255,.22);text-decoration:line-through;font-weight:300}
+.psv{font-size:.7rem;font-weight:700;color:rgba(37,211,102,.8);background:rgba(37,211,102,.1);padding:.12rem .5rem;border-radius:100px;display:inline-block;margin-top:.2rem}
+.pnote{font-size:.62rem;color:rgba(255,255,255,.22);margin-top:.25rem}
+.cdb{display:flex;align-items:center;gap:.8rem;background:rgba(107,15,26,.15);border:1px solid rgba(201,148,58,.15);border-radius:10px;padding:.8rem 1rem;margin-bottom:1.5rem;animation:fU .7s .55s both}
+.pdiv{height:1px;background:rgba(255,255,255,.05);margin:1.2rem 0}
+.ol{font-size:.6rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:.7rem;display:flex;align-items:center;justify-content:space-between}
+.ol a{color:var(--or);font-size:.58rem;cursor:none;text-decoration:none;opacity:.8;text-transform:none;letter-spacing:0}
+.sg{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-bottom:1.4rem}
+.sb2{padding:.65rem .3rem;border-radius:8px;text-align:center;border:1.5px solid rgba(255,255,255,.07);background:transparent;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;color:rgba(255,255,255,.45);cursor:none;transition:all .3s}
+.sb2:hover{border-color:rgba(201,148,58,.4);color:#fff;background:rgba(201,148,58,.06)}
+.sb2.on{border-color:var(--or);background:rgba(201,148,58,.14);color:var(--or);font-weight:600}
+.sb2.out{opacity:.2;text-decoration:line-through;pointer-events:none}
+.cs{width:34px;height:34px;border-radius:50%;cursor:none;border:2.5px solid transparent;transition:all .35s}
+.cs.on{border-color:var(--or);transform:scale(1.18);box-shadow:0 0 0 3px rgba(201,148,58,.18)}
+.cs:hover:not(.on){transform:scale(1.1)}
+.cw{text-align:center}
+.cnl{font-size:.6rem;color:rgba(255,255,255,.28);margin-top:.3rem;font-weight:300}
+.qr{display:flex;align-items:center;margin-bottom:1.7rem;width:fit-content}
+.qb{width:40px;height:40px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:rgba(255,255,255,.55);font-size:1.2rem;cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.qb:first-child{border-radius:8px 0 0 8px}.qb:last-child{border-radius:0 8px 8px 0}
+.qb:hover{background:rgba(201,148,58,.1);border-color:rgba(201,148,58,.3);color:var(--or)}
+.qv{width:50px;height:40px;border:1px solid rgba(255,255,255,.09);border-left:none;border-right:none;background:rgba(255,255,255,.02);color:#fff;text-align:center;font-family:'Jost',sans-serif;font-size:.9rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cts{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.3rem}
+.ba{background:linear-gradient(135deg,var(--bx),var(--bxl));color:#fff;border:1px solid rgba(255,255,255,.07);padding:1.05rem;border-radius:10px;font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:none;font-family:'Jost',sans-serif;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(107,15,26,.4)}
+.ba::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.07),transparent);transform:translateX(-100%);transition:transform .5s}
+.ba:hover::before{transform:translateX(100%)}
+.ba:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(107,15,26,.6)}
+.ba.adding{background:rgba(10,120,50,.5);border-color:rgba(37,211,102,.3)}
+.bb{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);border:none;padding:1.05rem;border-radius:10px;font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:none;font-family:'Jost',sans-serif;transition:all .4s;box-shadow:0 8px 28px rgba(201,148,58,.3)}
+.bb:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,148,58,.55)}
+.bw{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.18);color:rgba(37,211,102,.82);padding:1rem;border-radius:10px;font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:none;font-family:'Jost',sans-serif;transition:all .35s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.bw:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4);color:rgba(37,211,102,1);transform:translateY(-2px)}
+.tr{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tbi{display:flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:.45rem .65rem;font-size:.62rem;color:rgba(255,255,255,.35);font-weight:300;flex:1;min-width:90px}
+.al{margin-top:1.2rem}
+.ai{border-top:1px solid rgba(255,255,255,.05)}
+.aq{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;cursor:none;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.55);transition:color .3s}
+.aq:hover{color:#fff}
+.aic{font-size:.78rem;color:var(--or);transition:transform .35s}
+.ai.open .aic{transform:rotate(45deg)}
+.aa{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.23,1,.32,1);font-size:.76rem;color:rgba(255,255,255,.32);font-weight:300;line-height:1.8}
+.aa-in{padding-bottom:.9rem}
+.ai.open .aa{max-height:300px}
+.sn{margin-top:1.3rem;display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:rgba(255,255,255,.28)}
+.sd{width:5px;height:5px;border-radius:50%;background:rgba(37,211,102,.8);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* SIMILAR */
+.sim{padding:5rem 4rem;border-top:1px solid rgba(255,255,255,.04)}
+.si2{max-width:1400px;margin:0 auto}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.st{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#fff}
+.st em{font-style:italic;color:var(--orl)}
+.va{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or);text-decoration:none;border-bottom:1px solid rgba(201,148,58,.3);padding-bottom:.1rem;cursor:none;transition:border-color .3s}
+.va:hover{border-color:var(--or)}
+.sg2{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.smc{border-radius:16px;overflow:hidden;cursor:none;position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);transition:all .45s cubic-bezier(.23,1,.32,1)}
+.smc:hover{transform:translateY(-7px);border-color:rgba(201,148,58,.22);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.sci{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden}
+.scb2{position:absolute;inset:0;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.smc:hover .scb2{transform:scale(1.08)}
+.sce{position:relative;z-index:2;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4));transition:transform .5s}
+.smc:hover .sce{transform:scale(1.15) translateY(-5px)}
+.scbd{padding:1rem}
+.scn{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;color:#fff;margin-bottom:.25rem}
+.scp{font-size:.88rem;color:var(--or);font-weight:500}
+.scbtn{position:absolute;bottom:0;left:0;right:0;background:var(--or);color:var(--nr);padding:.65rem;text-align:center;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transform:translateY(100%);transition:transform .4s cubic-bezier(.23,1,.32,1);cursor:none;font-family:'Jost',sans-serif;border:none;width:100%}
+.smc:hover .scbtn{transform:translateY(0)}
+/* FOOTER */
+footer{background:#0D0508;padding:3rem 4rem 2rem}
+.fm{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fb2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--or)}
+.fb2 span{color:#fff}
+.fn2{display:flex;gap:1.8rem;list-style:none}
+.fn2 a{font-size:.7rem;color:rgba(255,255,255,.22);text-decoration:none;transition:color .3s}
+.fn2 a:hover{color:var(--or)}
+.fc2{font-size:.68rem;color:rgba(255,255,255,.14)}
+/* TOAST */
+.toast{position:fixed;bottom:6.5rem;right:2.5rem;z-index:999;background:rgba(26,10,13,.96);backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.22);border-radius:14px;padding:1rem 1.5rem;font-size:.8rem;font-weight:500;color:#fff;transform:translateY(120px) scale(.95);opacity:0;transition:all .45s cubic-bezier(.23,1,.32,1);max-width:320px;display:flex;align-items:center;gap:.8rem}
+.toast.show{transform:translateY(0) scale(1);opacity:1}
+.ti{width:34px;height:34px;border-radius:9px;background:rgba(201,148,58,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+@media(max-width:1200px){.pl{grid-template-columns:1fr}.bp{position:static;height:auto;border-left:none;padding:2rem 3rem}}
+@media(max-width:900px){nav{padding:1rem 1.5rem}.gs,.bp{padding:2rem 1.5rem}.sim{padding:4rem 1.5rem}.sg2{grid-template-columns:repeat(2,1fr)}.sb{grid-template-columns:1fr}}
+@media(max-width:500px){.sg2{grid-template-columns:1fr}.sg{grid-template-columns:repeat(4,1fr)}.ts{gap:.4rem}}
+@keyframes fU{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* Nav links produit */
+#main-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 3.5rem;background:rgba(26,10,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,148,58,.12);transition:all .5s;flex-wrap:wrap;gap:.6rem}
+#main-nav.sc{background:rgba(26,10,13,.98);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.nav-links a{font-size:.7rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.nav-links a.active,.nav-links a:hover{color:#fff}
+.nav-links a.active::after,.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+</style>
+</head>
+
+<body>
+<div class="prog" id="prog"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cr"></div>
+
+<nav id="main-nav">
+  <button class="hamburger" id="hamburger" aria-label="Menu de navigation"><span></span><span></span><span></span></button>
+  <div class="logo">Nadia <span>&</span> co</div>
+  <ul class="nav-links" style="display:flex;gap:1.8rem;list-style:none">
+    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+    <li><a href="nadia_co_boutique.html" data-i18n="nav.boutique">Boutique</a></li>
+    <li><a href="nadia_co_traiteur.html" data-i18n="nav.traiteur">Traiteur</a></li>
+    <li><a href="nadia_co_mode.html" class="active" data-i18n="nav.mode">Mode</a></li>
+    <li><a href="nadia_co_blog.html" data-i18n="nav.blog">Blog</a></li><li><a href="nadia_co_apropos.html" data-i18n="nav.apropos">À propos</a></li>
+    <li><a href="nadia_co_contact.html" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="nav-w" id="nw" onclick="toggleWish()"><span class="material-icons">favorite_border</span></button>
+    <button class="nav-cb" onclick="addToCart()">Panier</button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="nadia_co_boutique.html">Boutique</a>
+  <a href="nadia_co_traiteur.html">Traiteur</a>
+  <a href="nadia_co_mode.html" class="active">Mode</a>
+  <a href="nadia_co_blog.html">Blog</a><a href="nadia_co_apropos.html">À propos</a>
+  <a href="nadia_co_contact.html">Contact</a>
+  <button class="nav-cta-m" onclick="window.location='nadia_co_boutique.html'">Panier</button>
+</div>
+<!-- Breadcrumb -->
+<div style="position:fixed;top:72px;left:0;right:0;z-index:490;background:rgba(26,10,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.04);padding:.5rem 3.5rem;display:flex;align-items:center;gap:.4rem;font-size:.68rem;color:rgba(255,255,255,.3)">
+  <a href="index.html" style="color:rgba(255,255,255,.35);text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Accueil</a>
+  <span style="color:rgba(255,255,255,.15)">›</span>
+  <a href="nadia_co_boutique.html" style="color:rgba(255,255,255,.35);text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Boutique</a>
+  <span style="color:rgba(255,255,255,.15)">›</span>
+  <a href="nadia_co_mode.html" style="color:rgba(255,255,255,.35);text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Mode</a>
+  <span style="color:rgba(255,255,255,.15)">›</span>
+  <span style="color:rgba(255,255,255,.7)" id="bc-prod">Escarpins Élégance</span>
+</div>
+
+<section id="prod-hero">
+  <div class="hl">
+    <div class="hl-cat">Chaussures · Mode Femme · Collection 2026</div>
+    <div class="hl-name">Escarpins <em>Élégance</em></div>
+  </div>
+</section>
+
+<div class="pl">
+  <div class="gs">
+    <div class="md" id="md">
+      <div class="gorb"></div>
+      <div class="pb-m">Nouveau</div>
+      <div class="zh"><span class="material-icons" style="font-size:1rem">search</span>&nbsp;Survoler pour agrandir</div>
+      <div class="pe" id="me"></div>
+    </div>
+    <div class="ts">
+      <div class="th t1 on" onclick="swTh(this,'','linear-gradient(160deg,#1A0A0D,#3D1508,#1A0010)')"></div>
+      <div class="th t2" onclick="swTh(this,'checkroom','linear-gradient(160deg,#0A0D1A,#1A2840)')"><span class="material-icons">checkroom</span></div>
+      <div class="th t3" onclick="swTh(this,'auto_awesome','linear-gradient(160deg,#0A1A0D,#0F3A18)')"><span class="material-icons">auto_awesome</span></div>
+      <div class="th t4" onclick="swTh(this,'diamond','linear-gradient(160deg,#1A150A,#3D2D0A)')"><span class="material-icons">diamond</span></div>
+      <div class="th t5" onclick="swTh(this,'flare','linear-gradient(160deg,#1A0A1A,#3D0F3D)')"><span class="material-icons">flare</span></div>
+    </div>
+    <div class="ss">
+      <div class="sb" id="sb0"><div class="sb-i"></div><div><div class="sb-l">Matière premium</div><div class="sb-t">Cuir pleine <em>fleur</em></div><div class="sb-d">Sélectionné auprès de tanneries partenaires d'Afrique de l'Ouest. Ce cuir naturel développe une patine unique au fil du temps.</div></div></div>
+      <div class="sb" id="sb1"><div><div class="sb-l">Savoir-faire</div><div class="sb-t">Finition <em>artisanale</em></div><div class="sb-d">Chaque paire assemblée à la main. Coutures réalisées avec un fil ciré double torsion — la même technique transmise de génération en génération à Lomé.</div></div></div>
+      <div class="sb" id="sb2"><div><div class="sb-l">Identité</div><div class="sb-t">Inspirés de <em>l'Afrique</em></div><div class="sb-d">Le design célèbre l'élégance africaine contemporaine. Chaque ligne, chaque couleur pensée pour sublimer la femme togolaise d'aujourd'hui.</div></div></div>
+    </div>
+    <div class="rs">
+      <div class="rh">
+        <div style="display:flex;align-items:center;gap:1.2rem"><div class="rb">4.9</div><div><span class="rst">★★★★★</span><span class="rc2">147 avis vérifiés</span></div></div>
+        <div class="rbars" id="rbars"></div>
+        <button class="arb" onclick="showT('Disponible après achat')">+ Avis</button>
+      </div>
+      <div class="rl3" id="rl"></div>
+    </div>
+  </div>
+  <aside class="bp">
+    <div class="pct">Chaussures · Collection 2026</div>
+    <h1 class="pn">Escarpins <em>Élégance</em></h1>
+    <p class="ps2">Talons raffinés pour femme active. Sophistication africaine et confort quotidien réunis en une seule paire d'exception.</p>
+    <div class="pr"><span class="prs">★★★★★</span><span class="prc">4.9</span><span class="prn">(147 avis)</span></div>
+    <div class="pblock">
+      <div class="pm">35 000 FCFA</div>
+      <div class="psub"><div class="po">42 000 FCFA</div><div class="psv">Économisez 17%</div><div class="pnote">Livraison offerte à Lomé</div></div>
+    </div>
+    <div class="cdb">
+      
+      <div style="flex:1"><div style="font-size:.65rem;color:rgba(255,255,255,.35)">Offre spéciale valable jusqu'à minuit</div><div style="font-size:.82rem;font-weight:600;color:var(--orl)" id="cd">23:59:59</div></div>
+      <div style="font-size:.65rem;color:rgba(201,148,58,.6);font-weight:600;background:rgba(201,148,58,.1);padding:.2rem .6rem;border-radius:100px">-17%</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="ol">Pointure <a href="#" onclick="showT('Guide des tailles');return false">Guide</a></div>
+    <div class="sg" id="sg"></div>
+    <div class="ol">Coloris — <span id="cn" style="color:#fff;font-weight:500;text-transform:none;letter-spacing:0;font-size:.75rem">Bordeaux Nuit</span></div>
+    <div style="display:flex;gap:.9rem;margin-bottom:1.5rem;flex-wrap:wrap" id="cr2"></div>
+    <div class="ol">Quantité</div>
+    <div class="qr"><button class="qb" onclick="cQ(-1)">−</button><div class="qv" id="qv">1</div><button class="qb" onclick="cQ(1)">+</button></div>
+    <div class="cts">
+      <button class="ba" id="ab" onclick="addToCart()">Ajouter au panier</button>
+      <button class="bb" onclick="buyNow()">Acheter maintenant</button>
+      <button class="bw" onclick="orderWA()">Commander via WhatsApp</button>
+    </div>
+    <div class="tr">
+      <div class="tbi">Livraison 48h</div>
+      <div class="tbi"><span class="material-icons" style="font-size:.75rem;vertical-align:-2px">refresh</span> Retours 7j</div>
+      <div class="tbi">Sécurisé</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="al" id="al"></div>
+    <div class="sn"><span class="sd"></span><span>3 exemplaires restants en stock</span></div>
+  </aside>
+</div>
+
+<section class="sim">
+  <div class="si2">
+    <div class="sh"><div class="st">Vous pourriez aussi <em>aimer</em></div><a href="nadia_co_boutique.html" class="va">Voir tout</a></div>
+    <div class="sg2" id="sg3"></div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="newsletter-sec" id="newsletter" style="background:var(--nr);padding:6rem 4rem;position:relative;overflow:hidden;border-top:1px solid rgba(201,148,58,.08)">
+  <div class="nl-inner" style="max-width:700px;margin:0 auto;position:relative;z-index:2">
+    <div class="nl-card" style="background:linear-gradient(160deg,rgba(26,10,13,.6),rgba(20,8,12,.8));backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.15);border-radius:28px;padding:4rem 3.5rem;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)">
+      <div style="font-size:2.8rem;margin-bottom:1rem"><span class="material-icons">email</span></div>
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#C9943A;margin-bottom:.6rem">Newsletter</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:#fff;line-height:1.2;margin-bottom:.8rem">Restez <em style='font-style:italic;background:linear-gradient(135deg,#C9943A,#E8B95A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text'>inspiré(e)</em></div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.4);font-weight:300;line-height:1.85;max-width:460px;margin:0 auto 2rem">Soyez la première informée de nos nouvelles collections et offres exclusives.</p>
+      <div class="nl-form" style="display:flex;gap:.5rem;max-width:460px;margin:0 auto">
+        <input class="nl-input" type="email" id="nl-email" aria-label="Adresse email" placeholder="votre@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')subscribeNewsletter()" style="flex:1;background:rgba(255,255,255,.04);border:1.5px solid rgba(201,148,58,.2);border-radius:12px;padding:.95rem 1.3rem;font-family:'Jost',sans-serif;font-size:.88rem;color:#fff;outline:none;transition:all .3s"/>
+        <button class="nl-btn" id="nl-btn" onclick="subscribeNewsletter()" style="background:linear-gradient(135deg,#C9943A,#E8B95A);color:#1A0A0D;border:none;padding:.95rem 2rem;border-radius:12px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'Jost',sans-serif;cursor:none;transition:all .35s;white-space:nowrap;box-shadow:0 4px 16px rgba(201,148,58,.3)">S'abonner</button>
+      </div>
+      <div class="nl-footer" style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.2rem;font-size:.72rem;color:rgba(255,255,255,.25)"><span class="nl-count" id="nl-count" style="font-weight:700;color:#C9943A;font-size:.9rem">0</span> abonnés · <span style="color:rgba(255,255,255,.18)">1 email/semaine max</span></div>
+    </div>
+  </div>
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="shared.js"></script>
+<script>
+const NL_KEY='nadia_newsletter';
+function getSubscribers(){try{return JSON.parse(localStorage.getItem(NL_KEY))||[]}catch(e){return[]}}
+function saveSubs(s){localStorage.setItem(NL_KEY,JSON.stringify(s));const e=document.getElementById('nl-count');if(e)e.textContent=s.length}
+function subscribeNewsletter(){
+  const inp=document.getElementById('nl-email');const email=inp.value.trim().toLowerCase();const btn=document.getElementById('nl-btn');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){inp.style.borderColor='#ff5252';showToast('Email invalide');setTimeout(()=>inp.style.borderColor='',500);return}
+  let subs=getSubscribers();
+  if(subs.find(s=>s.email===email)){inp.style.borderColor='#ff5252';showToast('Déjà abonné(e)');setTimeout(()=>inp.style.borderColor='',500);return}
+  subs.push({email,date:new Date().toISOString().split('T')[0]});
+  saveSubs(subs);btn.textContent='✓ Abonné !';btn.style.background='rgba(10,120,50,.7)';btn.disabled=true;
+  showToast('Merci ! Vous êtes abonné(e)');inp.value='';
+  setTimeout(()=>{btn.textContent="S'abonner";btn.style.background='';btn.disabled=false},3000);
+}
+document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('nl-count');if(e)e.textContent=getSubscribers().length});
+</script>
+
+<footer style="background:#0D0508;padding:4rem 4rem 2rem">
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1300px;margin:0 auto 2.5rem">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:#C9943A;margin-bottom:.8rem">Nadia <span style="color:#fff">&</span> co</div>
+      <p style="font-size:.8rem;color:rgba(255,255,255,.3);font-weight:300;line-height:1.9;max-width:260px;margin-bottom:1.5rem">Votre référence togolaise pour les saveurs artisanales et la mode de prestige. Fait avec amour à Lomé.</p>
+      <div style="display:flex;gap:.6rem">
+        <a href="https://facebook.com/" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,148,58,.22);display:flex;align-items:center;justify-content:center;color:rgba(201,148,58,.55);transition:all .3s" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="https://instagram.com/" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,148,58,.22);display:flex;align-items:center;justify-content:center;color:rgba(201,148,58,.55);transition:all .3s" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></a>
+        <a href="https://wa.me/22893286083" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,148,58,.22);display:flex;align-items:center;justify-content:center;color:rgba(201,148,58,.55);transition:all .3s" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
+        <a href="https://tiktok.com/" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,148,58,.22);display:flex;align-items:center;justify-content:center;color:rgba(201,148,58,.55);transition:all .3s" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85rem;height:.85rem"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C9943A;margin-bottom:1.4rem">Navigation</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+        <li><a href="index.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Accueil</a></li>
+        <li><a href="nadia_co_boutique.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Boutique</a></li>
+        <li><a href="nadia_co_traiteur.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Traiteur</a></li>
+        <li><a href="nadia_co_mode.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Mode</a></li>
+        <li><a href="nadia_co_apropos.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">À propos</a></li>
+        <li><a href="nadia_co_contact.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C9943A;margin-bottom:1.4rem">Contact</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+        <li><a href="tel:+22893286083" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">+228 93 28 60 83</a></li>
+        <li><a href="mailto:garbanadia09@gmail.com" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">garbanadia09@gmail.com</a></li>
+        <li><a href="nadia_co_contact.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s">Lomé, Togo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.05);padding-top:2rem;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.72rem;color:rgba(255,255,255,.18)">
+    <span>© 2026 Nadia & co — Tous droits réservés</span>
+    <span style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="mentions_legales.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">Mentions légales</a>
+      <a href="politique_confidentialite.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">Confidentialité</a>
+      <a href="cgv.html" style="color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s" onmouseover="this.style.color='rgba(201,148,58,.6)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">CGV</a>
+    </span>
+    <span>Fait avec amour à Lomé</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><div class="ti" id="ti"></div><span id="tm"></span></div>
+
+<!-- VRAIE ICÔNE WHATSAPP SVG + ROTATION 3D -->
+<div id="wa-universal" style="position:fixed;bottom:2rem;left:2rem;z-index:9000">
+  <div id="wa-tip" style="position:absolute;bottom:72px;left:50%;transform:translateX(-50%);background:rgba(18,8,10,.95);backdrop-filter:blur(16px);border:1px solid rgba(37,211,102,.3);border-radius:12px;padding:.6rem 1.1rem;font-size:.72rem;color:rgba(37,211,102,.95);font-family:Jost,sans-serif;font-weight:600;white-space:nowrap;opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">Commandez via WhatsApp</div>
+</div>
+<style>
+@keyframes waSpin{0%{transform:perspective(400px) rotateY(0deg)}25%{transform:perspective(400px) rotateY(25deg) scale(1.04)}50%{transform:perspective(400px) rotateY(0deg)}75%{transform:perspective(400px) rotateY(-25deg) scale(1.04)}100%{transform:perspective(400px) rotateY(0deg)}}
+@keyframes waSpinFull{from{transform:perspective(400px) rotateY(0deg) scale(1.08)}to{transform:perspective(400px) rotateY(360deg) scale(1.08)}}
+#wa-btn:hover{animation:waSpinFull .9s linear infinite!important;filter:drop-shadow(0 10px 28px rgba(37,211,102,.8))!important}
+</style>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('button,a,.th,.smc,.rc,.aq,.sb2,.cs').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.classList.add('h');cr.classList.add('h')});el.addEventListener('mouseleave',()=>{cur.classList.remove('h');cr.classList.remove('h')})});
+
+document.getElementById('hamburger')?.addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobile-menu').classList.toggle('open');});
+document.querySelectorAll('.mobile-menu a')?.forEach(function(a){a.addEventListener('click',function(){document.getElementById('hamburger')?.classList.remove('open');document.getElementById('mobile-menu')?.classList.remove('open');});});
+window.addEventListener('scroll',()=>document.getElementById('main-nav')&&document.getElementById('main-nav').classList.toggle('sc',window.scrollY>60));
+// VANTA
+VANTA.HALO({el:'#prod-hero',mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,baseColor:0x1a0008,backgroundColor:0x0d0205,amplitudeFactor:1.8,xOffset:.05,yOffset:-.1,size:1.3});
+
+// PROGRESS
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+
+// COUNTDOWN
+function updCD(){const now=new Date(),end=new Date(now);end.setHours(23,59,59,0);const d=end-now,h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);const el=document.getElementById('cd');if(el)el.textContent=`${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`}
+setInterval(updCD,1000);updCD();
+
+// GALLERY SWITCH
+function swTh(btn,emoji,bg){document.querySelectorAll('.th').forEach(t=>t.classList.remove('on'));btn.classList.add('on');const disp=document.getElementById('md'),em=document.getElementById('me');disp.style.background=bg;em.style.opacity='0';em.style.transform='scale(.8) rotate(10deg)';setTimeout(()=>{em.innerHTML=emoji?'<span class="material-icons">'+emoji+'</span>':'';em.style.opacity='1';em.style.transform=''},220);em.style.transition='opacity .22s,transform .22s'}
+
+// SIZES
+const SIZES=['36','37','38','39','40','41','42','43','44','45'],outSz=['41','44'];
+let selSz=null;
+document.getElementById('sg').innerHTML=SIZES.map(s=>`<button class="sb2${outSz.includes(s)?' out':''}" onclick="selSz='${s}';document.querySelectorAll('.sb2:not(.out)').forEach(b=>b.classList.remove('on'));this.classList.add('on');showT('Pointure '+s+' sélectionnée')">${s}</button>`).join('');
+
+// COLORS
+const COLS=[{n:'Bordeaux Nuit',h:'#6B0F1A'},{n:'Or Chaud',h:'#C9943A'},{n:'Noir Profond',h:'#1A0A0D'},{n:'Ivoire',h:'#FAF6EF',dark:true},{n:'Caramel',h:'#8B5E3C'}];
+let selCol=0;
+document.getElementById('cr2').innerHTML=COLS.map((c,i)=>`<div class="cw"><div class="cs${i===0?' on':''}" style="background:${c.h};${c.dark?'border:1.5px solid rgba(0,0,0,.15)':''}" onclick="selCol=${i};document.querySelectorAll('.cs').forEach(s=>s.classList.remove('on'));this.classList.add('on');document.getElementById('cn').textContent='${c.n}'"></div><div class="cnl">${c.n.split(' ')[0]}</div></div>`).join('');
+
+// QTY
+let qty=1;
+function cQ(d){qty=Math.max(1,Math.min(10,qty+d));document.getElementById('qv').textContent=qty}
+
+// ACCORDIONS
+const ACCS=[{q:'Détails & matières',a:'Tige : cuir pleine fleur naturel · Semelle intérieure : cuir grainé + mousse mémoire de forme · Semelle extérieure : caoutchouc antidérapant · Hauteur talon : 8cm · Fermeture : bride cheville boucle dorée'},{q:'Livraison & retours',a:'Livraison gratuite à Lomé sous 48h · Livraison régionale disponible · Retours sous 7 jours si non porté dans emballage d\'origine · Échanges gratuits en cas de problème de pointure'},{q:'Entretien',a:'Nettoyer avec chiffon doux légèrement humide · Cirage adapté recommandé · Éviter exposition soleil direct · Conserver dans sac fourni · Laisser sécher naturellement'},{q:'Fabrication & origine',a:'Fabriqué artisanalement à Lomé, Togo · Cuir sourcé auprès de tanneries d\'Afrique de l\'Ouest · Chaque paire contrôlée à la main · Production limitée à chaque saison'}];
+document.getElementById('al').innerHTML=ACCS.map((a,i)=>`<div class="ai" id="ai${i}"><div class="aq" onclick="togAcc(${i})"><span>${a.q}</span><span class="aic">+</span></div><div class="aa"><div class="aa-in">${a.a}</div></div></div>`).join('');
+function togAcc(i){const el=document.getElementById('ai'+i),open=el.classList.contains('open');document.querySelectorAll('.ai').forEach(x=>x.classList.remove('open'));if(!open)el.classList.add('open')}
+
+// REVIEWS
+const bars=[{s:5,p:88},{s:4,p:8},{s:3,p:3},{s:2,p:1},{s:1,p:0}];
+document.getElementById('rbars').innerHTML=bars.map(b=>`<div class="rr"><span class="rl2">${b.s}</span><div class="rt"><div class="rf" style="width:0%" data-w="${b.p}%"></div></div></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.rf').forEach(el=>el.style.width=el.dataset.w),800);
+const REVS=[{n:'Aminata K.',i:'AK',s:'★★★★★',d:'15 mars 2026',v:true,t:'Ces escarpins sont absolument magnifiques. La qualité du cuir est exceptionnelle et le confort au rendez-vous même après une longue journée. Portés pour un mariage, j\'ai reçu des compliments toute la soirée !'},{n:'Kofi A.',i:'KA',s:'★★★★★',d:'2 avril 2026',v:true,t:'Acheté pour ma femme — elle est tombée amoureuse immédiatement. Emballage superbe, vrai travail artisanal. Livraison très rapide, Nadia est réactive et professionnelle.'},{n:'Fatouma D.',i:'FD',s:'★★★★☆',d:'28 février 2026',v:false,t:'Très belles chaussures, fidèles aux photos. Je recommande de prendre une taille au-dessus si vous avez le pied large. Qualité irréprochable sinon.'}];
+document.getElementById('rl').innerHTML=REVS.map(r=>`<div class="rc"><div class="rct"><div class="rca">${r.i}</div><div><div class="rcn">${r.n}${r.v?'<span class="rcb">✓ Vérifié</span>':''}</div><div class="rcd">${r.d} · <span class="rcs">${r.s}</span></div></div></div><div class="rctx">${r.t}</div><div class="rch" onclick="showT('Merci !')"><span class="material-icons" style="font-size:.85rem;vertical-align:-2px">thumb_up</span> Utile (${Math.floor(Math.random()*12+4)})</div></div>`).join('');
+
+// SIMILAR
+function getSIM(l){return l==='en'?[
+  {e:'checkroom',n:'Artisan Sandals',p:'22 000',bg:'linear-gradient(135deg,#2A0A1D,#5D2038)'},
+  {e:'hiking',n:'Prestige Loafers',p:'28 000',bg:'linear-gradient(135deg,#1A0A0D,#2D1A08)'},
+  {e:'diamond',n:'Royal Pearls',p:'14 000',bg:'linear-gradient(135deg,#1A0A1A,#3D0F3D)'},
+  {e:'shopping_bag',n:'Prestige Leather Bag',p:'32 000',bg:'linear-gradient(135deg,#1A150A,#3D2D0A)'}
+]:[
+  {e:'checkroom',n:'Sandales Artisanales',p:'22 000',bg:'linear-gradient(135deg,#2A0A1D,#5D2038)'},
+  {e:'hiking',n:'Mocassins Prestige',p:'28 000',bg:'linear-gradient(135deg,#1A0A0D,#2D1A08)'},
+  {e:'diamond',n:'Perles Royales',p:'14 000',bg:'linear-gradient(135deg,#1A0A1A,#3D0F3D)'},
+  {e:'shopping_bag',n:'Sac Cuir Prestige',p:'32 000',bg:'linear-gradient(135deg,#1A150A,#3D2D0A)'}
+];}
+const SIM=getSIM(currentLang);
+const SIM_IDS=[101,102,103,104];
+document.getElementById('sg3').innerHTML=SIM.map((s,i)=>{const id=SIM_IDS[i];const nm=s.n.replace(/'/g,"\\'");const bg=s.bg.replace(/'/g,"\\'");const em=s.e.replace(/'/g,"\\'");const pr=parseInt(s.p.replace(/\s/g,''));return `<div class="smc"><div class="sci"><div class="scb2" style="background:${bg}"></div><div class="sce"><span class="material-icons">${em}</span></div></div><div class="scbd"><div class="scn">${nm}</div><div class="scp">${s.p} FCFA</div></div><button class="scbtn" onclick="cartAdd({id:${id},cat:'mode',e:'${em}',name:'${nm}',price:${pr},bg:'${bg}',stock:5,status:'active',cl:'Accessoires'});showT(nm+' ajouté')">+ Panier</button></div>`}).join('');
+
+// ACTIONS
+let wished=false;
+function toggleWish(){wished=!wished;const b=document.getElementById('nw');b.textContent=wished?'Favori':'Favoris';b.classList.toggle('liked',wished);showT(wished?'Ajouté aux favoris':'Retiré des favoris')}
+// Produit courant pour le panier
+const CURRENT_PRODUCT={id:5,cat:'mode',name:'Escarpins Élégance',desc:'Talons raffinés pour femme active, cuir premium aux finitions impeccables',price:35000,tag:'new',bg:'linear-gradient(135deg,#1A0A0D,#3D2008)',cl:'Chaussures',stock:3,status:'active'};
+
+function addToCart(){if(!selSz){showT('Choisissez une pointure');return}const p={...CURRENT_PRODUCT,id:CURRENT_PRODUCT.id,detail:'Taille '+selSz+', Coloris: '+COLS[selCol].n};const ok=cartAdd(p);if(!ok)return;const btn=document.getElementById('ab');btn.textContent='Ajouté !';btn.classList.add('adding');setTimeout(()=>{btn.textContent='Ajouter au panier';btn.classList.remove('adding')},2500);showT(p.name+' (taille '+selSz+') × '+qty)}
+function buyNow(){if(!selSz){showT('Choisissez une pointure');return}addToCart();setTimeout(()=>{orderWhatsApp()},300)}
+function orderWA(){const msg=encodeURIComponent(`Bonjour Nadia & co !\n\nJe souhaite commander :\n- Escarpins Élégance\n- Taille : ${selSz||'À préciser'}\n- Coloris : ${COLS[selCol].n}\n- Quantité : ${qty}\n- Prix total : ${qty*35000} FCFA\n\nMerci !`);window.open('https://wa.me/22893286083?text='+msg,'_blank')}
+
+// TOAST
+let tt;
+function showT(msg,icon='check'){clearTimeout(tt);document.getElementById('tm').textContent=msg;document.getElementById('ti').innerHTML=icon?'<span class="material-icons">'+icon+'</span>':'';const t=document.getElementById('toast');t.classList.add('show');tt=setTimeout(()=>t.classList.remove('show'),3800)}window.refreshLang=function(){var sim=getSIM(currentLang);document.getElementById('sg3').innerHTML=sim.map((s,i)=>{var id=SIM_IDS[i];var nm=s.n.replace(/'/g,"\\'");var bg=s.bg.replace(/'/g,"\\'");var em=s.e.replace(/'/g,"\\'");var pr=parseInt(s.p.replace(/\s/g,''));return '<div class="smc"><div class="sci"><div class="scb2" style="background:'+bg+'"></div><div class="sce"><span class="material-icons">'+em+'</span></div></div><div class="scbd"><div class="scn">'+nm+'</div><div class="scp">'+s.p+' FCFA</div></div><button class="scbtn" onclick="cartAdd({id:'+id+',cat:\'mode\',e:\''+em+'\',name:\''+nm+'\',price:'+pr+',bg:\''+bg+'\',stock:5,status:\'active\',cl:\'Accessoires\'});showT(\''+nm+' ajouté\')">+ Panier</button></div>';}).join('');};
+
+// SCROLL STORY REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.2});
+document.querySelectorAll('.sb').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

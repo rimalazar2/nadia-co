@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>.material-icons{font-family:'Material Icons';font-weight:normal;font-style:normal;display:inline-block;line-height:1;text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;direction:ltr;font-size:inherit;vertical-align:middle;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}</style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cahier des Charges — Nadia & co</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:#F7F5FF;color:#1A0030;line-height:1.7;padding:0}
+  .cover{background:linear-gradient(135deg,#3B0066,#0A0080);color:white;padding:4rem 2.5rem;min-height:280px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .cover::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(255,0,160,0.3),transparent 60%)}
+  .cover-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:1rem;font-family:'DM Sans',sans-serif}
+  .cover h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.15;margin-bottom:1rem}
+  .cover-meta{font-size:0.85rem;opacity:0.65;margin-top:1.5rem}
+  .cover-meta span{margin-right:2rem}
+  .doc{max-width:800px;margin:0 auto;padding:2.5rem 2rem 4rem}
+  .section{margin-bottom:2.5rem;padding:2rem;background:white;border-radius:16px;box-shadow:0 2px 20px rgba(59,0,102,0.06)}
+  .section-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #F0E8FF}
+  .section-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#FF00A0;opacity:0.4;min-width:2.5rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#3B0066}
+  .row{display:flex;gap:2rem;margin-bottom:0.75rem;flex-wrap:wrap}
+  .row-label{color:#888;font-size:0.82rem;min-width:150px;padding-top:2px;flex-shrink:0}
+  .row-val{font-size:0.9rem;color:#1A0030;flex:1}
+  .row-val.bold{font-weight:600}
+  .tag{display:inline-block;padding:0.25rem 0.75rem;background:#F0E8FF;color:#3B0066;border-radius:100px;font-size:0.78rem;margin:0.15rem;font-weight:500}
+  .tag-blue{background:#E8F0FF;color:#0036A0}
+  .tag-pink{background:#FFE8F5;color:#990060}
+  .highlight{background:linear-gradient(135deg,#3B0066,#0066FF);color:white;border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:2rem}
+  .highlight .amount{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800}
+  .highlight .lbl{font-size:0.8rem;opacity:0.7;margin-top:0.25rem}
+  .footer{text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid #E8E0F0;font-size:0.8rem;color:#AAA}
+  .check::before{content:'✓ ';color:#0066FF;font-weight:700}
+  @media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.section{box-shadow:none;border:1px solid #EEE}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-label">Cahier des charges</div>
+  <h1>Nadia & co</h1>
+  <p style="opacity:0.75;font-size:1rem">Site e-commerce · Autre</p>
+  <div class="cover-meta">
+    <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">calendar_today</span> 1 avril 2026</span>
+    <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">person</span> GARBA NADIA</span>
+    <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">email</span> garbanadia09@gmail.com</span>
+  </div>
+</div>
+
+<div class="doc">
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">Informations Client</span>
+    </div>
+    <div class="row"><span class="row-label">Nom complet</span><span class="row-val bold">GARBA NADIA</span></div>
+    <div class="row"><span class="row-label">Entreprise</span><span class="row-val">Nadia & co</span></div>
+    <div class="row"><span class="row-label">Email</span><span class="row-val">garbanadia09@gmail.com</span></div>
+    <div class="row"><span class="row-label">Téléphone</span><span class="row-val">+22893286083</span></div>
+    <div class="row"><span class="row-label">Secteur</span><span class="row-val">Tertiaire</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Type de Projet</span>
+    </div>
+    <div class="row">
+      <span class="row-label">Nature</span>
+      <span class="row-val"><span class="tag tag-blue">Site e-commerce</span><span class="tag tag-blue">Autre</span></span>
+    </div>
+    <div class="row"><span class="row-label">Précisions</span><span class="row-val">Spécialisé dans la vente et fabrication des amuses bouches et autres comme vente de chaussures de pagnes de Bazin de foulard et accessoires</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">Objectifs</span>
+    </div>
+    <div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Augmenter ma visibilité en ligne</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Générer des leads / prospects</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Vendre mes produits ou services</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Améliorer mon image de marque</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Informer et fidéliser mes clients</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Automatiser certains processus</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Recruter des talents</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Se différencier de la concurrence</span></div>
+    <div class="row"><span class="row-label">Autre</span><span class="row-val">Être une référence</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">Cible</span>
+    </div>
+    <div class="row"><span class="row-label">Âge</span><span class="row-val"><span class="tag">Tous âges</span></span></div>
+    <div class="row"><span class="row-label">Localisation</span><span class="row-val"><span class="tag">Locale (ville)</span><span class="tag">Régionale</span><span class="tag">Nationale</span><span class="tag">Internationale</span></span></div>
+    <div class="row"><span class="row-label">Profil</span><span class="row-val"><span class="tag tag-pink">Particuliers</span><span class="tag tag-pink">Professionnels / B2B</span><span class="tag tag-pink">Collectivités</span><span class="tag tag-pink">Associations</span></span></div>
+    <div class="row"><span class="row-label">Description</span><span class="row-val">Pour moi un client idéal est une personne active, qui parle de mes produits aux autres en résumé qui lui même est régulier et qui fait la publicité de mes produits</span></div>
+  </div>
+
+  <div class="highlight">
+    <div class="amount">50 000 FCFA</div>
+    <div class="lbl">Budget estimé</div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <span class="section-title">Budget & Calendrier</span>
+    </div>
+    <div class="row"><span class="row-label">Budget</span><span class="row-val bold">50 000 FCFA</span></div>
+    <div class="row"><span class="row-label">Précisions</span><span class="row-val">50000</span></div>
+    <div class="row"><span class="row-label">Délai souhaité</span><span class="row-val">Long terme (6 mois et +)</span></div>
+    
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <span class="section-title">Fonctionnalités souhaitées</span>
+    </div>
+    <div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Formulaire de contact / devis en ligne</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Espace membre / connexion</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Module de paiement en ligne</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Blog / actualités</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Newsletter</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Chat / chatbot</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Multilingue</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Affichage des avis Google</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Intégration réseaux sociaux</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Optimisation SEO</span></div><div class="row check" style="margin-bottom:0.5rem"><span class="row-val">Moteur de recherche interne</span></div>
+    
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <span class="section-title">Références & Inspiration</span>
+    </div>
+    
+    
+    <div class="row"><span class="row-label">Style graphique</span><span class="row-val"><span class="tag tag-blue">Moderne</span><span class="tag tag-blue">Coloré / Fun</span><span class="tag tag-blue">Luxe / Premium</span><span class="tag tag-blue">Tech / Digital</span></span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <span class="section-title">Contraintes & Informations</span>
+    </div>
+    <div class="row"><span class="row-label">Contraintes</span><span class="row-val">Conditionnement</span></div>
+    
+    
+    <div class="row"><span class="row-label">Déjà disponible</span><span class="row-val"><span class="tag">Un nom de domaine existant</span><span class="tag">Un hébergement web existant</span><span class="tag">Un logo existant</span><span class="tag">Des photos professionnelles</span></span></div>
+  </div>
+
+  <div class="footer">
+    <p>Document généré le 1 avril 2026 — Cahier des Charges Professionnel</p>
+    <p style="margin-top:0.3rem">© Nadia & co — Confidentiel</p>
+  </div>
+
+</div>
+</body>
+</html>

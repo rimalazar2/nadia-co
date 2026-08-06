@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>.material-icons{font-family:'Material Icons';font-weight:normal;font-style:normal;display:inline-block;line-height:1;text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;direction:ltr;font-size:inherit;vertical-align:middle;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}</style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Administration — Nadia & co</title>
+<!-- ═══ SEO ═══ -->
+<meta name="description" content="Espace d'administration Nadia & co — Gérez vos produits, commandes et abonnés. Accès réservé.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://nadia-co.vercel.app/admin.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+/* ════════════════════════════════════════════
+   PASSWORD SHOW/HIDE TOGGLE — Inspired by Bedimcode
+   ════════════════════════════════════════════ */
+function togglePassword() {
+  const input = document.getElementById('lg-pass');
+  const btn = document.querySelector('.password-toggle');
+  if (!input || !btn) return;
+  
+  const isPassword = input.type === 'password';
+  input.type = isPassword ? 'text' : 'password';
+  
+  // Animate icon swap with scale + opacity
+  btn.classList.toggle('showing', isPassword);
+  
+  // Update aria-label
+  btn.setAttribute('aria-label', isPassword
+    ? 'Masquer le mot de passe'
+    : 'Afficher le mot de passe'
+  );
+}
+
+// Le toggle est automatiquement réinitialisé après connexion (voir login())
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bx:#6B0F1A;--bxl:#8B1A28;--or:#C9943A;--orl:#E8B95A;--cr:#FAF6EF;--crd:#F0E8D8;--nr:#1A0A0D;--mt:#8B7355;--su:#0A7A32;--er:#D32F2F}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:100vh}
+/* ─── LOGIN SCREEN ─── */
+.login-screen{position:fixed;inset:0;background:#0D0508;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+.login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{background:rgba(255,255,255,.04);backdrop-filter:blur(24px);border:1px solid rgba(201,148,58,.2);border-radius:24px;padding:3rem;width:380px;max-width:90vw;text-align:center}
+.login-logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--or);margin-bottom:.3rem}
+.login-logo span{color:#fff}
+.login-sub{font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:2rem;font-weight:400}
+.lg-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:.9rem 1.2rem;border-radius:10px;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s,box-shadow .3s;margin-bottom:1rem}
+.lg-input:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(201,148,58,.08)}
+.lg-input::placeholder{color:rgba(255,255,255,.25)}
+/* ─── PASSWORD SHOW/HIDE TOGGLE ─── */
+.password-wrap{position:relative;width:100%;margin-bottom:1rem}
+.password-wrap .lg-input{margin-bottom:0;padding-right:3rem}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;color:rgba(255,255,255,.25);z-index:2}
+.password-toggle:hover{color:var(--or);background:rgba(201,148,58,.08)}
+.password-toggle:focus-visible{outline:1.5px solid var(--or);outline-offset:2px}
+.password-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .25s;position:absolute}
+.password-toggle .eye-off{opacity:1;transform:rotate(0deg)}
+.password-toggle.showing .eye-on{opacity:0;transform:scale(.7)}
+.password-toggle.showing .eye-off{opacity:1;transform:rotate(0deg)}
+.password-toggle .eye-on{opacity:1;transform:rotate(0deg)}
+.password-toggle:not(.showing) .eye-off{opacity:0;transform:scale(.7)}
+/* ─── STATUS DOTS ─── */
+.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle;margin-right:4px;flex-shrink:0}
+.sdot-g{background:var(--su)}.sdot-y{background:var(--or)}.sdot-r{background:var(--er)}
+/* ─── BUTTONS ─── */
+.lg-btn{width:100%;background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);border:none;padding:1rem;border-radius:10px;font-size:.85rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(201,148,58,.3)}
+.lg-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,148,58,.5)}
+.lg-error{font-size:.75rem;color:#ff5252;margin-top:.8rem;min-height:1.2rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.login-powered{font-size:.65rem;color:rgba(255,255,255,.15);margin-top:1.5rem}
+.lg-divider{display:flex;align-items:center;gap:.8rem;margin:1rem 0;color:rgba(255,255,255,.15);font-size:.7rem}
+.lg-divider::before,.lg-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.lg-btn-google{width:100%;display:flex;align-items:center;justify-content:center;gap:.6rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;padding:.85rem;border-radius:10px;font-size:.8rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;margin-bottom:.8rem}
+.lg-btn-google:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.lg-btn-demo{width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;background:rgba(201,148,58,.08);border:1px dashed rgba(201,148,58,.35);color:var(--or);padding:.75rem;border-radius:10px;font-size:.75rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;margin-bottom:.5rem}
+.lg-btn-demo:hover{background:rgba(201,148,58,.15);border-color:var(--or);color:var(--orl)}
+.lg-demo-hint{font-size:.6rem;color:rgba(201,148,58,.25);margin-bottom:1rem;margin-top:0;text-align:center}
+.ah-badge-demo{background:rgba(201,148,58,.08)!important;border-color:rgba(201,148,58,.15)!important;color:var(--orl)!important;animation:pulse-gold 2s ease-in-out infinite}
+@keyframes pulse-gold{0%,100%{opacity:1}50%{opacity:.6}}
+/* ─── LAYOUT ─── */
+.admin-header{background:#0D0508;border-bottom:1px solid rgba(201,148,58,.12);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.ah-l{display:flex;align-items:center;gap:1.2rem}
+.ah-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--or)}
+.ah-logo span{color:#fff}
+.ah-badge{background:rgba(201,148,58,.15);color:var(--or);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;border-radius:100px;border:1px solid rgba(201,148,58,.2)}
+.ah-r{display:flex;align-items:center;gap:1rem}
+.ah-stats{display:flex;gap:1.5rem}
+.ah-stat{text-align:right}
+.ah-stat-n{font-size:1.1rem;font-weight:700;color:#fff}
+.ah-stat-l{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+.ah-logout{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:.5rem 1rem;border-radius:8px;font-size:.72rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s}
+.ah-logout:hover{background:rgba(255,255,255,.1);color:#fff}
+/* ─── EMAILJS HEADER INDICATOR ─── */
+.ah-emailjs{display:flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:.3rem .55rem;border-radius:8px;cursor:pointer;transition:all .3s}
+.ah-emailjs:hover{background:rgba(255,255,255,.1);border-color:rgba(201,148,58,.3)}
+.ah-emailjs-dot{width:6px;height:6px;border-radius:50%;background:#555;transition:all .3s;flex-shrink:0}
+.ah-emailjs-dot.ok{background:var(--su);box-shadow:0 0 6px rgba(10,122,50,.5)}
+.ah-emailjs-label{font-size:.6rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.04em;transition:color .3s;white-space:nowrap}
+.ah-emailjs:hover .ah-emailjs-label{color:rgba(255,255,255,.7)}
+/* ─── EMAILS DASHBOARD ─── */
+.em-stat{text-align:center;padding:1.2rem;cursor:default}
+.em-stat-icon{font-size:1.5rem;margin-bottom:.4rem}
+.em-stat-n{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--nr)}
+.em-stat-l{font-size:.62rem;color:#7A6090;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem}
+.em-badge{padding:.15rem .5rem;border-radius:100px;font-size:.58rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.em-badge-s{background:rgba(10,122,50,.1);color:var(--su)}
+.em-badge-e{background:rgba(211,47,47,.1);color:var(--er)}
+.em-badge-w{background:rgba(201,148,58,.12);color:#8B6914}
+.em-tag{padding:.15rem .45rem;border-radius:4px;font-size:.58rem;font-weight:600;font-family:'Inter',sans-serif;background:#E8E0F0;color:#6B4F8B}
+.em-time{font-size:.62rem;color:#A98EBF;font-weight:500}
+.em-empty{padding:3rem;text-align:center;color:#A98EBF}
+.em-empty-icon{font-size:2.5rem;margin-bottom:.6rem;display:block;opacity:.4}
+.em-empty-t{font-size:.85rem;font-weight:600;color:#7A6090;margin-bottom:.2rem}
+.em-empty-s{font-size:.72rem;color:#C0B0D0}
+.an-li-main{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0}
+/* ─── WEEKLY REPORT ─── */
+.wr-row{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #F0E8F8;gap:1rem}
+.wr-row:last-child{border-bottom:none}
+.wr-label{font-size:.72rem;font-weight:600;color:#7A6090;white-space:nowrap}
+.wr-value{font-size:.75rem;color:#1A0030;font-weight:500}
+.wr-toggle{position:relative;width:40px;height:22px;background:#D0C8DC;border-radius:11px;cursor:pointer;transition:background .3s;border:none;flex-shrink:0;padding:0}
+.wr-toggle.on{background:var(--su)}
+.wr-toggle::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:white;transition:all .3s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.wr-toggle.on::after{left:20px}
+.wr-select{padding:.35rem .6rem;border:1.5px solid #E0D6EE;border-radius:6px;font-family:'Inter',sans-serif;font-size:.72rem;color:#1A0030;background:white;outline:none;cursor:pointer}
+.wr-select:focus{border-color:var(--or)}
+.wr-badge{padding:.15rem .5rem;border-radius:100px;font-size:.6rem;font-weight:600;white-space:nowrap}
+.wr-badge-on{background:rgba(10,122,50,.1);color:var(--su)}
+.wr-badge-off{background:rgba(0,0,0,.06);color:#888}
+.wr-badge-sent{background:rgba(201,148,58,.12);color:#8B6914}
+.wr-empty{padding:2rem;text-align:center;color:#A98EBF;font-size:.78rem}
+/* ─── NOTIFICATIONS ─── */
+.ah-notif{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:1rem}
+.ah-notif:hover{background:rgba(255,255,255,.1);border-color:rgba(201,148,58,.3)}
+.ah-notif-dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#ff5252;border:2px solid #0D0508}
+.ah-notif-panel{position:absolute;top:calc(100% + 8px);right:0;width:360px;max-height:420px;overflow-y:auto;background:#1A0A0D;border:1px solid rgba(201,148,58,.2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .3s cubic-bezier(.23,1,.32,1)}
+.ah-notif-panel.open{opacity:1;visibility:visible;transform:translateY(0)}
+.ah-np-head{padding:1rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1A0A0D;z-index:2}
+.ah-np-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--or)}
+.ah-np-clear{font-size:.65rem;color:rgba(255,255,255,.3);cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif;transition:color .2s}
+.ah-np-clear:hover{color:var(--or)}
+.ah-ni{padding:.85rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:background .2s;display:flex;gap:.7rem;align-items:flex-start}
+.ah-ni:hover{background:rgba(255,255,255,.03)}
+.ah-ni.unread{background:rgba(201,148,58,.04)}
+.ah-ni-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem}
+.ah-ni-body{flex:1;min-width:0}
+.ah-ni-title{font-size:.78rem;font-weight:600;color:#fff;margin-bottom:.15rem}
+.ah-ni-msg{font-size:.7rem;color:rgba(255,255,255,.4);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ah-ni-time{font-size:.6rem;color:rgba(255,255,255,.2);margin-top:.3rem}
+.ah-ni-dismiss{background:none;border:none;color:rgba(255,255,255,.15);font-size:.85rem;cursor:pointer;padding:.2rem;transition:color .2s;flex-shrink:0}
+.ah-ni-dismiss:hover{color:#ff5252}
+.ah-np-empty{padding:2.5rem;text-align:center;color:rgba(255,255,255,.2);font-size:.8rem}
+/* ─── TOOLBAR ─── */
+.toolbar{background:white;border-bottom:1px solid #E8E0F0;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.tb-l{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.tb-search{display:flex;align-items:center;gap:.5rem;background:#F5F0FA;border:1px solid #E0D6EE;border-radius:8px;padding:.45rem .9rem}
+.tb-search input{background:none;border:none;outline:none;font-family:'Inter',sans-serif;font-size:.82rem;color:#1A0030;width:200px}
+.tb-search input::placeholder{color:#A98EBF}
+.tb-search svg{width:14px;height:14px;stroke:#A98EBF}
+.tb-filter{display:flex;gap:.4rem;flex-wrap:wrap}
+.tbf-btn{padding:.45rem .9rem;border-radius:100px;font-size:.72rem;font-weight:600;border:1px solid #E0D6EE;background:white;color:#7A6090;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.tbf-btn:hover,.tbf-btn.on{background:var(--nr);color:var(--or);border-color:var(--nr)}
+.tb-r{display:flex;align-items:center;gap:.8rem}
+.tb-add{background:linear-gradient(135deg,var(--bx),var(--bxl));color:#fff;border:none;padding:.65rem 1.2rem;border-radius:8px;font-size:.75rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.tb-add:hover{box-shadow:0 6px 20px rgba(107,15,26,.3);transform:translateY(-1px)}
+/* ─── PRODUCTS GRID ─── */
+.main{padding:2rem;max-width:1400px;margin:0 auto}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.prod-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #E8E0F0;transition:all .35s cubic-bezier(.23,1,.32,1);position:relative}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(107,15,26,.1);border-color:rgba(201,148,58,.3)}
+.prod-card.sold{opacity:.55}
+.prod-card.sold::before{content:'VENDU';position:absolute;top:12px;left:12px;z-index:5;background:var(--er);color:#fff;padding:.2rem .7rem;border-radius:100px;font-size:.58rem;font-weight:700;letter-spacing:.08em}
+.prod-card.sold-out{opacity:.7}
+.prod-card.sold-out::before{content:'RUPTURE';position:absolute;top:12px;left:12px;z-index:5;background:#666;color:#fff;padding:.2rem .7rem;border-radius:100px;font-size:.58rem;font-weight:700;letter-spacing:.08em}
+.pc-head{height:120px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pc-head-bg{position:absolute;inset:0;transition:transform .5s}
+.prod-card:hover .pc-head-bg{transform:scale(1.05)}
+.pc-emoji{font-size:2rem;font-weight:700;font-family:'Syne',sans-serif;position:relative;z-index:2;color:rgba(255,255,255,.6);text-transform:uppercase;transition:transform .4s;text-shadow:0 4px 12px rgba(0,0,0,.3)}
+.prod-card:hover .pc-emoji{transform:scale(1.15) translateY(-4px)}
+.pc-body{padding:1.2rem}
+.pc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.pc-cat{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.pc-id{font-size:.6rem;color:#A98EBF;font-weight:500}
+.pc-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:#1A0030;margin-bottom:.4rem;line-height:1.2}
+.pc-desc{font-size:.72rem;color:#7A6090;font-weight:400;line-height:1.5;margin-bottom:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.7rem;border-top:1px solid #F0E8F8}
+.pc-price{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--bx)}
+.pc-old{font-size:.7rem;color:#A98EBF;text-decoration:line-through;font-weight:400;font-family:'Inter',sans-serif}
+.pc-stock{display:flex;align-items:center;gap:.3rem;font-size:.65rem;font-weight:600}
+.stock-in{color:var(--su)}.stock-low{color:var(--or)}.stock-out{color:var(--er)}
+.pc-actions{display:flex;gap:.4rem;padding:.7rem 1.2rem;background:#FAF8FC;border-top:1px solid #F0E8F8}
+.pca-btn{flex:1;padding:.5rem;border-radius:6px;font-size:.65rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;text-align:center;border:none}
+.pca-edit{background:#E8E0F0;color:#3B0066}.pca-edit:hover{background:#D8CEE8}
+.pca-sold{background:rgba(211,47,47,.1);color:var(--er)}.pca-sold:hover{background:rgba(211,47,47,.2)}
+.pca-stock-btn{background:rgba(10,122,50,.1);color:var(--su)}.pca-stock-btn:hover{background:rgba(10,122,50,.2)}
+.pca-stock-btn.out{background:rgba(255,152,0,.1);color:#E65100}.pca-stock-btn.out:hover{background:rgba(255,152,0,.2)}
+/* ─── MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .35s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:white;border-radius:20px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;padding:2rem;box-shadow:0 24px 64px rgba(0,0,0,.25);transform:scale(.92) translateY(20px);transition:all .35s cubic-bezier(.23,1,.32,1)}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #F0E8F8}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--nr)}
+.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid #E0D6EE;background:white;color:#A98EBF;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{border-color:var(--or);color:var(--or)}
+.mfield{margin-bottom:1rem}
+.mlbl{font-size:.7rem;font-weight:700;color:#7A6090;letter-spacing:.05em;margin-bottom:.3rem;display:block}
+.minput,.msel,.mtxt{width:100%;padding:.75rem 1rem;border:1.5px solid #E0D6EE;border-radius:8px;font-family:'Inter',sans-serif;font-size:.85rem;color:#1A0030;outline:none;transition:border-color .2s;background:white}
+.minput:focus,.msel:focus,.mtxt:focus{border-color:var(--or)}
+.minput::placeholder,.mtxt::placeholder{color:#C0B0D0}
+.mtxt{resize:vertical;min-height:80px;line-height:1.6}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.mbtn{width:100%;background:linear-gradient(135deg,var(--bx),var(--bxl));color:#fff;border:none;padding:1rem;border-radius:8px;font-size:.82rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;margin-top:.5rem}
+.mbtn:hover{box-shadow:0 6px 20px rgba(107,15,26,.3);transform:translateY(-1px)}
+.mbtn-2{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr)}
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:999;background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.25);border-radius:12px;padding:1rem 1.5rem;font-size:.82rem;font-weight:500;color:#fff;transform:translateY(120px) scale(.95);opacity:0;transition:all .45s cubic-bezier(.23,1,.32,1);max-width:320px;display:flex;align-items:center;gap:.8rem;pointer-events:none}
+.toast.show{transform:translateY(0) scale(1);opacity:1}
+.ti{width:32px;height:32px;border-radius:8px;background:rgba(201,148,58,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+/* ─── EMPTY ─── */
+.empty-state{text-align:center;padding:4rem 2rem;color:#A98EBF}
+.empty-state .empty-em{font-size:3.5rem;margin-bottom:1rem;display:block;opacity:.4}
+.empty-state .empty-t{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:600;color:#7A6090;margin-bottom:.3rem}
+.empty-state .empty-s{font-size:.82rem;color:#C0B0D0}
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px){.admin-header{padding:.8rem 1rem;flex-wrap:wrap;gap:.5rem}.toolbar{padding:.7rem 1rem}.main{padding:1rem}.prod-grid{grid-template-columns:1fr}.tb-search{flex:1}.tb-search input{width:100%}.ah-stats{display:none}.mrow{grid-template-columns:1fr}}
+/* ─── TEMPLATE EDITOR ─── */
+#te-editor::selection{background:rgba(201,148,58,.3);color:#1A0030}
+#te-editor:focus{border:none;outline:1.5px solid var(--or);box-shadow:inset 0 0 0 1.5px var(--or)}
+#te-preview-content table{width:100%;border-collapse:collapse;font-size:12px}
+#te-preview-content table td,#te-preview-content table th{border:1px solid #E0D6EE;padding:6px 8px}
+#te-preview-content table th{background:#F5F0FA;font-weight:600;text-align:left}
+#te-preview-content a{color:var(--or);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Nadia <span>&</span> co</div>
+    <div class="login-sub">Espace administration · Réservé au personnel</div>
+    <form id="login-form" onsubmit="event.preventDefault();login()" aria-label="Connexion administrateur">
+      <label for="lg-email" class="sr-only">Email administrateur</label>
+      <input class="lg-input" type="email" id="lg-email" placeholder="Email administrateur" autocomplete="email" onkeydown="if(event.key==='Enter')document.getElementById('lg-pass').focus()"/>
+      <label for="lg-pass" class="sr-only">Mot de passe</label>
+      <div class="password-wrap">
+        <input class="lg-input" type="password" id="lg-pass" placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"/>
+        <button class="password-toggle" type="button" onclick="togglePassword()" aria-label="Afficher le mot de passe" tabindex="-1">
+          <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="4" y1="4" x2="20" y2="20"/>
+          </svg>
+        </button>
+      </div>
+      <button class="lg-btn" type="submit" onclick="login()">Connexion sécurisée</button>
+    </form>
+    <div class="lg-divider"><span>ou</span></div>
+    <button class="lg-btn-google" onclick="loginGoogle()">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#fff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#fff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Connexion avec Google
+    </button>
+    <div class="lg-divider"><span>ou</span></div>
+    <button class="lg-btn-demo" onclick="enterDemoMode()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Mode Démo — Test sans connexion
+    </button>
+    <p class="lg-demo-hint">Les données seront stockées localement (localStorage). Aucun compte requis.</p>
+    <div class="lg-error" id="lg-error"></div>
+    <div class="login-powered">Connexion sécurisée · Nadia & co 2026</div>
+    <div style="margin-top:1rem"><a href="index.html" style="color:rgba(255,255,255,.2);font-size:.7rem;text-decoration:none">Retour au site</a></div>
+  </div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="admin-header" id="admin-header" style="display:none">
+  <div class="ah-l">
+    <div class="ah-logo">Nadia <span>&</span> co</div>
+    <div class="ah-badge">Administration</div>
+    <div class="ah-badge ah-badge-demo" id="demo-badge" style="display:none"><span class="material-icons" style="font-size:.8rem;vertical-align:-2px">science</span> Démo</div>
+  </div>
+  <div class="ah-r">
+    <div class="ah-stats">
+      <div class="ah-stat"><div class="ah-stat-n" id="stat-total">0</div><div class="ah-stat-l">Total</div></div>
+      <div class="ah-stat"><div class="ah-stat-n" id="stat-active" style="color:var(--su)">0</div><div class="ah-stat-l">Actifs</div></div>
+      <div class="ah-stat"><div class="ah-stat-n" id="stat-sold" style="color:var(--er)">0</div><div class="ah-stat-l">Vendus</div></div>
+    </div>
+    <div class="ah-notif" id="notif-bell" onclick="toggleNotifPanel()" title="Notifications">
+      <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17a4 4 0 008 0"/><path d="M10 3V2"/><path d="M15 7a5 5 0 00-10 0c0 4-2 6-2 6h14s-2-2-2-6"/></svg>
+      <div class="ah-notif-dot" id="notif-dot" style="display:none"></div>
+      <div class="ah-notif-panel" id="notif-panel">
+        <div class="ah-np-head">
+          <span class="ah-np-title">Notifications</span>
+          <button class="ah-np-clear" onclick="event.stopPropagation();clearNotifs()">Tout marquer lu</button>
+        </div>
+        <div id="notif-list"></div>
+      </div>
+    </div>
+    <div class="ah-emailjs" id="ah-emailjs" title="Statut EmailJS — cliquer pour configurer" onclick="openEmailConfig()">
+      <span class="ah-emailjs-dot" id="ah-emailjs-dot"></span>
+      <span class="ah-emailjs-label" id="ah-emailjs-label">Email</span>
+    </div>
+    <button class="ah-logout" id="demo-exit-btn" onclick="exitDemoMode()" style="display:none"><span class="material-icons">logout</span> Quitter le mode démo</button>
+    <button class="ah-logout" id="logout-btn" onclick="logout()">Déconnexion</button>
+  </div>
+</header>
+
+<!-- ═══ TOOLBAR ═══ -->
+<div class="toolbar" id="toolbar" style="display:none">
+  <div class="tb-l">
+    <div class="tb-filter" style="margin-right:1rem">
+      <button class="tbf-btn on" onclick="switchTab('products',this)">Produits</button>
+      <button class="tbf-btn" onclick="switchTab('newsletter',this)">Newsletter</button>
+      <button class="tbf-btn" onclick="switchAnalytics(this)">Analytics</button>
+      <button class="tbf-btn" onclick="switchEmails(this)">Emails</button>
+    </div>
+    <div class="tb-search" id="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+      <label for="search-input" class="sr-only">Rechercher un produit</label>
+      <input type="text" placeholder="Rechercher un produit..." id="search-input" oninput="renderProducts()"/>
+    </div>
+    <div class="tb-filter" id="filter-wrap">
+      <button class="tbf-btn on" onclick="setFilter('all',this)">Tous</button>
+      <button class="tbf-btn" onclick="setFilter('active',this)">Actifs</button>
+      <button class="tbf-btn" onclick="setFilter('sold',this)">Vendus</button>
+      <button class="tbf-btn" onclick="setFilter('out',this)">Rupture</button>
+    </div>
+  </div>
+  <div class="tb-r">
+    <button class="tb-add" id="add-btn" onclick="openAddModal()">+ Nouveau produit</button>
+    <button class="tb-add" id="emailjs-btn" onclick="openEmailConfig()" style="background:linear-gradient(135deg,#7A6090,#9B7FB0);flex:0;gap:.4rem"><span class="material-icons">email</span> Email</button>
+  </div>
+</div>
+
+<!-- ═══ MAIN PRODUITS ═══ -->
+<main class="main" id="main" style="display:none">
+  <div class="prod-grid" id="prod-grid"></div>
+</main>
+
+<!-- ═══ NEWSLETTER SECTION ═══ -->
+<main class="main" id="main-nl" style="display:none">
+  <div style="max-width:800px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--nr)">Abonnés Newsletter</div>
+        <p style="font-size:.8rem;color:#7A6090">Gérez les inscriptions à la newsletter du site</p>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <button class="pca-btn pca-stock-btn" onclick="exportSubscribers()" style="padding:.6rem 1.2rem">Exporter (CSV)</button>
+      </div>
+    </div>
+    <div id="nl-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem"></div>
+    <div id="nl-table-wrap" style="background:white;border-radius:16px;border:1px solid #E8E0F0;overflow:hidden"></div>
+  </div>
+</main>
+
+<!-- ═══ ANALYTICS SECTION ═══ -->
+<main class="main" id="main-analytics" style="display:none">
+  <div class="an-header">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--nr)">Tableau de Bord</div>
+      <p style="font-size:.8rem;color:#7A6090">Statistiques de visites, produits et ventes</p>
+    </div>
+    <button class="pca-btn pca-stock-btn" onclick="loadAnalytics()" style="padding:.6rem 1.2rem">Actualiser</button>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="an-cards" id="an-cards"></div>
+
+  <!-- Charts grid -->
+  <div class="an-grid">
+    <div class="an-card">
+      <div class="an-card-title">Pages les plus visitées</div>
+      <div id="an-pages" class="an-list"></div>
+    </div>
+    <div class="an-card">
+      <div class="an-card-title">Produits les plus vus</div>
+      <div id="an-products" class="an-list"></div>
+    </div>
+  </div>
+
+  <div class="an-grid">
+    <div class="an-card">
+      <div class="an-card-title">Commandes récentes</div>
+      <div id="an-orders" class="an-list"></div>
+    </div>
+    <div class="an-card">
+      <div class="an-card-title">Alertes stocks</div>
+      <div id="an-stock-alerts" class="an-list"></div>
+    </div>
+  </div>
+
+  <div class="an-grid">
+    <div class="an-card">
+      <div class="an-card-title">Visiteurs &amp; Cookies</div>
+      <div id="an-visitors" class="an-list"></div>
+    </div>
+    <div class="an-card">
+      <div class="an-card-title">Sessions &amp; Engagement</div>
+      <div id="an-sessions" class="an-list"></div>
+    </div>
+  </div>
+
+  <!-- Firebase Health -->
+  <div class="an-grid">
+    <div class="an-card an-card-full">
+      <div class="an-card-title" style="display:flex;align-items:center;gap:.6rem">
+        <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">local_fire_department</span> Connexion Firebase</span>
+        <span class="fb-badge" id="fb-badge">…</span>
+      </div>
+      <div id="fb-status">
+        <div class="an-empty">Analyse de la connexion...</div>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap">
+        <button class="pca-btn pca-stock-btn" onclick="runFirebaseDiagnostic()" style="flex:0;padding:.5rem 1.2rem"><span class="material-icons">refresh</span> Tester la connexion</button>
+        <button class="pca-btn pca-edit" onclick="document.getElementById('fb-details').classList.toggle('open')" style="flex:0;padding:.5rem 1.2rem"><span class="material-icons">assignment</span> Détails techniques</button>
+      </div>
+      <div id="fb-details" style="display:none;margin-top:.8rem;padding:.8rem;background:#F5F0FA;border-radius:8px;font-size:.68rem;color:#7A6090;line-height:1.6;font-family:monospace;white-space:pre-wrap;overflow-x:auto"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══ EMAILS DASHBOARD ═══ -->
+<main class="main" id="main-emails" style="display:none">
+  <div class="an-header">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--nr)"><span class="material-icons">email</span> Historique des Emails</div>
+      <p style="font-size:.8rem;color:#7A6090">Suivi des envois d'alertes et notifications</p>
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <button class="pca-btn pca-edit" onclick="clearEmailHistory()" id="em-clear-btn" style="padding:.6rem 1.2rem"><span class="material-icons">delete</span> Effacer</button>
+      <button class="pca-btn pca-stock-btn" onclick="loadEmailDashboard()" style="padding:.6rem 1.2rem">Actualiser</button>
+    </div>
+  </div>
+  <div class="an-cards" id="em-cards"></div>
+  <div class="an-grid">
+    <div class="an-card an-card-full">
+      <div class="an-card-title">Derniers envois</div>
+      <div id="em-history" class="an-list"></div>
+    </div>
+  </div>
+
+  <!-- Rapport hebdomadaire -->
+  <div class="an-grid">
+    <div class="an-card an-card-full">
+      <div class="an-card-title" style="display:flex;align-items:center;gap:.6rem">
+        <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">bar_chart</span> Rapport hebdomadaire</span>
+      </div>
+      <div id="wr-settings" style="padding:0 0 .5rem 0">
+        <div class="an-empty">Chargement...</div>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap">
+        <button class="pca-btn pca-stock-btn" id="wr-send-btn" onclick="sendWeeklyReportNow()" style="flex:0;padding:.5rem 1.2rem"><span class="material-icons">send</span> Envoyer le rapport maintenant</button>
+        <button class="pca-btn pca-edit" onclick="document.getElementById('wr-result').classList.toggle('open')" style="flex:0;padding:.5rem 1.2rem"><span class="material-icons">assignment</span> Dernier rapport</button>
+        <button class="pca-btn pca-edit" onclick="openTemplateEditor()" style="flex:0;padding:.5rem 1.2rem"><span class="material-icons">edit</span> Personnaliser le template</button>
+      </div>
+      <div id="wr-result" style="display:none;margin-top:.8rem;padding:.8rem;background:#F5F0FA;border-radius:8px;font-size:.68rem;color:#7A6090;line-height:1.6;font-family:monospace;white-space:pre-wrap;overflow-x:auto"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">Ajouter un produit</div>
+      <button class="modal-close" onclick="closeModal()">Fermer</button>
+    </div>
+    <input type="hidden" id="edit-id"/>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="f-name">Nom du produit *</label><input class="minput" id="f-name" placeholder="Ex: Escarpins Élégance"/></div>          <div class="mfield"><label class="mlbl" for="f-image">Photo du produit</label>
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <input class="minput" type="file" id="f-image" accept="image/*" style="flex:1;padding:.5rem"/>
+              <button class="pca-btn pca-edit" onclick="document.getElementById('f-image').click()" type="button" style="white-space:nowrap">Choisir</button>
+            </div>
+            <div id="image-preview" style="margin-top:.5rem;display:none">
+              <img id="preview-img" style="width:80px;height:80px;border-radius:8px;object-fit:cover;border:2px solid #E0D6EE"/>
+              <button class="pca-btn" onclick="removeImage()" type="button" style="font-size:.6rem;padding:.25rem .5rem;margin-left:.5rem;background:rgba(211,47,47,.1);color:var(--er)">Retirer</button>
+              <div id="upload-progress-wrap" style="display:none;margin-top:.5rem;width:100%">
+                <div style="display:flex;justify-content:space-between;font-size:.65rem;color:#7A6090;margin-bottom:.3rem">
+                  <span id="upload-status">Upload en cours...</span>
+                  <span id="upload-pct">0%</span>
+                </div>
+                <div style="width:100%;height:4px;background:#E8E0F0;border-radius:4px;overflow:hidden">
+                  <div id="upload-progress" style="width:0%;height:100%;background:linear-gradient(90deg,var(--or),var(--orl));border-radius:4px;transition:width .3s"></div>
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="f-image-url"/>
+          </div>
+    </div>
+    <div class="mfield"><label class="mlbl" for="f-desc">Description</label><textarea class="mtxt" id="f-desc" placeholder="Description du produit..." rows="2"></textarea></div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="f-price">Prix (FCFA) *</label><input class="minput" type="number" id="f-price" placeholder="Ex: 35000"/></div>
+      <div class="mfield"><label class="mlbl" for="f-stock">Stock *</label><input class="minput" type="number" id="f-stock" placeholder="Ex: 10" value="5"/></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="f-cat">Catégorie *</label>
+        <select class="msel" id="f-cat">
+          <option value="food">Amuse-bouches</option>
+          <option value="mode">Chaussures</option>
+          <option value="bazin">Pagnes & Bazin</option>
+          <option value="access">Accessoires</option>
+        </select>
+      </div>
+      <div class="mfield"><label class="mlbl" for="f-tag">Tag</label>
+        <select class="msel" id="f-tag">
+          <option value="">Aucun</option>
+          <option value="new">Nouveau</option>
+          <option value="hot">Populaire</option>
+          <option value="promo">Promo</option>
+        </select>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="f-bg">Couleur fond (dégradé)</label><input class="minput" id="f-bg" placeholder="Ex: linear-gradient(135deg,#1A0A0D,#3D2008)" value="linear-gradient(135deg,#1A0A0D,#3D2008)"/></div>
+      <div class="mfield"><label class="mlbl" for="f-old">Ancien prix (optionnel)</label><input class="minput" type="number" id="f-old" placeholder="Ex: 42000"/></div>
+    </div>
+    <button class="mbtn" id="modal-btn" onclick="saveProduct()">Enregistrer le produit</button>
+  </div>
+</div>
+
+<!-- ═══ EMAILJS MODAL ═══ -->
+<div class="modal-overlay" id="emailjs-modal">
+  <div class="modal" style="width:500px">
+    <div class="modal-head">
+      <div class="modal-title" id="emailjs-modal-title"><span class="material-icons">email</span> Configurer EmailJS</div>
+      <button class="modal-close" onclick="closeEmailModal()">Fermer</button>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <div class="ej-status-bar" id="ej-status-bar">
+        <span id="ej-status-icon"><span class="material-icons">settings</span></span>
+        <span id="ej-status-text">Vérification de la configuration...</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.2rem;padding:1rem;background:#FFF8F0;border:1px solid rgba(201,148,58,.3);border-radius:12px;font-size:.78rem;color:#6B4F1A;line-height:1.6">
+      <strong>Pour recevoir des alertes email</strong> (stocks bas, nouvelles commandes, etc.), vous devez :
+      <ol style="margin:.5rem 0 0 1.2rem;padding:0">
+        <li>Créer un compte gratuit sur <a href="https://www.emailjs.com/" target="_blank" style="color:var(--or);font-weight:600">emailjs.com</a></li>
+        <li>Ajouter un service email (Gmail, Outlook, etc.)</li>
+        <li>Créer un template avec les variables : <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_title}}</code>, <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_message}}</code></li>
+        <li>Copier les 3 clés ci-dessous et les coller dans les champs</li>
+      </ol>
+    </div>
+
+    <div class="ej-field">
+      <label class="ej-label" for="emailjs-pk"><span class="material-icons" style="font-size:.9rem;vertical-align:-2px">key</span> Public Key</label>
+      <input class="ej-input" id="emailjs-pk" placeholder="ex: user_xxxxx_yyyyy" autocomplete="off" oninput="updateEmailStatus()"/>
+    </div>
+    <div class="ej-field">
+      <label class="ej-label" for="emailjs-sid"><span class="material-icons" style="font-size:.9rem;vertical-align:-2px">dns</span> Service ID</label>
+      <input class="ej-input" id="emailjs-sid" placeholder="ex: service_abc123" autocomplete="off" oninput="updateEmailStatus()"/>
+    </div>
+    <div class="ej-field">
+      <label class="ej-label" for="emailjs-tid"><span class="material-icons" style="font-size:.9rem;vertical-align:-2px">edit_note</span> Template ID</label>
+      <input class="ej-input" id="emailjs-tid" placeholder="ex: template_xyz789" autocomplete="off" oninput="updateEmailStatus()"/>
+    </div>
+
+    <div class="ej-actions">
+      <button class="pca-btn pca-edit" onclick="testEmailConfig()" id="ej-test-btn" style="flex:1.5;padding:.75rem"><span class="material-icons">rocket_launch</span> Tester l'envoi</button>
+      <button class="mbtn-2 mbtn" onclick="saveEmailConfig()" id="ej-save-btn" style="flex:2;margin-top:0;padding:.75rem"><span class="material-icons">save</span> Enregistrer</button>
+    </div>
+
+    <div id="ej-result" style="margin-top:.8rem;display:none"></div>
+
+    <div style="margin-top:1rem;text-align:center">
+      <a href="https://www.emailjs.com/" target="_blank" style="color:var(--or);font-size:.75rem;text-decoration:none;font-weight:600">Créer un compte EmailJS gratuit →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TEMPLATE EDITOR MODAL ═══ -->
+<div class="modal-overlay" id="template-editor-modal">
+  <div class="modal" style="width:700px;max-width:95vw">
+    <div class="modal-head">
+      <div class="modal-title"><span class="material-icons">edit</span> Personnaliser le template email</div>
+      <button class="modal-close" onclick="closeTemplateEditor()">Fermer</button>
+    </div>
+
+    <p style="font-size:.75rem;color:#7A6090;margin-bottom:1rem;line-height:1.6">
+      Éditez le code HTML du rapport hebdomadaire. Utilisez les variables <code style="background:#F0E8F8;padding:1px 5px;border-radius:3px;font-size:.68rem">{{variable}}</code> ci-dessous pour insérer les données dynamiques.
+    </p>
+
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;padding:.6rem .8rem;background:#FAF8FC;border:1px solid #F0E8F8;border-radius:8px;font-size:.68rem;color:#7A6090">
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_week}}</code> Semaine</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_range}}</code> Plage de dates</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_total}}</code> Total</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_success}}</code> Succès</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_failed}}</code> Échecs</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_rate}}</code> Taux</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_top_type}}</code> Type principal</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_details}}</code> Détails</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{report_date}}</code> Date</span>
+      <span><code style="background:#E8E0F0;padding:1px 4px;border-radius:3px">{{site_name}}</code> Site</span>
+    </div>
+
+    <div style="margin-bottom:.8rem;display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="pca-btn pca-stock-btn" onclick="previewTemplate()" style="flex:0;padding:.4rem .9rem;font-size:.68rem"><span class="material-icons">visibility</span> Aperçu</button>
+      <button class="pca-btn pca-edit" onclick="resetCustomTemplate()" style="flex:0;padding:.4rem .9rem;font-size:.68rem"><span class="material-icons">restore</span> Rétablir le template par défaut</button>
+      <span id="te-status" style="font-size:.68rem;color:#7A6090;align-self:center;margin-left:auto"></span>
+    </div>
+
+    <div style="border:1.5px solid #E0D6EE;border-radius:8px;overflow:hidden">
+      <div style="background:#1A0030;color:#D0C0E0;padding:.4rem .8rem;font-size:.65rem;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:.5rem">
+        <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">edit_note</span> Éditeur HTML</span>
+        <span style="color:#7A6090;font-weight:400;font-size:.6rem">— Glissez les variables ci-dessus dans votre code</span>
+      </div>
+      <textarea id="te-editor" spellcheck="false" style="width:100%;height:350px;border:none;resize:vertical;padding:1rem;font-family:'Cascadia Code','Fira Code',monospace;font-size:.75rem;line-height:1.7;background:#FAF8FC;color:#1A0030;outline:none"></textarea>
+    </div>
+
+    <div id="te-preview" style="display:none;margin-top:1rem;border:1.5px solid #E0D6EE;border-radius:8px;overflow:hidden">
+      <div style="background:#F0E8F8;padding:.4rem .8rem;font-size:.65rem;font-weight:600;color:#7A6090;letter-spacing:.05em;display:flex;align-items:center;gap:.5rem">
+        <span><span class="material-icons" style="font-size:1rem;vertical-align:-2px">visibility</span> Aperçu</span>
+        <button class="pca-btn" onclick="document.getElementById('te-preview').style.display='none'" style="margin-left:auto;padding:.2rem .5rem;font-size:.6rem">Fermer</button>
+      </div>
+      <div id="te-preview-content" style="padding:1rem;max-height:400px;overflow-y:auto;background:#fff"></div>
+    </div>
+
+    <div class="ej-actions" style="margin-top:1rem">
+      <button class="pca-btn pca-edit" onclick="closeTemplateEditor()" style="flex:1;padding:.75rem">Annuler</button>
+      <button class="mbtn-2 mbtn" onclick="saveCustomTemplate()" id="te-save-btn" style="flex:2;margin-top:0;padding:.75rem"><span class="material-icons">save</span> Sauvegarder le template</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"><div class="ti" id="toast-icon"></div><span id="toast-msg"></span></div>
+
+<script>
+/* ════════════════════════════════════════════
+   NADIA & CO — PANEL ADMIN
+   ════════════════════════════════════════════ */    // ─── ÉTAT DE L'APPLICATION ───
+let currentUser = null;
+let currentDocId = null; // ID Firestore du document en cours d'édition
+let currentFile = null;  // Fichier image sélectionné
+let demoMode = localStorage.getItem('nadia_demo_mode') === 'true';  // Mode démo sans Firebase
+
+// ─── MODE DÉMO ───
+function enterDemoMode() {
+  demoMode = true;
+  localStorage.setItem('nadia_demo_mode', 'true');
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('admin-header').style.display = 'flex';
+  document.getElementById('toolbar').style.display = 'flex';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('demo-badge').style.display = 'inline-block';
+  document.getElementById('demo-exit-btn').style.display = 'inline-block';
+  document.getElementById('logout-btn').style.display = 'none';
+  loadProducts();
+  updateStats();
+  loadNotifs();
+  showToast('Mode Démo activé — Données stockées localement','science');
+}
+
+function exitDemoMode() {
+  demoMode = false;
+  localStorage.removeItem('nadia_demo_mode');
+  document.getElementById('demo-badge').style.display = 'none';
+  document.getElementById('demo-exit-btn').style.display = 'none';
+  document.getElementById('logout-btn').style.display = 'inline-block';
+  showLogin();
+}
+
+// ─── AUTH ───
+// Vérifier si l'utilisateur est déjà connecté
+window.firebaseApp.auth.onAuthStateChanged(user => {
+  if (user) {
+    currentUser = user;
+    showAdmin();
+  } else if (demoMode) {
+    // Mode démo — on entre directement sans Firebase Auth
+    showAdmin();
+  } else {
+    showLogin();
+  }
+});
+
+function showAdmin() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('admin-header').style.display = 'flex';
+  document.getElementById('toolbar').style.display = 'flex';
+  document.getElementById('main').style.display = 'block';
+  if (demoMode) {
+    document.getElementById('demo-badge').style.display = 'inline-block';
+    document.getElementById('demo-exit-btn').style.display = 'inline-block';
+    document.getElementById('logout-btn').style.display = 'none';
+  }
+  loadProducts();
+  updateStats();
+  loadNotifs();
+  updateEmailjsHeaderStatus();
+  
+  // Vérifier si un rapport hebdomadaire doit être envoyé
+  setTimeout(() => {
+    const reportCheck = firebaseApp.checkWeeklyReport();
+    if (reportCheck.shouldSend) {
+      firebaseApp.sendWeeklyReport().then(r => {
+        if (r.success) showToast('Rapport hebdomadaire envoyé automatiquement','bar_chart');
+      }).catch(()=>{});
+    }
+  }, 3000);
+  
+  if (demoMode) {
+    showToast('Mode Démo — Les données sont stockées localement','science');
+  } else {
+    showToast('Bienvenue dans l\'administration, ' + (currentUser.email || ''));
+  }
+}
+
+function showLogin() {
+  demoMode = false;
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('admin-header').style.display = 'none';
+  document.getElementById('toolbar').style.display = 'none';
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('main-nl').style.display = 'none';
+  document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('demo-badge').style.display = 'none';
+  document.getElementById('demo-exit-btn').style.display = 'none';
+  document.getElementById('logout-btn').style.display = 'inline-block';
+}
+
+function login() {
+  const email = document.getElementById('lg-email').value.trim();
+  const pass = document.getElementById('lg-pass').value;
+  if (!email || !pass) {
+    document.getElementById('lg-error').textContent = 'Veuillez entrer email et mot de passe';
+    return;
+  }
+  firebaseApp.loginUser(email, pass)
+    .then(result => {
+      if (result.success) {
+        document.getElementById('lg-error').textContent = '';
+        document.getElementById('lg-pass').value = '';
+        // Reset password toggle state
+        const pwToggle = document.querySelector('.password-toggle');
+        if (pwToggle && pwToggle.classList.contains('showing')) {
+          pwToggle.click();
+        }
+      } else {
+        let msg = '';
+        if (result.code === 'auth/user-not-found') msg = 'Utilisateur inconnu';
+        else if (result.code === 'auth/wrong-password') msg = 'Mot de passe incorrect';
+        else if (result.code === 'auth/invalid-credential') msg = 'Email ou mot de passe incorrect';
+        else msg = result.error || 'Erreur de connexion';
+        document.getElementById('lg-error').textContent = msg;
+      }
+    });
+}
+
+function logout() {
+  firebaseApp.logoutUser();
+  showLogin();
+}
+
+// ─── IMAGE UPLOAD ───
+document.getElementById('f-image').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  currentFile = file;
+  // Preview
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const preview = document.getElementById('image-preview');
+    preview.style.display = 'flex';
+    preview.style.alignItems = 'center';
+    document.getElementById('preview-img').src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function removeImage() {
+  currentFile = null;
+  document.getElementById('f-image').value = '';
+  document.getElementById('image-preview').style.display = 'none';
+  document.getElementById('f-image-url').value = '';
+  document.getElementById('upload-progress-wrap').style.display = 'none';
+  document.getElementById('upload-progress').style.width = '0%';
+}
+
+// DEFAULT_PRODUCTS est déjà défini dans firebase-config.js — on l'utilise directement
+
+// ─── STORAGE (Firestore) ───
+let allProducts = [];
+let productsLoaded = false;
+
+async function loadProducts() {
+  try {
+    await firebaseApp.seedProducts(); // Seed si vide
+    allProducts = await firebaseApp.getProducts();
+    productsLoaded = true;
+    renderProducts();
+    updateStats();
+  } catch (err) {
+    console.error('Erreur chargement produits:', err);
+    showToast('Erreur de chargement: ' + err.message);
+    // Fallback vers localStorage
+    fallbackToLocal();
+  }
+}
+
+function fallbackToLocal() {
+  let data = localStorage.getItem('nadia_products');
+  allProducts = data ? JSON.parse(data) : [...(window.firebaseApp?.DEFAULT_PRODUCTS || [])];
+  productsLoaded = true;
+  renderProducts();
+  updateStats();
+}
+
+async function saveProducts(products) {
+  // Sauvegarde en local d'abord
+  const data = JSON.stringify(products.map(p => {
+    const { id:docId, ...rest } = p;
+    return { ...rest, id: rest.id || p.id };
+  }));
+  localStorage.setItem('nadia_products', data);
+  localStorage.setItem('nadia_products_cache', data);
+  allProducts = products;
+  updateStats();
+}
+
+function nextId(products) {
+  const nums = products.map(p => parseInt(p.id)).filter(n => !isNaN(n));
+  return nums.length > 0 ? Math.max(...nums) + 1 : 1;
+}
+
+function getFirestoreId(product) {
+  // L'ID Firestore est stocké comme 'id' du document
+  return product._firestoreId || null;
+}
+
+// ─── FILTERS ───
+let currentFilter = 'all';
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts();
+}
+
+// ─── RENDER ───
+function renderProducts() {
+  if (!productsLoaded) {
+    document.getElementById('prod-grid').innerHTML = '<div class="empty-state"><div class="empty-t">Chargement des produits...</div></div>';
+    return;
+  }
+  let products = [...allProducts];
+  const q = document.getElementById('search-input').value.toLowerCase();
+
+  // Filter
+  if (currentFilter === 'active') products = products.filter(p => p.status === 'active' && p.stock > 0);
+  else if (currentFilter === 'sold') products = products.filter(p => p.status === 'sold');
+  else if (currentFilter === 'out') products = products.filter(p => p.status === 'active' && p.stock === 0);
+
+  // Search
+  if (q) products = products.filter(p => p.name.toLowerCase().includes(q) || p.cl.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+
+  const grid = document.getElementById('prod-grid');
+  if (!products.length) {
+    grid.innerHTML = `<div class="empty-state"><span class="empty-em" style="opacity:.2;font-size:2rem">+</span><div class="empty-t">Aucun produit trouvé</div><div class="empty-s">Ajoutez votre premier produit ou modifiez vos filtres</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = products.map(p => {
+    const isSold = p.status === 'sold';
+    const isOut = p.stock === 0 && !isSold;
+    const cls = isSold ? 'prod-card sold' : isOut ? 'prod-card sold-out' : 'prod-card';
+    const img = p.image || '';
+    const hasImg = img && img.startsWith('http');
+    
+    let stockLabel, stockCls;
+    if (isSold) { stockLabel = 'Vendu'; stockCls = 'stock-out'; }
+    else if (isOut) { stockLabel = 'Rupture'; stockCls = 'stock-out'; }
+    else if (p.stock <= 3) { stockLabel = p.stock + ' restants'; stockCls = 'stock-low'; }
+    else { stockLabel = p.stock + ' en stock'; stockCls = 'stock-in'; }
+
+    const pStr = JSON.stringify(p).replace(/'/g,"&#39;").replace(/"/g,'&quot;');
+
+    return `
+    <div class="${cls}">
+      <div class="pc-head">
+        <div class="pc-head-bg" style="background:${p.bg}"></div>
+        ${hasImg 
+          ? `<img src="${img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2"/>`
+          : `<div class="pc-emoji">${(p.name || '').charAt(0).toUpperCase()}</div>`
+        }
+      </div>
+      <div class="pc-body">
+        <div class="pc-row">
+          <span class="pc-cat">${p.cl}</span>
+          <span class="pc-id">#${p.id}</span>
+        </div>
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-desc">${p.desc}</div>
+        <div class="pc-footer">
+          <div>
+            <div class="pc-price">${p.price.toLocaleString()} FCFA</div>
+            ${p.old ? `<div class="pc-old">${p.old.toLocaleString()} FCFA</div>` : ''}
+          </div>
+          <div class="pc-stock ${stockCls}">
+            <span class="sdot ${isSold ? 'sdot-r' : isOut ? 'sdot-r' : stockCls === 'stock-low' ? 'sdot-y' : 'sdot-g'}"></span> ${stockLabel}
+          </div>
+        </div>
+      </div>
+      <div class="pc-actions">
+        <button class="pca-btn pca-edit" onclick='editProduct(${pStr})'>Modifier</button>
+        ${!isSold ? `<button class="pca-btn pca-sold" onclick="markSold(${p._firestoreId || p.id})">Vendu</button>` : `<button class="pca-btn pca-edit" onclick="reactivate(${p._firestoreId || p.id})">Reactiver</button>`}
+        <button class="pca-btn ${p.stock > 0 ? 'pca-stock-btn' : 'pca-stock-btn out'}" onclick="toggleStock(${p._firestoreId || p.id})">${isOut || isSold ? 'Remettre' : 'Rupture'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── ACTIONS ───
+async function markSold(id) {
+  if (!confirm('Marquer ce produit comme VENDU ? Il sera retiré de la boutique.')) return;
+  const p = allProducts.find(x => (x._firestoreId || x.id) == id);
+  if (!p) return;
+  p.status = 'sold';
+  p.stock = 0;
+  if (p._firestoreId) {
+    await firebaseApp.updateProduct(p._firestoreId, { status: 'sold', stock: 0 });
+  }
+  saveProducts(allProducts);
+  renderProducts();
+  showToast('Produit marqué comme vendu');
+  // Alerte stock + email
+  firebaseApp.createAlert('out_of_stock', 'Produit vendu', p.name + ' a été marqué comme vendu', { productId: p.id })
+    .then(a => { if (a.success) firebaseApp.sendEmailAlert({ type:'out_of_stock', title:'Produit vendu', message: p.name + ' a été marqué comme vendu' }); })
+    .then(() => loadNotifs()).catch(()=>{});
+}
+
+async function reactivate(id) {
+  const p = allProducts.find(x => (x._firestoreId || x.id) == id);
+  if (!p) return;
+  p.status = 'active';
+  p.stock = Math.max(1, p.stock || 1);
+  if (p._firestoreId) {
+    await firebaseApp.updateProduct(p._firestoreId, { status: 'active', stock: p.stock });
+  }
+  saveProducts(allProducts);
+  renderProducts();
+  showToast('Produit réactivé dans la boutique');
+}
+
+async function toggleStock(id) {
+  const p = allProducts.find(x => (x._firestoreId || x.id) == id);
+  if (!p) return;
+  if (p.status === 'sold') {
+    p.status = 'active';
+    p.stock = Math.max(1, p.stock || 1);
+    showToast('Produit réactivé avec stock');
+  } else if (p.stock > 0) {
+    p.stock = 0;
+    showToast('Stock mis à 0 — rupture');
+    // Alerte rupture
+    firebaseApp.createAlert('low_stock', 'Rupture de stock', p.name + ' est maintenant en rupture de stock', { productId: p.id })
+      .then(() => loadNotifs()).catch(()=>{});
+  } else {
+    p.stock = 5;
+    showToast('Stock rétabli (5 unités)');
+  }
+  // Verifier le stock bas apres l'operation
+  if (p.stock > 0 && p.stock <= 3 && p.status !== 'sold') {
+    firebaseApp.createAlert('low_stock', 'Stock bas', p.name + " n'a plus que " + p.stock + " unites en stock", { productId: p.id })
+      .then(a => { if (a.success) firebaseApp.sendEmailAlert({ type:'low_stock', title:'Stock bas', message: p.name + ' n\'a plus que ' + p.stock + ' unités' }); })
+      .then(() => loadNotifs()).catch(()=>{});
+  }
+  if (p._firestoreId) {
+    await firebaseApp.updateProduct(p._firestoreId, { status: p.status, stock: p.stock });
+  }
+  saveProducts(allProducts);
+  renderProducts();
+}
+
+// ─── MODAL ───
+function openAddModal() {
+  document.getElementById('modal-title').textContent = 'Ajouter un produit';
+  document.getElementById('modal-btn').textContent = 'Ajouter le produit';
+  document.getElementById('edit-id').value = '';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('f-price').value = '';
+  document.getElementById('f-stock').value = '5';
+  document.getElementById('f-cat').value = 'food';
+  document.getElementById('f-tag').value = '';
+  document.getElementById('f-bg').value = 'linear-gradient(135deg,#1A0A0D,#3D2008)';
+  document.getElementById('f-old').value = '';
+  document.getElementById('f-image-url').value = '';
+  currentFile = null;
+  document.getElementById('image-preview').style.display = 'none';
+  document.getElementById('f-image').value = '';
+  document.getElementById('modal').classList.add('open');
+}
+
+function editProduct(p) {
+  document.getElementById('modal-title').textContent = 'Modifier le produit';
+  document.getElementById('modal-btn').textContent = 'Enregistrer les modifications';
+  document.getElementById('edit-id').value = p.id || '';
+  document.getElementById('f-name').value = p.name;
+  document.getElementById('f-desc').value = p.desc;
+  document.getElementById('f-price').value = p.price;
+  document.getElementById('f-stock').value = p.stock;
+  document.getElementById('f-cat').value = p.cat;
+  document.getElementById('f-tag').value = p.tag || '';
+  document.getElementById('f-bg').value = p.bg;
+  document.getElementById('f-old').value = p.old || '';
+  currentFile = null;
+  document.getElementById('f-image').value = '';
+  
+  // Afficher l'image existante
+  if (p.image) {
+    const preview = document.getElementById('image-preview');
+    preview.style.display = 'flex';
+    preview.style.alignItems = 'center';
+    document.getElementById('preview-img').src = p.image;
+    document.getElementById('f-image-url').value = p.image;
+  } else {
+    document.getElementById('image-preview').style.display = 'none';
+    document.getElementById('f-image-url').value = '';
+  }
+  
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  currentFile = null;
+}
+
+async function saveProduct() {
+  const editId = document.getElementById('edit-id').value;
+  const name = document.getElementById('f-name').value.trim();
+  const price = parseInt(document.getElementById('f-price').value);
+  const stock = parseInt(document.getElementById('f-stock').value) || 0;
+
+  if (!name || !price) {
+    showToast('Veuillez remplir le nom et le prix');
+    return;
+  }
+
+  const data = {
+    name,
+    desc: document.getElementById('f-desc').value.trim() || 'Produit de qualité Nadia & co',
+    price,
+    stock,
+    cat: document.getElementById('f-cat').value,
+    tag: document.getElementById('f-tag').value,
+    bg: document.getElementById('f-bg').value || 'linear-gradient(135deg,#1A0A0D,#3D2008)',
+    old: parseInt(document.getElementById('f-old').value) || 0,
+    cl: {
+      food: 'Amuse-bouches',
+      mode: 'Chaussures',
+      bazin: 'Pagnes & Bazin',
+      access: 'Accessoires'
+    }[document.getElementById('f-cat').value] || 'Amuse-bouches',
+    status: 'active',
+    image: document.getElementById('f-image-url').value || ''
+  };
+
+  try {
+    // Upload image si un fichier est sélectionné
+    if (currentFile) {
+      if (demoMode) {
+        // Mode démo : stocker l'image en base64 dans localStorage
+        const reader = new FileReader();
+        const fileSizeKB = Math.round(currentFile.size / 1024);
+        document.getElementById('upload-progress-wrap').style.display = 'block';
+        document.getElementById('upload-status').textContent = 'Lecture de l\'image (' + fileSizeKB + ' Ko)...';
+        document.getElementById('upload-pct').textContent = '0%';
+        document.getElementById('upload-progress').style.width = '0%';
+        document.getElementById('upload-progress').style.background = 'linear-gradient(90deg,var(--or),var(--orl))';
+        
+        // Animation fluide de la barre pendant la lecture
+        let progressAnim = 0;
+        const animInterval = setInterval(function() {
+          progressAnim = Math.min(progressAnim + 5, 85);
+          document.getElementById('upload-progress').style.width = progressAnim + '%';
+          document.getElementById('upload-pct').textContent = progressAnim + '%';
+          if (progressAnim >= 85) clearInterval(animInterval);
+        }, 100);
+        
+        data.image = await new Promise((resolve) => {
+          reader.onload = function(ev) {
+            clearInterval(animInterval);
+            const result = ev.target.result;
+            // Avertir si l'image est volumineuse pour le localStorage
+            if (result.length > 500000) {
+              showToast('Image de ' + fileSizeKB + ' Ko — préférez des images < 500 Ko en mode démo','warning');
+            }
+            document.getElementById('upload-status').textContent = 'Image prête ✓';
+            document.getElementById('upload-pct').textContent = '100%';
+            document.getElementById('upload-progress').style.width = '100%';
+            resolve(result);
+          };
+          reader.onerror = function() {
+            clearInterval(animInterval);
+            document.getElementById('upload-status').textContent = 'Erreur de lecture';
+            document.getElementById('upload-progress').style.background = '#D32F2F';
+            resolve(null);
+          };
+          reader.readAsDataURL(currentFile);
+        });
+      } else {
+        const ext = currentFile.name.split('.').pop();
+        const path = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        document.getElementById('upload-progress-wrap').style.display = 'block';
+        document.getElementById('upload-status').textContent = 'Upload en cours...';
+        document.getElementById('upload-pct').textContent = '0%';
+        document.getElementById('upload-progress').style.width = '0%';
+        document.getElementById('upload-progress').style.background = 'linear-gradient(90deg,var(--or),var(--orl))';
+        data.image = await firebaseApp.uploadImage(currentFile, path, function(pct) {
+          document.getElementById('upload-progress').style.width = pct + '%';
+          document.getElementById('upload-pct').textContent = pct + '%';
+          if (pct < 100) document.getElementById('upload-status').textContent = 'Upload ' + pct + '%';
+        });
+        if (data.image) {
+          document.getElementById('upload-status').textContent = 'Upload terminé !';
+          document.getElementById('upload-pct').textContent = '100%';
+          document.getElementById('upload-progress').style.width = '100%';
+        } else {
+          document.getElementById('upload-status').textContent = 'Échec de l\'upload';
+          document.getElementById('upload-progress').style.background = '#D32F2F';
+        }
+      }
+    }
+
+    if (editId) {
+      // Edition
+      const idx = allProducts.findIndex(p => (p.id || '').toString() === editId.toString());
+      if (idx !== -1) {
+        const oldProduct = allProducts[idx];
+        Object.assign(oldProduct, data);
+        
+        if (oldProduct._firestoreId) {
+          await firebaseApp.updateProduct(oldProduct._firestoreId, data);
+        } else {
+          // Fallback si pas d'ID Firestore
+          allProducts[idx] = { ...oldProduct, ...data, id: parseInt(editId) };
+        }
+        showToast('Produit modifié avec succès');
+      }
+    } else {
+      // Nouveau produit
+      data.id = nextId(allProducts);
+      
+      // Essayer d'ajouter à Firestore
+      try {
+        const docId = await firebaseApp.addProduct(data);
+        data._firestoreId = docId;
+      } catch (e) {
+        console.warn('Firestore non disponible, sauvegarde locale:', e.message);
+      }
+      
+      allProducts.push(data);
+      showToast('Produit ajouté avec succès');
+    }
+
+    saveProducts(allProducts);
+    closeModal();
+    renderProducts();
+  } catch (err) {
+    console.error('Erreur:', err);
+    showToast('Erreur: ' + err.message);
+  }
+}
+
+// ─── STATS ───
+function updateStats() {
+  const products = allProducts || [];
+  document.getElementById('stat-total').textContent = products.length;
+  document.getElementById('stat-active').textContent = products.filter(p => p.status === 'active' && p.stock > 0).length;
+  document.getElementById('stat-sold').textContent = products.filter(p => p.status === 'sold').length;
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg, icon = 'check') {
+  clearTimeout(toastTimer);
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').innerHTML = icon ? '<span class="material-icons">' + icon + '</span>' : '';
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── NEWSLETTER TAB ───
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const isProd = tab === 'products';
+  document.getElementById('main').style.display = isProd ? 'block' : 'none';
+  document.getElementById('main-nl').style.display = isProd ? 'none' : 'block';
+  document.getElementById('main-analytics').style.display = 'none';
+  document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('search-wrap').style.display = isProd ? 'flex' : 'none';
+  document.getElementById('filter-wrap').style.display = isProd ? 'flex' : 'none';
+  document.getElementById('add-btn').style.display = isProd ? 'flex' : 'none';
+  if (!isProd) renderSubscribers();
+}
+
+// ─── ANALYTICS ───
+function switchAnalytics(btn) {
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('main-nl').style.display = 'none';
+  document.getElementById('main-analytics').style.display = 'block';
+  document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('search-wrap').style.display = 'none';
+  document.getElementById('filter-wrap').style.display = 'none';
+  document.getElementById('add-btn').style.display = 'none';
+  loadAnalytics();
+}
+
+// ─── EMAILS DASHBOARD ───
+function switchEmails(btn) {
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('main-nl').style.display = 'none';
+  document.getElementById('main-analytics').style.display = 'none';
+  document.getElementById('main-emails').style.display = 'block';
+  document.getElementById('search-wrap').style.display = 'none';
+  document.getElementById('filter-wrap').style.display = 'none';
+  document.getElementById('add-btn').style.display = 'none';
+  loadEmailDashboard();
+}
+
+function loadEmailDashboard() {
+  const cards = document.getElementById('em-cards');
+  if (!cards) return;
+  cards.innerHTML = '<div class="an-empty">Chargement de l\'historique...</div>';
+  renderEmailStats();
+  renderEmailHistory();
+  renderReportSettings();
+}
+
+function renderEmailStats() {
+  const el = document.getElementById('em-cards');
+  if (!el) return;
+  const history = firebaseApp.getEmailHistory(200);
+  const total = history.length;
+  const success = history.filter(e => e.success).length;
+  const failed = history.filter(e => !e.success).length;
+  
+  const last24h = history.filter(e => {
+    const diff = Date.now() - (e.timestamp || 0);
+    return diff < 86400000;
+  }).length;
+  
+  const types = {};
+  history.forEach(e => {
+    types[e.type] = (types[e.type] || 0) + 1;
+  });
+  const topType = Object.entries(types).sort((a,b) => b[1]-a[1])[0];
+  
+  el.innerHTML = `
+    <div class="an-card em-stat">
+      <div class="em-stat-icon"><span class="material-icons">send</span></div>
+      <div class="em-stat-n">${total}</div>
+      <div class="em-stat-l">Total envoyés</div>
+    </div>
+    <div class="an-card em-stat">
+      <div class="em-stat-icon"><span class="material-icons">check_circle</span></div>
+      <div class="em-stat-n" style="color:var(--su)">${success}</div>
+      <div class="em-stat-l">Succès (${total ? Math.round(success/total*100) : 0}%)</div>
+    </div>
+    <div class="an-card em-stat">
+      <div class="em-stat-icon"><span class="material-icons">cancel</span></div>
+      <div class="em-stat-n" style="color:var(--er)">${failed}</div>
+      <div class="em-stat-l">Échecs</div>
+    </div>
+    <div class="an-card em-stat">
+      <div class="em-stat-icon"><span class="material-icons">schedule</span></div>
+      <div class="em-stat-n">${last24h}</div>
+      <div class="em-stat-l">Dernières 24h</div>
+    </div>
+  `;
+}
+
+function renderEmailHistory() {
+  const el = document.getElementById('em-history');
+  if (!el) return;
+  const history = firebaseApp.getEmailHistory(50);
+  
+  if (!history.length) {
+    el.innerHTML = `
+      <div class="em-empty">
+        <span class="em-empty-icon"><span class="material-icons">mark_email_read</span></span>
+        <div class="em-empty-t">Aucun email envoyé</div>
+        <div class="em-empty-s">Les alertes et notifications par email apparaîtront ici après avoir configuré EmailJS</div>
+      </div>`;
+    return;
+  }
+  
+  el.innerHTML = history.map(e => {
+    const badgeCls = e.success ? 'em-badge-s' : 'em-badge-e';
+    const badgeTxt = e.success ? 'Succès' : 'Échec';
+    const typeLabel = {
+      test: 'Test',
+      low_stock: 'Stock bas',
+      out_of_stock: 'Rupture',
+      new_order: 'Commande'
+    }[e.type] || e.type;
+    const time = e.timestamp ? new Date(e.timestamp).toLocaleString('fr-FR', {
+      day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+    }) : e.date ? new Date(e.date).toLocaleString('fr-FR') : '—';
+    
+    return `
+      <div class="an-li">
+        <div class="an-li-main">
+          <span class="em-badge ${badgeCls}">${badgeTxt}</span>
+          <span class="em-tag">${typeLabel}</span>
+          <div class="an-li-label" style="flex:1;min-width:0">
+            <div style="font-weight:600;color:#1A0030;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.title}</div>
+            ${e.message ? `<div style="font-size:.68rem;color:#7A6090;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.15rem">${e.message}</div>` : ''}
+          </div>
+          <span class="em-time">${time}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function clearEmailHistory() {
+  if (!confirm('Effacer tout l\'historique des emails ?')) return;
+  firebaseApp.clearEmailHistory();
+  loadEmailDashboard();
+  showToast('Historique des emails effacé');
+}
+
+// ─── WEEKLY REPORT ───
+function renderReportSettings() {
+  const el = document.getElementById('wr-settings');
+  if (!el) return;
+  
+  const config = firebaseApp.getWeeklyReportConfig();
+  const now = new Date();
+  const currentWeek = firebaseApp.getWeekNumber ? firebaseApp.getWeekNumber(now) : '';
+  
+  const dayNames = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const isSentThisWeek = config.lastSentWeek === currentWeek;
+  
+  let statusHtml;
+  if (config.enabled) {
+    statusHtml = `<span class="wr-badge wr-badge-on">Activé</span>`;
+    if (isSentThisWeek) {
+      statusHtml += ` <span class="wr-badge wr-badge-sent" style="margin-left:.3rem">✓ Envoyé cette semaine</span>`;
+    }
+  } else {
+    statusHtml = `<span class="wr-badge wr-badge-off">Désactivé</span>`;
+  }
+  
+  const lastSent = config.lastSentDate 
+    ? new Date(config.lastSentDate).toLocaleString('fr-FR', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
+    : 'Jamais';
+  
+  el.innerHTML = `
+    <div class="wr-row">
+      <span class="wr-label">Rapport automatique</span>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        ${statusHtml}
+        <button class="wr-toggle ${config.enabled ? 'on' : ''}" id="wr-toggle-btn" onclick="toggleWeeklyReport()" aria-label="Activer/désactiver le rapport hebdomadaire"></button>
+      </div>
+    </div>
+    <div class="wr-row" id="wr-config-row" style="${config.enabled ? '' : 'opacity:.4;pointer-events:none'}">
+      <span class="wr-label">Jour &amp; heure d'envoi</span>
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <select class="wr-select" id="wr-day" ${config.enabled ? '' : 'disabled'}>
+          ${dayNames.map((name, i) => `<option value="${i}" ${config.day === i ? 'selected' : ''}>${name}</option>`).join('')}
+        </select>
+        <span style="font-size:.7rem;color:#A98EBF">à</span>
+        <select class="wr-select" id="wr-hour" ${config.enabled ? '' : 'disabled'}>
+          ${Array.from({length: 24}, (_, h) => `<option value="${h}" ${config.hour === h ? 'selected' : ''}>${h}:00</option>`).join('')}
+        </select>
+        <button class="pca-btn pca-stock-btn" onclick="saveReportSettings()" style="padding:.35rem .7rem;font-size:.65rem"><span class="material-icons">save</span></button>
+      </div>
+    </div>
+    <div class="wr-row">
+      <span class="wr-label">Dernier envoi</span>
+      <span class="wr-value" id="wr-last-sent">${lastSent}</span>
+    </div>
+  `;
+}
+
+function toggleWeeklyReport() {
+  const config = firebaseApp.getWeeklyReportConfig();
+  config.enabled = !config.enabled;
+  firebaseApp.saveWeeklyReportConfig(config);
+  renderReportSettings();
+  showToast(config.enabled ? 'Rapport hebdomadaire activé' : 'Rapport hebdomadaire désactivé');
+}
+
+function saveReportSettings() {
+  const config = firebaseApp.getWeeklyReportConfig();
+  config.day = parseInt(document.getElementById('wr-day').value);
+  config.hour = parseInt(document.getElementById('wr-hour').value);
+  firebaseApp.saveWeeklyReportConfig(config);
+  showToast('Configuration du rapport sauvegardée — envoi le ' + ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'][config.day] + ' à ' + config.hour + ':00');
+}
+
+let _reportSending = false;
+
+async function sendWeeklyReportNow() {
+  if (_reportSending) return;
+  const btn = document.getElementById('wr-send-btn');
+  if (!btn) return;
+  
+  // Vérifier la config EmailJS
+  const config = JSON.parse(localStorage.getItem('nadia_emailjs_config') || '{}');
+  if (!config.publicKey || !config.serviceId || !config.templateId) {
+    showToast('Veuillez d\'abord configurer EmailJS (bouton Email)','warning');
+    return;
+  }
+  
+  _reportSending = true;
+  btn.disabled = true;
+  btn.textContent = '⏳ Envoi en cours...';
+  
+  const resultEl = document.getElementById('wr-result');
+  resultEl.style.display = 'block';
+  resultEl.textContent = 'Génération du rapport...';
+  
+  try {
+    const result = await firebaseApp.sendWeeklyReport();
+    
+    if (result.success) {
+      const r = result.report;
+      resultEl.innerHTML = 
+        'Rapport de la semaine ' + r.weekNumber + '\n' +
+        '━'.repeat(30) + '\n' +
+        'Total: ' + r.total + '\n' +
+        'Succès: ' + r.success + ' (' + r.successRate + '%)\n' +
+        'Échecs: ' + r.failed + '\n' +
+        'Principal: ' + r.topTypeName + ' (' + r.topTypeCount + ')\n' +
+        '\n' + r.details;
+      showToast('Rapport hebdomadaire envoyé avec succès !','check_circle');
+      renderReportSettings();
+    } else {
+      const reasons = {
+        'EmailJS non configuré': 'EmailJS non configuré — cliquez sur Email dans la toolbar',
+        'Aucun email cette semaine': 'Aucun email envoyé cette semaine — rien à rapporter'
+      };
+      resultEl.textContent = 'Erreur : ' + (reasons[result.reason] || result.reason || 'Erreur inconnue');
+      showToast((result.reason || 'Échec de l\'envoi'),'cancel');
+    }
+  } catch (e) {
+    resultEl.textContent = 'Erreur : ' + e.message;
+    showToast('Erreur : ' + e.message,'cancel');
+  } finally {
+    _reportSending = false;
+    btn.disabled = false;
+    btn.textContent = 'Envoyer le rapport maintenant';
+  }
+}
+
+// ─── TEMPLATE EDITOR ───
+function openTemplateEditor() {
+  const modal = document.getElementById('template-editor-modal');
+  if (!modal) return;
+  const editor = document.getElementById('te-editor');
+  const status = document.getElementById('te-status');
+  
+  // Load template
+  const template = firebaseApp.getCustomTemplate();
+  editor.value = template;
+  
+  // Check if custom or default
+  const saved = localStorage.getItem('nadia_email_template');
+  status.textContent = saved ? 'Template personnalisé' : 'Template par défaut';
+  status.style.color = saved ? '#0A7A32' : '#7A6090';
+  
+  // Reset preview
+  document.getElementById('te-preview').style.display = 'none';
+  
+  modal.classList.add('open');
+  editor.focus();
+}
+
+function closeTemplateEditor() {
+  const modal = document.getElementById('template-editor-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+}
+
+async function saveCustomTemplate() {
+  const editor = document.getElementById('te-editor');
+  const btn = document.getElementById('te-save-btn');
+  const status = document.getElementById('te-status');
+  if (!editor || !btn) return;
+  
+  const html = editor.value.trim();
+  if (!html) {
+    showToast('Le template ne peut pas être vide','warning');
+    return;
+  }
+  
+  if (!html.includes('{{report_total}}')) {
+    if (!confirm('Le template ne contient pas la variable {{report_total}}. Les statistiques du rapport ne s\'afficheront pas. Continuer ?')) {
+      return;
+    }
+  }
+  
+  btn.disabled = true;
+  btn.textContent = '⏳ Sauvegarde...';
+  
+  try {
+    const result = firebaseApp.saveCustomTemplate(html);
+    if (result.success) {
+      status.textContent = 'Template personnalisé';
+      status.style.color = '#0A7A32';
+      showToast('Template personnalisé sauvegardé !','check_circle');
+    } else {
+      showToast('Erreur de sauvegarde : ' + (result.error || 'inconnue'),'cancel');
+    }
+  } catch (e) {
+    showToast('Erreur : ' + e.message,'cancel');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sauvegarder le template';
+  }
+}
+
+async function resetCustomTemplate() {
+  if (!confirm('Rétablir le template par défaut ? Votre template personnalisé sera perdu.')) return;
+  
+  firebaseApp.resetCustomTemplate();
+  const editor = document.getElementById('te-editor');
+  const status = document.getElementById('te-status');
+  
+  if (editor) {
+    editor.value = firebaseApp.getDefaultTemplate();
+    editor.focus();
+  }
+  
+  if (status) {
+    status.textContent = 'Template par défaut restauré';
+    status.style.color = '#7A6090';
+  }
+  
+  document.getElementById('te-preview').style.display = 'none';
+  showToast('Template par défaut restauré','restore');
+}
+
+function previewTemplate() {
+  const editor = document.getElementById('te-editor');
+  const previewContent = document.getElementById('te-preview-content');
+  const previewBox = document.getElementById('te-preview');
+  if (!editor || !previewContent || !previewBox) return;
+  
+  const htmlContent = editor.value.trim();
+  if (!htmlContent) {
+    showToast('Ajoutez du contenu HTML avant de prévisualiser','warning');
+    return;
+  }
+  
+  // Générer un rapport de démo
+  const demoReport = {
+    weekNumber: 42,
+    weekRange: '14 octobre — 20 octobre 2026',
+    total: 28,
+    success: 25,
+    failed: 3,
+    successRate: 89,
+    topTypeName: 'out_of_stock',
+    topTypeCount: 12,
+    details: '• [✓] Produit vendu — 19 oct, 14:32\n• [✓] Stock bas — 19 oct, 11:15\n• [✗] Alerte stock — 18 oct, 22:40\n• [✓] Commande reçue — 18 oct, 16:00\n• [✓] Produit vendu — 17 oct, 09:20'
+  };
+  
+  try {
+    const html = firebaseApp.applyTemplateVars(htmlContent, demoReport);
+    previewContent.innerHTML = html;
+    previewBox.style.display = 'block';
+  } catch (e) {
+    previewContent.innerHTML = '<div style="color:var(--er);padding:2rem;text-align:center">Erreur lors de la génération de l\'aperçu : ' + e.message + '</div>';
+    previewBox.style.display = 'block';
+  }
+}
+
+async function loadAnalytics() {
+  const container = document.getElementById('an-cards');
+  container.innerHTML = '<div class="an-empty">Chargement des statistiques...</div>';
+  
+  try {
+    const data = await firebaseApp.getAnalytics();
+    renderAnalyticsCards(data);
+    renderAnalyticsPages(data);
+    renderAnalyticsProducts(data);
+    renderAnalyticsOrders(data);
+    renderStockAlerts();
+    renderVisitorStats();
+    renderSessionStats();
+    renderFirebaseStatus();
+  } catch (err) {
+    container.innerHTML = '<div class="an-empty">Erreur de chargement: ' + err.message + '</div>';
+  }
+}
+
+function renderAnalyticsCards(data) {
+  const products = allProducts || [];
+  const active = products.filter(p => p.status === 'active' && p.stock > 0).length;
+  const sold = products.filter(p => p.status === 'sold').length;
+  const lowStock = products.filter(p => p.status === 'active' && p.stock > 0 && p.stock <= 3).length;
+  const pendingOrders = (data.orders || []).filter(o => o.status === 'pending').length;
+  const revenue = (data.orders || [])
+    .filter(o => o.status !== 'cancelled')
+    .reduce((sum, o) => sum + (o.total || 0), 0);
+
+  document.getElementById('an-cards').innerHTML = `
+    <div class="an-stat"><div class="an-stat-n">${data.totalViews}</div><div class="an-stat-l">Vues totales</div></div>
+    <div class="an-stat"><div class="an-stat-n">${data.pages.length}</div><div class="an-stat-l">Pages suivies</div></div>
+    <div class="an-stat"><div class="an-stat-n">${data.orders.length}</div><div class="an-stat-l">Commandes</div></div>
+    <div class="an-stat"><div class="an-stat-n">${pendingOrders}</div><div class="an-stat-l">En attente</div></div>
+    <div class="an-stat"><div class="an-stat-n">${data.subscribers}</div><div class="an-stat-l">Abonnés</div></div>
+    <div class="an-stat"><div class="an-stat-n">${revenue.toLocaleString()}</div><div class="an-stat-l">Revenu (FCFA)</div></div>
+    <div class="an-stat"><div class="an-stat-n">${active}</div><div class="an-stat-l">Produits actifs</div></div>
+    <div class="an-stat"><div class="an-stat-n">${sold}</div><div class="an-stat-l">Vendus</div></div>
+  `;
+}
+
+function renderAnalyticsPages(data) {
+  const el = document.getElementById('an-pages');
+  const pages = data.pages || [];
+  if (!pages.length) {
+    el.innerHTML = '<div class="an-empty">Aucune visite enregistrée</div>';
+    return;
+  }
+  const maxCount = pages[0]?.count || 1;
+  const labels = {
+    'index':'Accueil','nadia_co_boutique':'Boutique','nadia_co_mode':'Mode',
+    'nadia_co_traiteur':'Traiteur','nadia_co_produit':'Produit',
+    'nadia_co_apropos':'À propos','nadia_co_contact':'Contact','admin':'Admin'
+  };
+  el.innerHTML = pages.slice(0, 8).map(p => `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:linear-gradient(135deg,#6B0F1A,#C9943A)"></span>
+        <span class="an-li-name">${labels[p.page] || p.page}</span>
+      </div>
+      <span class="an-li-count">${p.count} vues</span>
+    </div>
+    <div class="an-bar-bg"><div class="an-bar-fill" style="width:${(p.count/maxCount*100).toFixed(0)}%"></div></div>
+  `).join('');
+}
+
+function renderAnalyticsProducts(data) {
+  const el = document.getElementById('an-products');
+  const products = data.products || [];
+  if (!products.length) {
+    el.innerHTML = '<div class="an-empty">Aucune vue produit</div>';
+    return;
+  }
+  const maxCount = products[0]?.count || 1;
+  el.innerHTML = products.slice(0, 8).map(p => `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:linear-gradient(135deg,#C9943A,#E8B95A)"></span>
+        <span class="an-li-name">${p.productName || 'Produit #'+p.productId}</span>
+      </div>
+      <span class="an-li-count">${p.count} vues</span>
+    </div>
+    <div class="an-bar-bg"><div class="an-bar-fill" style="width:${(p.count/maxCount*100).toFixed(0)}%"></div></div>
+  `).join('');
+}
+
+function renderAnalyticsOrders(data) {
+  const el = document.getElementById('an-orders');
+  const orders = data.orders || [];
+  if (!orders.length) {
+    el.innerHTML = '<div class="an-empty">Aucune commande</div>';
+    return;
+  }
+  el.innerHTML = orders.slice(0, 8).map(o => `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:${o.status==='pending'?'#FF9800':o.status==='completed'?'#0A7A32':'#7A6090'}"></span>
+        <span class="an-li-name">${o.id?.slice(0,8) || 'Commande'}</span>
+        <span style="font-size:.68rem;color:#A98EBF;font-weight:500">${o.status || '-'}</span>
+      </div>
+      <span class="an-li-count">${o.total ? (o.total.toLocaleString() + ' FCFA') : '-'}</span>
+    </div>
+  `).join('');
+}
+
+function renderStockAlerts() {
+  const el = document.getElementById('an-stock-alerts');
+  const products = allProducts || [];
+  const alerts = products.filter(p => p.status === 'active' && p.stock <= 3);
+  if (!alerts.length) {
+    el.innerHTML = '<div class="an-empty" style="color:#0A7A32">Aucune alerte stock</div>';
+    return;
+  }
+  el.innerHTML = alerts.map(p => `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:${p.stock===0?'#D32F2F':'#FF9800'}"></span>
+        <span class="an-li-name">${p.name}</span>
+        <span style="font-size:.68rem;color:#A98EBF;font-weight:500">${p.cl}</span>
+      </div>
+      <span class="an-li-count" style="color:${p.stock===0?'#D32F2F':'#FF9800'}">${p.stock === 0 ? 'Rupture' : p.stock + ' restants'}</span>
+    </div>
+  `).join('');
+}
+
+/**
+ * Affiche les stats visiteurs depuis les cookies/localStorage
+ */
+function renderVisitorStats() {
+  const el = document.getElementById('an-visitors');
+  if (!el) return;
+  
+  // Lire le cookie consent
+  const consent = (function(){
+    try {
+      const c = document.cookie.split('; ').find(r=>r.startsWith('nadia_cookie_consent='));
+      if (c) return c.split('=')[1];
+      return localStorage.getItem('nadia_cookie_consent') || 'unknown';
+    } catch(e){ return 'unknown'; }
+  })();
+  
+  const visitorId = (function(){
+    try {
+      const c = document.cookie.split('; ').find(r=>r.startsWith('nadia_visitor_id='));
+      return c ? c.split('=')[1].slice(0,16) : '—';
+    } catch(e){ return '—'; }
+  })();
+  
+  // Lire les pages vues depuis localStorage
+  let todayViews = 0;
+  let totalLocalViews = 0;
+  const today = new Date().toISOString().split('T')[0];
+  try {
+    const pv = JSON.parse(localStorage.getItem('nadia_page_views') || '{}');
+    todayViews = pv[today] || 0;
+    const pageKeys = ['index','boutique','mode','traiteur','apropos','contact','admin'];
+    for (const k of Object.keys(pv)) {
+      if (!pageKeys.includes(k)) totalLocalViews += pv[k];
+    }
+  } catch (e) {}
+  
+  const consentLabel = {
+    'all': 'Accepter (analytics + marketing)',
+    'necessary': 'Refuser (necessaires seulement)',
+    '0': 'Pas encore repondu',
+    'unknown': 'Non disponible'
+  };
+  const consentIcon = {
+    'all': 'accepted','necessary': 'partial','0': 'none','unknown': 'none'
+  };
+  
+  el.innerHTML = `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#C9943A"></span>
+        <span class="an-li-name">Consentement cookies</span>
+      </div>
+      <span style="font-size:.68rem;font-weight:600">${consentIcon[consent]||'&ndash;'} ${consentLabel[consent]||consent}</span>
+    </div>
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#6B0F1A"></span>
+        <span class="an-li-name">ID Visiteur (cookie)</span>
+      </div>
+      <span style="font-size:.6rem;color:#A98EBF;font-family:monospace">${visitorId}...</span>
+    </div>
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#0A7A32"></span>
+        <span class="an-li-name">Pages visitees aujourd'hui</span>
+      </div>
+      <span class="an-li-count">${todayViews}</span>
+    </div>
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#7A6090"></span>
+        <span class="an-li-name">Total pages (local)</span>
+      </div>
+      <span style="font-size:.78rem;font-weight:600">${totalLocalViews}</span>
+    </div>
+    <div style="margin-top:.8rem;padding:.6rem;background:#F5F0FA;border-radius:8px;font-size:.68rem;color:#7A6090;line-height:1.5">
+      Les visiteurs qui refusent les cookies analytics ne sont pas comptes dans Firestore.
+    </div>
+  `;
+}
+
+/**
+ * Affiche les stats de session
+ */
+function renderSessionStats() {
+  const el = document.getElementById('an-sessions');
+  if (!el) return;
+  
+  // Lire les sessions depuis localStorage (stockees par trackSessionEnd)
+  let sessions = [];
+  try {
+    sessions = JSON.parse(localStorage.getItem('nadia_sessions') || '[]');
+  } catch (e) {}
+  
+  const avgTime = sessions.length > 0
+    ? Math.round(sessions.reduce((s, s2) => s + (s2.timeOnPage || 0), 0) / sessions.length)
+    : 0;
+  const avgScroll = sessions.length > 0
+    ? Math.round(sessions.reduce((s, s2) => s + (s2.scrollDepth || 0), 0) / sessions.length)
+    : 0;
+  
+  el.innerHTML = `
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#0A7A32"></span>
+        <span class="an-li-name">Sessions enregistrees</span>
+      </div>
+      <span class="an-li-count">${sessions.length}</span>
+    </div>
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#C9943A"></span>
+        <span class="an-li-name">Temps moyen/page</span>
+      </div>
+      <span style="font-size:.78rem;font-weight:600">${avgTime > 60 ? Math.round(avgTime/60) + ' min' : avgTime + ' s'}</span>
+    </div>
+    <div class="an-list-item">
+      <div class="an-li-label">
+        <span class="an-li-dot" style="background:#6B0F1A"></span>
+        <span class="an-li-name">Scroll moyen</span>
+      </div>
+      <span style="font-size:.78rem;font-weight:600">${avgScroll}%</span>
+    </div>
+    <div style="margin-top:.8rem;padding:.6rem;background:#F5F0FA;border-radius:8px;font-size:.68rem;color:#7A6090;line-height:1.5">
+      Données collectées via cookies quand consentement analytics est actif.
+    </div>
+  `;
+}
+
+const NL_KEY = 'nadia_newsletter';
+function getSubscribers() { try { return JSON.parse(localStorage.getItem(NL_KEY)) || []; } catch(e) { return []; } }
+function saveSubs(s) { localStorage.setItem(NL_KEY, JSON.stringify(s)); }
+
+function renderSubscribers() {
+  const subs = getSubscribers();
+  // Stats
+  const total = subs.length;
+  const thisMonth = subs.filter(s => s.date && s.date >= new Date().toISOString().slice(0,7)).length;
+  const latest = subs.length > 0 ? subs[subs.length-1].date : '-';
+  document.getElementById('nl-stats').innerHTML = `
+    <div class="nl-stat-card"><div class="nl-stat-n">${total}</div><div class="nl-stat-l">Total abonnés</div></div>
+    <div class="nl-stat-card"><div class="nl-stat-n">+${thisMonth}</div><div class="nl-stat-l">Ce mois-ci</div></div>
+    <div class="nl-stat-card"><div class="nl-stat-n" style="font-size:.9rem">${latest}</div><div class="nl-stat-l">Dernier abonnement</div></div>
+  `;
+  if (!subs.length) {
+    document.getElementById('nl-table-wrap').innerHTML = `<div class="empty-state"><div class="empty-t">Aucun abonné</div><div class="empty-s">Les inscriptions newsletter apparaîtront ici</div></div>`;
+    return;
+  }
+  document.getElementById('nl-table-wrap').innerHTML = `
+    <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+      <thead>
+        <tr style="background:#FAF8FC;border-bottom:2px solid #F0E8F8">
+          <th style="text-align:left;padding:.8rem 1.2rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:#7A6090">Email</th>
+          <th style="text-align:left;padding:.8rem 1.2rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:#7A6090">Date d'inscription</th>
+          <th style="text-align:right;padding:.8rem 1.2rem;width:60px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${subs.map((s, i) => `
+        <tr style="border-bottom:1px solid #F0E8F8;transition:background .2s" onmouseover="this.style.background='#FAF8FC'" onmouseout="this.style.background=''">
+          <td style="padding:.85rem 1.2rem;color:var(--nr);font-weight:500">${s.email}</td>
+          <td style="padding:.85rem 1.2rem;color:#7A6090">${s.date || '-'}</td>
+          <td style="padding:.85rem 1.2rem;text-align:right"><button onclick="removeSubscriber(${i})" style="background:rgba(211,47,47,.08);border:none;color:var(--er);padding:.35rem .7rem;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .2s" onmouseover="this.style.background='rgba(211,47,47,.15)'" onmouseout="this.style.background='rgba(211,47,47,.08)'">Fermer</button></td>
+        </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+async function removeSubscriber(id) {
+  if (!confirm('Supprimer cet abonné ?')) return;
+  try {
+    // Essayer de supprimer de Firestore
+    if (id && typeof id === 'string' && id.length > 5) {
+      await firebaseApp.deleteSubscriber(id);
+    }
+  } catch(e) {
+    // Fallback localStorage
+    let subs = getSubscribers();
+    const idx = parseInt(id);
+    if (!isNaN(idx)) subs.splice(idx, 1);
+    saveSubs(subs);
+  }
+  renderSubscribers();
+  showToast('Abonné supprimé');
+}
+
+function exportSubscribers() {
+  const subs = getSubscribers();
+  if (!subs.length) { showToast('Aucun abonné à exporter'); return; }
+  let csv = 'Email,Date d\'inscription\n';
+  subs.forEach(s => { csv += s.email + ',' + (s.date || '') + '\n'; });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'abonnes_nadia_co_' + new Date().toISOString().slice(0,10) + '.csv';
+  link.click();
+  showToast('Fichier CSV exporté');
+}
+
+// Enter key on login
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !document.getElementById('login-screen').classList.contains('hidden')) login();
+});
+
+// ─── NOTIFICATIONS ───
+let notifOpen = false;
+
+function toggleNotifPanel() {
+  notifOpen = !notifOpen;
+  document.getElementById('notif-panel').classList.toggle('open', notifOpen);
+}
+
+async function loadNotifs() {
+  try {
+    const alerts = await firebaseApp.getAlerts(15);
+    const list = document.getElementById('notif-list');
+    const dot = document.getElementById('notif-dot');
+    const unread = alerts.filter(a => !a.read).length;
+    dot.style.display = unread > 0 ? 'block' : 'none';
+    
+    if (!alerts.length) {
+      list.innerHTML = '<div class="ah-np-empty">Aucune notification</div>';
+      return;
+    }
+    
+    const icons = { low_stock: '!', out_of_stock: '!', new_order: '+', info: 'i' };
+    const bgColors = { low_stock: 'rgba(255,152,0,.15)', out_of_stock: 'rgba(211,47,47,.15)', new_order: 'rgba(10,122,50,.15)', info: 'rgba(201,148,58,.15)' };
+    
+    list.innerHTML = alerts.map(a => `
+      <div class="ah-ni ${a.read ? '' : 'unread'}" onclick="markRead('${a.id}')">
+        <div class="ah-ni-icon" style="background:${bgColors[a.type] || bgColors.info};font-size:.65rem;font-weight:700;color:rgba(255,255,255,.7)">${icons[a.type] || 'i'}</div>
+        <div class="ah-ni-body">
+          <div class="ah-ni-title">${a.title}</div>
+          <div class="ah-ni-msg">${a.message}</div>
+          <div class="ah-ni-time">${a.date ? new Date(a.date).toLocaleString('fr-FR') : ''}</div>
+        </div>
+        <button class="ah-ni-dismiss" onclick="event.stopPropagation();dismissNotif('${a.id}')">Fermer</button>
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+async function markRead(id) {
+  await firebaseApp.markAlertRead(id);
+  loadNotifs();
+}
+
+async function dismissNotif(id) {
+  await firebaseApp.deleteAlert(id);
+  loadNotifs();
+}
+
+async function clearNotifs() {
+  try {
+    const alerts = await firebaseApp.getAlerts(50);
+    for (const a of alerts) {
+      if (!a.read) await firebaseApp.markAlertRead(a.id);
+    }
+    loadNotifs();
+  } catch(e) {}
+}
+
+// Les notifications sont chargees dans showAdmin() apres connexion
+
+// Fermer le panneau en cliquant dehors
+document.addEventListener('click', e => {
+  if (notifOpen && !e.target.closest('.ah-notif')) {
+    notifOpen = false;
+    document.getElementById('notif-panel').classList.remove('open');
+  }
+});
+
+// ─── EMAILJS CONFIGURATION ───
+let emailjsTestRunning = false;
+
+function openEmailConfig() {
+  const modal = document.getElementById('emailjs-modal');
+  if (!modal) return;
+  
+  const config = JSON.parse(localStorage.getItem('nadia_emailjs_config') || '{}');
+  document.getElementById('emailjs-pk').value = config.publicKey || '';
+  document.getElementById('emailjs-sid').value = config.serviceId || '';
+  document.getElementById('emailjs-tid').value = config.templateId || '';
+  
+  updateEmailStatus();
+  
+  const result = document.getElementById('ej-result');
+  if (result) { result.style.display = 'none'; result.innerHTML = ''; }
+  
+  modal.classList.add('open');
+}
+
+function closeEmailModal() {
+  const modal = document.getElementById('emailjs-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function updateEmailStatus() {
+  const pk = document.getElementById('emailjs-pk').value.trim();
+  const sid = document.getElementById('emailjs-sid').value.trim();
+  const tid = document.getElementById('emailjs-tid').value.trim();
+  const bar = document.getElementById('ej-status-bar');
+  const icon = document.getElementById('ej-status-icon');
+  const text = document.getElementById('ej-status-text');
+  
+  if (!bar || !icon || !text) return;
+  
+  bar.className = 'ej-status-bar';
+  
+  if (pk && sid && tid) {
+    bar.classList.add('ready');
+    icon.innerHTML = '<span class="material-icons">check_circle</span>';
+    text.textContent = 'Configuration complète — les alertes emails sont actives.';
+  } else if (pk || sid || tid) {
+    bar.classList.add('missing');
+    icon.innerHTML = '<span class="material-icons">warning</span>';
+    const missing = [];
+    if (!pk) missing.push('Public Key');
+    if (!sid) missing.push('Service ID');
+    if (!tid) missing.push('Template ID');
+    text.textContent = 'Configuration incomplète — champs manquants : ' + missing.join(', ');
+  } else {
+    bar.classList.add('missing');
+    icon.innerHTML = '<span class="material-icons">settings</span>';
+    text.textContent = 'Non configuré — renseignez les 3 clés ci-dessous pour activer les alertes email.';
+  }
+}
+
+function updateEmailjsHeaderStatus() {
+  const dot = document.getElementById('ah-emailjs-dot');
+  const label = document.getElementById('ah-emailjs-label');
+  if (!dot) return;
+  const config = JSON.parse(localStorage.getItem('nadia_emailjs_config') || '{}');
+  const isConfigured = config.publicKey && config.serviceId && config.templateId;
+  dot.className = 'ah-emailjs-dot' + (isConfigured ? ' ok' : '');
+  label.textContent = isConfigured ? 'Email ✓' : 'Email';
+  if (isConfigured) {
+    document.getElementById('ah-emailjs').title = 'EmailJS configuré — cliquer pour modifier';
+  } else {
+    document.getElementById('ah-emailjs').title = 'EmailJS non configuré — cliquer pour configurer';
+  }
+}
+
+function saveEmailConfig() {
+  const pk = document.getElementById('emailjs-pk').value.trim();
+  const sid = document.getElementById('emailjs-sid').value.trim();
+  const tid = document.getElementById('emailjs-tid').value.trim();
+  
+  if (!pk || !sid || !tid) {
+    showToast('Veuillez remplir les 3 champs (Public Key, Service ID, Template ID)');
+    return;
+  }
+  
+  firebaseApp.configureEmailJS({ publicKey: pk, serviceId: sid, templateId: tid });
+  updateEmailStatus();
+  updateEmailjsHeaderStatus();
+  showToast('Configuration EmailJS sauvegardée avec succès !');
+}
+
+async function testEmailConfig() {
+  if (emailjsTestRunning) return;
+  
+  const pk = document.getElementById('emailjs-pk').value.trim();
+  const sid = document.getElementById('emailjs-sid').value.trim();
+  const tid = document.getElementById('emailjs-tid').value.trim();
+  
+  if (!pk || !sid || !tid) {
+    showToast('Veuillez d\'abord remplir et enregistrer la configuration');
+    return;
+  }
+  
+  firebaseApp.configureEmailJS({ publicKey: pk, serviceId: sid, templateId: tid });
+  updateEmailStatus();
+  
+  const resultEl = document.getElementById('ej-result');
+  if (!resultEl) return;
+  
+  emailjsTestRunning = true;
+  resultEl.style.display = 'block';
+  resultEl.className = 'ej-result-box loading';
+  resultEl.innerHTML = '<span class="ej-spinner"></span><span>Envoi d\'un email de test à garbanadia09@gmail.com...</span>';
+  
+  if (!window.emailjs && pk) {
+    await new Promise((resolve) => {
+      const check = setInterval(() => {
+        if (window.emailjs) { clearInterval(check); resolve(); }
+      }, 200);
+      setTimeout(() => { clearInterval(check); resolve(); }, 8000);
+    });
+  }
+  
+  try {
+    const result = await firebaseApp.sendEmailAlert({
+      type: 'test',
+      title: 'Test de configuration EmailJS',
+      message: 'Ceci est un email de test depuis le panneau d\'administration Nadia & co. Si vous recevez ce message, votre configuration EmailJS fonctionne correctement !'
+    });
+    
+    if (result.success) {
+      resultEl.className = 'ej-result-box success';
+      resultEl.innerHTML = '<span class="material-icons" style="color:#0A7A32">check_circle</span><span><strong>Email de test envoyé avec succès !</strong><br/>Vérifiez votre boîte de réception (garbanadia09@gmail.com). Si vous ne voyez pas l\'email, vérifiez les spams.</span>';
+    } else {
+      const reason = result.reason || 'unknown';
+      if (reason === 'not_configured') {
+        resultEl.className = 'ej-result-box error';
+        resultEl.innerHTML = '<span class="material-icons" style="color:#C0392B">cancel</span><span><strong>Échec de l\'envoi</strong><br/>La bibliothèque EmailJS n\'a pas pu être chargée. Vérifiez votre connexion internet et réessayez.</span>';
+      } else {
+        resultEl.className = 'ej-result-box error';
+        resultEl.innerHTML = '<span class="material-icons" style="color:#C0392B">cancel</span><span><strong>Échec de l\'envoi</strong><br/>Vérifiez vos clés sur <a href="https://www.emailjs.com/" target="_blank" style="color:var(--or);font-weight:600">emailjs.com</a>.</span>';
+      }
+    }
+  } catch (e) {
+    resultEl.className = 'ej-result-box error';
+    resultEl.innerHTML = '<span class="material-icons" style="color:#C0392B">cancel</span><span><strong>Erreur :</strong> ' + e.message + '</span>';
+  } finally {
+    emailjsTestRunning = false;
+  }
+}
+
+// ─── FIREBASE DIAGNOSTIC ───
+let fbDiagnosticRunning = false;
+
+async function runFirebaseDiagnostic() {
+  if (fbDiagnosticRunning) return;
+  fbDiagnosticRunning = true;
+  
+  const badge = document.getElementById('fb-badge');
+  const container = document.getElementById('fb-status');
+  const details = document.getElementById('fb-details');
+  
+  if (badge) {
+    badge.textContent = 'Analyse…';
+    badge.className = 'fb-badge loading';
+  }
+  if (container) container.innerHTML = '<div class="an-empty">Analyse de la connexion...</div>';
+  if (details) details.style.display = 'none';
+  
+  // Forcer le reset du cache
+  if (typeof firebaseApp.resetFirebaseCache === 'function') {
+    firebaseApp.resetFirebaseCache();
+  }
+  
+  try {
+    const status = await firebaseApp.checkFirebaseConnection();
+    renderFirebaseStatusContent(status, container, badge, details);
+  } catch (e) {
+    if (badge) {
+      badge.textContent = 'Erreur';
+      badge.className = 'fb-badge error';
+    }
+    if (container) {
+      container.innerHTML = '<div class="fb-item"><span class="fb-icon error">!</span><span class="fb-label">Erreur de diagnostic</span><span class="fb-value error">' + e.message + '</span></div>';
+    }
+  } finally {
+    fbDiagnosticRunning = false;
+  }
+}
+
+function renderFirebaseStatusContent(status, container, badge, details) {
+  // Badge
+  if (badge) {
+    const labels = { ok: 'Connecté', warning: 'Partiel', error: 'Hors-ligne' };
+    const cls = status.level || 'error';
+    badge.textContent = labels[cls] || 'Inconnu';
+    badge.className = 'fb-badge ' + cls;
+  }
+  
+  if (!container) return;
+  
+  // Détecter le protocole
+  const protocol = window.location.protocol;
+  const isFileProtocol = protocol === 'file:';
+  const localStorageOk = typeof localStorage !== 'undefined' && localStorage !== null;
+  
+  // Items du diagnostic
+  const items = [
+    {
+      label: 'Protocole',
+      value: protocol,
+      ok: !isFileProtocol,
+      desc: isFileProtocol ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> Protocole file:// détecté — Firebase Auth ne fonctionne pas' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Protocole supporté'
+    },
+    {
+      label: 'localStorage',
+      value: localStorageOk ? 'Disponible' : 'Indisponible',
+      ok: localStorageOk,
+      desc: localStorageOk ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Stockage local opérationnel' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">cancel</span> localStorage désactivé — Firebase Auth bloqué'
+    },
+    {
+      label: 'SDK Firebase',
+      value: status.initialized ? 'Initialisé' : 'Non initialisé',
+      ok: status.initialized,
+      desc: status.initialized ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> SDK chargé et configuré' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">cancel</span> SDK non initialisé'
+    },
+    {
+      label: 'Firestore (BDD)',
+      value: status.firestore ? 'Accessible' : 'Indisponible',
+      ok: status.firestore,
+      desc: status.firestore ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Lectures/écritures OK' : (status.projectExists ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> Règles de sécurité bloquent' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">cancel</span> Firestore injoignable')
+    },
+    {
+      label: 'Firebase Auth',
+      value: status.auth ? 'Accessible' : 'Restreint',
+      ok: status.auth,
+      desc: status.auth ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Authentification disponible' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> Auth partiellement accessible'
+    },
+    {
+      label: 'Firebase Storage',
+      value: status.storage ? 'Configuré' : 'Non configuré',
+      ok: status.storage,
+      desc: status.storage ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Stockage fichiers OK' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> Storage non configuré'
+    }
+  ];
+  
+  // Avertissement protocole file://
+  let protoWarning = '';
+  if (isFileProtocol) {
+    protoWarning = `
+      <div class="fb-proto-warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span><strong>Protocole file:// détecté</strong> — Firebase Auth est bloqué. Utilisez <code>npm start</code> pour lancer le serveur local, puis ouvrez <code>http://localhost:3000</code>.</span>
+      </div>`;
+  }
+  
+  // Construire le HTML
+  let html = '';
+  items.forEach(item => {
+    const cls = item.ok ? 'ok' : 'error';
+    const icon = item.ok ? '✓' : '✗';
+    html += `<div class="fb-item"><span class="fb-icon ${cls}">${icon}</span><span class="fb-label">${item.label}</span><span class="fb-value ${cls}">${item.value}</span></div>`;
+  });
+  
+  // Ajouter les messages du diagnostic Firebase
+  if (status.messages && status.messages.length > 0) {
+    status.messages.forEach(msg => {
+      const isErr = msg.startsWith('ERREUR');
+      const isWarn = msg.startsWith('ATTENTION');
+      const isOk = msg.startsWith('OK');
+      const cls = isErr ? 'error' : isWarn ? 'warning' : isOk ? 'success' : '';
+      // Éviter les doublons avec les items
+      if (msg.includes('SDK') || msg.includes('Firestore') || msg.includes('Auth') || msg.includes('Storage') || msg.includes('initialisé')) return;
+      html += `<div class="fb-message ${cls}">${msg}</div>`;
+    });
+  }
+  
+  // Avertissement protocole
+  html += protoWarning;
+  
+  container.innerHTML = html;
+  
+  // Détails techniques
+  if (details) {
+    details.textContent = JSON.stringify(status, null, 2);
+  }
+}
+
+async function renderFirebaseStatus() {
+  const badge = document.getElementById('fb-badge');
+  const container = document.getElementById('fb-status');
+  
+  try {
+    const status = await firebaseApp.getFirebaseStatus();
+    renderFirebaseStatusContent(status, container, badge, document.getElementById('fb-details'));
+  } catch (e) {
+    if (badge) { badge.textContent = 'Erreur'; badge.className = 'fb-badge error'; }
+    if (container) container.innerHTML = '<div class="fb-item"><span class="fb-icon error">!</span><span class="fb-label">Erreur</span><span class="fb-value error">' + e.message + '</span></div>';
+  }
+}
+
+// ─── GOOGLE LOGIN ───
+function loginGoogle() {
+  firebaseApp.signInWithGoogle()
+    .then(result => {
+      if (result.success) {
+        document.getElementById('lg-error').textContent = '';
+      } else {
+        document.getElementById('lg-error').textContent = (result.error || 'Erreur de connexion Google');
+      }
+    })
+    .catch(err => {
+      document.getElementById('lg-error').textContent = 'Erreur: ' + (err.message || 'Connexion Google indisponible');
+    });
+}
+</script>
+<script src="shared.js"></script>
+<style>
+.nl-stat-card{background:white;border-radius:12px;border:1px solid #E8E0F0;padding:1.5rem;text-align:center;transition:all .3s}
+.nl-stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(107,15,26,.06)}
+.nl-stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--nr);line-height:1;margin-bottom:.3rem}
+.nl-stat-l{font-size:.65rem;color:#7A6090;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+/* ─── ANALYTICS ─── */
+.an-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.an-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.an-card{background:white;border-radius:16px;border:1px solid #E8E0F0;padding:1.5rem;overflow:hidden}
+.an-card-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7A6090;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid #F0E8F8}
+.an-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.an-stat{text-align:center;padding:1.5rem;background:white;border-radius:16px;border:1px solid #E8E0F0}
+.an-stat-n{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:700;color:var(--nr);line-height:1;margin-bottom:.3rem}
+.an-stat-l{font-size:.65rem;color:#A98EBF;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.an-stat-icon{font-size:1.8rem;margin-bottom:.5rem}
+.an-list-item{display:flex;align-items:center;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid #F8F5FA;font-size:.82rem}
+.an-list-item:last-child{border-bottom:none}
+.an-li-label{display:flex;align-items:center;gap:.5rem}
+.an-li-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.an-li-name{color:var(--nr);font-weight:500}
+.an-li-count{color:#7A6090;font-weight:600;font-size:.8rem}
+.an-empty{padding:2rem;text-align:center;color:#C0B0D0;font-size:.85rem}
+.an-bar-bg{height:4px;background:#F0E8F8;border-radius:2px;margin-top:.4rem;overflow:hidden}
+.an-bar-fill{height:100%;background:linear-gradient(90deg,var(--bx),var(--or));border-radius:2px;transition:width .8s cubic-bezier(.23,1,.32,1)}
+/* ─── EMAILJS CONFIG ─── */
+.ej-status-bar{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:10px;font-size:.78rem;font-weight:500;transition:all .4s}
+.ej-status-bar.ready{background:rgba(10,122,50,.08);border:1px solid rgba(10,122,50,.2);color:var(--su)}
+.ej-status-bar.missing{background:rgba(201,148,58,.08);border:1px solid rgba(201,148,58,.2);color:#B8860B}
+.ej-status-bar.loading{background:rgba(100,100,100,.06);border:1px solid rgba(100,100,100,.12);color:#888}
+.ej-field{margin-bottom:.8rem}
+.ej-label{font-size:.7rem;font-weight:700;color:#7A6090;letter-spacing:.05em;margin-bottom:.3rem;display:block}
+.ej-input{width:100%;padding:.75rem 1rem;border:1.5px solid #E0D6EE;border-radius:8px;font-family:'Inter',sans-serif;font-size:.82rem;color:#1A0030;outline:none;transition:border-color .2s,box-shadow .2s;background:white}
+.ej-input:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(201,148,58,.08)}
+.ej-input::placeholder{color:#C0B0D0}
+.ej-actions{display:flex;gap:.5rem;margin-top:1rem}
+.ej-result-box{padding:.8rem 1rem;border-radius:10px;font-size:.78rem;line-height:1.5;display:flex;align-items:flex-start;gap:.6rem}
+.ej-result-box.success{background:rgba(10,122,50,.08);border:1px solid rgba(10,122,50,.2);color:var(--su)}
+.ej-result-box.error{background:rgba(211,47,47,.08);border:1px solid rgba(211,47,47,.2);color:var(--er)}
+.ej-result-box.loading{background:rgba(100,100,100,.06);border:1px solid rgba(100,100,100,.12);color:#888}
+.ej-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(100,100,100,.2);border-top-color:#888;border-radius:50%;animation:ej-spin .6s linear infinite;flex-shrink:0;margin-top:1px}
+@keyframes ej-spin{to{transform:rotate(360deg)}}
+/* ─── FIREBASE DIAGNOSTIC ─── */
+.an-card-full{grid-column:1/-1}
+.fb-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:all .4s}
+.fb-badge.ok{background:rgba(10,122,50,.12);color:var(--su);border:1px solid rgba(10,122,50,.2)}
+.fb-badge.warning{background:rgba(201,148,58,.12);color:#B8860B;border:1px solid rgba(201,148,58,.2)}
+.fb-badge.error{background:rgba(211,47,47,.12);color:var(--er);border:1px solid rgba(211,47,47,.2)}
+.fb-badge.loading{background:rgba(100,100,100,.1);color:#888;border:1px solid rgba(100,100,100,.15)}
+.fb-item{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px solid #F0E8F8;font-size:.8rem;color:#1A0030}
+.fb-item:last-child{border-bottom:none}
+.fb-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;font-weight:700}
+.fb-icon.ok{background:rgba(10,122,50,.12);color:var(--su)}
+.fb-icon.warning{background:rgba(201,148,58,.12);color:#B8860B}
+.fb-icon.error{background:rgba(211,47,47,.12);color:var(--er)}
+.fb-icon.loading{background:rgba(100,100,100,.08);color:#888}
+.fb-label{flex:1;font-weight:500}
+.fb-value{font-size:.7rem;font-weight:600;font-family:monospace}
+.fb-value.ok{color:var(--su)}.fb-value.warning{color:#B8860B}.fb-value.error{color:var(--er)}
+.fb-message{padding:.6rem;background:#FFF8F0;border-radius:8px;border-left:3px solid var(--or);font-size:.72rem;color:#5D4037;line-height:1.5;margin-top:.4rem}
+.fb-message.error{border-left-color:var(--er);background:#FFF0F0;color:#B71C1C}
+.fb-message.success{border-left-color:var(--su);background:#F0FFF4;color:#1B5E20}
+.fb-proto-warn{padding:.5rem .7rem;background:rgba(211,47,47,.06);border-radius:8px;border:1px solid rgba(211,47,47,.15);font-size:.7rem;color:var(--er);margin-top:.5rem;display:flex;align-items:center;gap:.5rem}
+.fb-proto-warn svg{width:16px;height:16px;flex-shrink:0;stroke:var(--er)}
+#fb-details.open{display:block!important}
+@media(max-width:800px){.an-grid{grid-template-columns:1fr}}
+</style>
+</body>
+</html>
