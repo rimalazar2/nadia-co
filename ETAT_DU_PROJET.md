@@ -1,0 +1,122 @@
+# 📌 ÉTAT DU PROJET — Nadia & co
+
+> **Mémo de reprise** — mis à jour le **7 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
+
+---
+
+## 1. Identité du projet
+
+| Élément | Valeur |
+|---|---|
+| **Nom** | Nadia & co — Saveurs artisanales & Élégance africaine |
+| **Ville** | Lomé, Togo |
+| **Type** | Site vitrine + boutique en ligne + admin (full-stack front, backend Firebase) |
+| **Contact** | garbanadia09@gmail.com · WhatsApp +228 93 28 60 83 |
+| **Fondatrice** | Nadia Garba |
+
+## 2. Repo & Git
+
+| Élément | Valeur |
+|---|---|
+| **Dépôt** | https://github.com/rimalazar2/nadia-co (PRIVÉ) |
+| **Branche** | `main` (seule branche) |
+| **Remote** | `origin` → https://github.com/rimalazar2/nadia-co.git |
+| **Identité git** | `rimalazar2` / `rimalazar224@gmail.com` (configurée globalement) |
+| **.gitignore** | `node_modules/`, `images-thumb/`, `images-webp/`, logs, OS files |
+
+### Historique des commits
+```
+9fdad4b Suppression du dossier images/ (31 Mo inutilises) et des derives images-thumb, images-webp
+f7450ae Corrections SEO et coherence : canonicals /pages/, og-image, blog au sitemap, hreflang, vanta fige, port 3456, README
+46ca3e8 Initial commit : site vitrine et boutique Nadia & co (Firebase, traiteur, mode)
+```
+
+## 3. Structure actuelle du projet
+
+```
+nadia-co/
+├── ETAT_DU_PROJET.md          # ⭐ Ce mémo de reprise
+├── README.md                  # Documentation complète
+├── dev-server.js              # Serveur de dev (port 3456)
+├── firebase-config.js         # Config Firebase + logique backend complète
+├── og-image.jpg               # Image de partage social (1200x630)
+├── package.json / package-lock.json
+├── vercel.json                # Déploiement Vercel
+├── robots.txt / sitemap.xml   # SEO
+├── Cahier_des_Charges_...     # Cahier des charges
+├── scripts/optimize-images.js # ⚠️ INUTILISÉ (plus de dossier images/)
+└── pages/
+    ├── index.html                     # Accueil
+    ├── nadia_co_boutique.html         # Boutique
+    ├── nadia_co_traiteur.html         # Traiteur
+    ├── nadia_co_mode.html             # Mode
+    ├── nadia_co_produit.html          # Fiche produit (?id=N)
+    ├── nadia_co_apropos.html          # À propos
+    ├── nadia_co_blog.html             # Blog
+    ├── nadia_co_contact.html          # Contact
+    ├── admin.html                     # Administration
+    ├── mentions_legales.html          # Mentions légales
+    ├── politique_confidentialite.html # Politique de confidentialité
+    ├── cgv.html                       # CGV
+    └── shared.js                      # Scripts partagés (i18n, icons, lang)
+```
+
+## 4. Stack technique
+
+- **HTML5 / CSS3 / JS vanilla** — 12 pages statiques
+- **Firebase v10 compat SDK** (CDN gstatic, versions 10.14.1) : Firestore, Auth, Storage
+- **EmailJS** (optionnel, non configuré — clés vides dans firebase-config.js)
+- **Anime.js 3.2.2**, **Vanta.js 0.5.24** (figé ✅), **Three.js r134**
+- **Node.js** : dev-server.js (zéro dépendance) · **Sharp** ^0.35.3 (⚠️ désormais inutilisé)
+- **Vercel** : déploiement statique (`vercel.json`)
+
+## 5. Travail effectué (session du 7 août 2026)
+
+1. **Initiation Git** : `git init` (main), `.gitignore`, commit initial, création du dépôt privé GitHub `rimalazar2/nadia-co`, push ✅
+2. **Audit complet** du projet (cohérence, références, SEO, docs)
+3. **Corrections SEO** :
+   - Canonicals + `og:url` des **10 pages** → URLs `/pages/...` (plus de 404)
+   - `og-image.jpg` créé (1200×630) — aperçus sociaux réparés
+   - Page **Blog ajoutée au sitemap.xml** (11 URLs)
+   - hreflang unifié `?lang=en` + `shared.js` lit le paramètre URL
+   - Vanta figé en 0.5.24 (fini le `@latest` instable)
+4. **Nettoyage** : suppression du dossier `images/` (31 Mo, inutilisé) + `images-thumb/`, `images-webp/` du disque — `og-image.jpg` conservé
+5. **Cohérence doc/code** : port dev-server 3456, `vercel.json` (name `nadia-co` + route `/blog`), README synchronisé (URL clone réelle, blog, collections Firestore)
+
+## 6. ⏳ Points en attente / prochaines étapes
+
+| # | Tâche | Détail |
+|---|---|---|
+| 1 | **Vérifier Vercel** | Confirmer que `nadia-co.vercel.app` pointe bien sur le repo et que le déploiement se déclenche au push |
+| 2 | **Nettoyer scripts/optimize-images.js + sharp** | Devenus inutiles (plus de dossier `images/`) — `npm uninstall sharp` + suppression du script + du script `optimize` dans package.json |
+| 3 | **OG image de marque** | Recréer `og-image.jpg` avec branding (dégradé bordeaux/or + texte Nadia & co) |
+| 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |
+| 5 | **Règles de sécurité Firestore** | Passer du mode test à des règles sécurisées (admin seul en écriture) |
+| 6 | **Créer l'utilisateur admin Firebase** | Console Firebase → Authentication → ajouter l'email/mot de passe admin |
+| 7 | **Blog fonctionnel** | La page existe mais dépend de Firestore (`blog_posts`) — vérifier la création d'articles via admin |
+| 8 | **SEO : hreflang alternates** | Seul l'index a des alternates FR/EN — à étendre aux autres pages si souhaité |
+
+## 7. Commandes utiles
+
+```bash
+# Démarrer le serveur de développement (port 3456)
+npm start            # ou : node dev-server.js
+
+# Tester en local
+# → http://localhost:3456
+# → http://localhost:3456/pages/admin.html (admin)
+
+# Git
+git status           # état du working tree
+git push origin main # pousser
+```
+
+## 8. Config requise au redémarrage
+
+- **Firebase** : déjà configuré dans `firebase-config.js` (projet `nadia-co`, clé API publique OK à committer)
+- **Clés EmailJS** : vides — à saisir dans l'admin (enregistrées en localStorage navigateur)
+- **npm install** : nécessaire seulement pour sharp (sinon le site n'en a pas besoin)
+
+---
+
+*Document de reprise — toute mise à jour importante du projet doit être reportée ici.*
