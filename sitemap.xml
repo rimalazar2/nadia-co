@@ -39,6 +39,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nadia-co.vercel.app/pages/nadia_co_blog.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nadia-co.vercel.app/pages/mentions_legales.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

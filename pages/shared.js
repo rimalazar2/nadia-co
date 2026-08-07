@@ -458,7 +458,9 @@ const TRADUCTIONS = {
 };
 
 // ─── LANGUAGE SYSTEM ───
-let currentLang = localStorage.getItem(LANG_KEY) || 'fr';
+// Priorité : paramètre URL (?lang=en) → localStorage → fr
+const _urlLang = new URLSearchParams(window.location.search).get('lang');
+let currentLang = (_urlLang && ['fr', 'en'].includes(_urlLang)) ? _urlLang : (localStorage.getItem(LANG_KEY) || 'fr');
 
 function getText(key) {
   const entry = TRADUCTIONS[key];

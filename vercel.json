@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "name": "nadia-co-togo",
+  "name": "nadia-co",
   "buildCommand": null,
   "outputDirectory": ".",
   "rewrites": [
@@ -43,6 +43,11 @@
     {
       "source": "/produit",
       "destination": "/pages/nadia_co_produit.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/pages/nadia_co_blog.html",
       "permanent": true
     }
   ],

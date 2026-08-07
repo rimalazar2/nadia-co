@@ -128,7 +128,7 @@ Site web vitrine et boutique en ligne pour Nadia & co, référence togolaise en 
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/nadia-co/nadia-co.git
+git clone https://github.com/rimalazar2/nadia-co.git
 cd nadia-co
 
 # 2. Lancer le serveur de développement (recommandé)
@@ -142,6 +142,12 @@ python3 -m http.server 3000
 ```
 
 Le serveur de développement (port 3456) gère automatiquement le routage des pages et le rechargement.
+
+Pour régénérer les images optimisées (`images-thumb/` et `images-webp/` — ignorées par git) :
+
+```bash
+npm run optimize
+```
 
 ### Configuration Firebase
 
@@ -286,6 +292,7 @@ nadia-co/
     ├── nadia_co_traiteur.html   # Traiteur
     ├── nadia_co_produit.html    # Détail produit
     ├── nadia_co_apropos.html    # À propos
+    ├── nadia_co_blog.html       # Blog / Actualités
     ├── nadia_co_contact.html    # Contact
     ├── admin.html               # Administration
     ├── mentions_legales.html    # Mentions légales
@@ -306,6 +313,7 @@ nadia-co/
 | **Mode** | Chaussures, pagnes, accessoires | `nadia_co_mode.html` |
 | **Produit** | Fiche détaillée d'un produit | `nadia_co_produit.html?id=N` |
 | **À propos** | Histoire et valeurs de Nadia & co | `nadia_co_apropos.html` |
+| **Blog** | Actualités, tendances mode africaine, recettes, vie de l'entreprise | `nadia_co_blog.html` |
 | **Contact** | Coordonnées et formulaire | `nadia_co_contact.html` |
 | **Admin** | Administration complète (produits, newsletter, analytics, emails) | `admin.html` |
 | **Mentions légales** | Informations légales et éditeur du site | `mentions_legales.html` |
@@ -329,6 +337,10 @@ Le projet utilise Firestore avec les collections suivantes :
 | `analytics_products` | `{productId, productName, timestamp}` | Vues de produits |
 | `analytics_pages_daily` | `{page, date, count}` | Stats pages agrégées |
 | `analytics_products_daily` | `{productId, productName, count}` | Stats produits agrégées |
+| `analytics_actions` | `{action, details, timestamp}` | Actions utilisateurs |
+| `blog_posts` | `{title, content, createdAt}` | Articles du blog |
+| `reviews` | `{rating, comment, createdAt}` | Avis clients |
+| `users` | `{email, ...}` | Comptes utilisateurs |
 
 ### Diagnostics & Fallback
 
