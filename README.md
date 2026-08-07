@@ -143,12 +143,6 @@ python3 -m http.server 3000
 
 Le serveur de développement (port 3456) gère automatiquement le routage des pages et le rechargement.
 
-Pour régénérer les images optimisées (`images-thumb/` et `images-webp/` — ignorées par git) :
-
-```bash
-npm run optimize
-```
-
 ### Configuration Firebase
 
 1. Créez un projet sur [console.firebase.google.com](https://console.firebase.google.com)
