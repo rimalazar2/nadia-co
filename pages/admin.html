@@ -680,12 +680,18 @@ function exitDemoMode() {
 // ─── AUTH ───
 // Vérifier si l'utilisateur est déjà connecté
 window.firebaseApp.auth.onAuthStateChanged(user => {
-  if (user) {
+  if (user && window.firebaseApp.isAdminEmail(user.email)) {
     currentUser = user;
     // Une vraie connexion prime toujours sur un éventuel mode démo résiduel
     demoMode = false;
     localStorage.removeItem('nadia_demo_mode');
     showAdmin();
+  } else if (user) {
+    // Email non autorisé → déconnexion immédiate, l'accès reste refusé
+    currentUser = null;
+    window.firebaseApp.auth.signOut();
+    showLogin();
+    document.getElementById('lg-error').textContent = 'Accès refusé : votre email n\'est pas autorisé à accéder à l\'administration.';
   } else if (demoMode) {
     // Mode démo — on entre directement sans Firebase Auth
     showAdmin();

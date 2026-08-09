@@ -225,6 +225,18 @@ async function signInWithGoogle() {
   }
 }
 
+// ─── EMAILS ADMINISTRATEURS AUTORISÉS ───
+
+const ADMIN_EMAILS = ['rimalazar224@gmail.com', 'garbanadia09@gmail.com'];
+
+/**
+ * Vérifie si un email est autorisé à accéder à l'administration
+ */
+function isAdminEmail(email) {
+  if (!email) return false;
+  return ADMIN_EMAILS.indexOf(String(email).trim().toLowerCase()) !== -1;
+}
+
 // ─── FONCTIONS PANIER (Firestore) ───
 
 /**
@@ -1151,6 +1163,7 @@ window.firebaseApp = {
   signInAdmin,
   signOutAdmin,
   signInWithGoogle,
+  isAdminEmail,
   loginUser: signInAdmin,
   logoutUser: signOutAdmin,
   
