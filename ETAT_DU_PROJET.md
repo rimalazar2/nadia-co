@@ -122,19 +122,23 @@ nadia-co/
    - **Mode démo désactivé en ligne** (visible uniquement sur localhost) — il aurait permis à n'importe qui d'accéder à l'interface admin
    - Commits : `2c506d0`, `05c3775`
 5. **`firestore.rules` créé** — règles de sécurité prêtes : lecture publique (produits, blog, avis), écriture réservée aux 2 emails admin, inscriptions/commandes/analytics publiques en création seule. ⏳ **À publier** : console Firebase → Firestore → Règles → coller + Publier
+6. **OG image de marque recréée** (`og-image.jpg` 1200×630) — dégradé bordeaux/or + « Nadia & co » + tagline (générée via sharp, puis sharp désinstallé)
+7. **Nettoyage dépendances** — `sharp` désinstallé, `scripts/optimize-images.js` supprimé, script `optimize` retiré de `package.json` (plus aucun dossier `images/`)
+8. **SEO hreflang** — alternates FR/EN/`x-default` ajoutées aux 7 pages internes (seul l'index les avait)
+9. **Admin : onglet Blog fonctionnel** — création/édition/suppression d'articles (titre, contenu, résumé, catégorie, date, icône, dégradé, vedette) via Firestore `blog_posts`, affichés sur la page Blog
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
 |---|---|---|
 | 1 | **Vérifier Vercel** — ✅ **TERMINÉ** | Site **public** depuis le 10 août (protection désactivée) : https://nadia-co.vercel.app · repo GitHub connecté → déploiement auto à chaque push |
-| 2 | **Nettoyer scripts/optimize-images.js + sharp** | Devenus inutiles (plus de dossier `images/`) — `npm uninstall sharp` + suppression du script + du script `optimize` dans package.json |
-| 3 | **OG image de marque** | Recréer `og-image.jpg` avec branding (dégradé bordeaux/or + texte Nadia & co) |
+| 2 | **Nettoyer scripts/optimize-images.js + sharp** — ✅ **TERMINÉ le 10 août** | `sharp` désinstallé, script supprimé, script `optimize` retiré de `package.json` |
+| 3 | **OG image de marque** — ✅ **TERMINÉ le 10 août** | `og-image.jpg` recréée (1200×630, branding bordeaux/or) |
 | 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |
 | 5 | **Publier les règles Firestore** — ⏳ fichier `firestore.rules` prêt | Coller le contenu de `firestore.rules` dans Console Firebase → Firestore → Règles, puis **Publier** (le site gère déjà les refus en mode dégradé) |
 | 6 | **Créer l'utilisateur admin (email/mot de passe)** — Google ✅ | Connexion Google fonctionnelle (domaine `nadia-co.vercel.app` autorisé). Pour le formulaire email/mdp : Console Firebase → Authentication → Users → Add user (ex: `garbanadia09@gmail.com`) |
-| 7 | **Blog fonctionnel** | La page existe mais dépend de Firestore (`blog_posts`) — vérifier la création d'articles via admin |
-| 8 | **SEO : hreflang alternates** | Seul l'index a des alternates FR/EN — à étendre aux autres pages si souhaité |
+| 7 | **Blog fonctionnel** — ✅ **TERMINÉ le 10 août** | Onglet **Blog** ajouté à l'admin (créer/modifier/supprimer, vedette) → articles Firestore `blog_posts` affichés sur la page Blog |
+| 8 | **SEO : hreflang alternates** — ✅ **TERMINÉ le 10 août** | FR/EN/`x-default` ajoutées aux 7 pages internes |
 
 ## 7. Commandes utiles
 

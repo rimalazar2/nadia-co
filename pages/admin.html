@@ -340,6 +340,7 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
       <button class="tbf-btn" onclick="switchTab('newsletter',this)">Newsletter</button>
       <button class="tbf-btn" onclick="switchAnalytics(this)">Analytics</button>
       <button class="tbf-btn" onclick="switchEmails(this)">Emails</button>
+      <button class="tbf-btn" onclick="switchBlog(this)">Blog</button>
     </div>
     <div class="tb-search" id="search-wrap">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
@@ -378,6 +379,20 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
     </div>
     <div id="nl-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem"></div>
     <div id="nl-table-wrap" style="background:white;border-radius:16px;border:1px solid #E8E0F0;overflow:hidden"></div>
+  </div>
+</main>
+
+<!-- ═══ BLOG SECTION ═══ -->
+<main class="main" id="main-blog" style="display:none">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--nr)">Articles du Blog</div>
+        <p style="font-size:.8rem;color:#7A6090">Créez et gérez les articles publiés sur la page Blog du site</p>
+      </div>
+      <button class="pca-btn pca-stock-btn" onclick="openBlogModal()" style="padding:.6rem 1.2rem">+ Nouvel article</button>
+    </div>
+    <div id="blog-list" style="background:white;border-radius:16px;border:1px solid #E8E0F0;overflow:hidden"></div>
   </div>
 </main>
 
@@ -544,6 +559,59 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
       <div class="mfield"><label class="mlbl" for="f-old">Ancien prix (optionnel)</label><input class="minput" type="number" id="f-old" placeholder="Ex: 42000"/></div>
     </div>
     <button class="mbtn" id="modal-btn" onclick="saveProduct()">Enregistrer le produit</button>
+  </div>
+</div>
+
+<!-- ═══ BLOG MODAL ═══ -->
+<div class="modal-overlay" id="blog-modal">
+  <div class="modal" style="width:640px">
+    <div class="modal-head">
+      <div class="modal-title" id="blog-modal-title"><span class="material-icons">edit_note</span> Nouvel article</div>
+      <button class="modal-close" onclick="closeBlogModal()">Fermer</button>
+    </div>
+    <input type="hidden" id="blog-id"/>
+    <div class="mfield"><label class="mlbl" for="b-title">Titre *</label><input class="minput" id="b-title" placeholder="Titre de l'article"/></div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="b-cat">Catégorie *</label>
+        <select class="msel" id="b-cat">
+          <option value="actualite">Actualité</option>
+          <option value="mode">Mode</option>
+          <option value="traiteur">Traiteur</option>
+          <option value="conseil">Conseil</option>
+        </select>
+      </div>
+      <div class="mfield"><label class="mlbl" for="b-date">Date (AAAA-MM-JJ)</label><input class="minput" id="b-date" placeholder="2026-08-10"/></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="b-emoji">Icône</label>
+        <select class="msel" id="b-emoji">
+          <option value="newspaper">newspaper</option>
+          <option value="auto_awesome">auto_awesome</option>
+          <option value="celebration">celebration</option>
+          <option value="checkroom">checkroom</option>
+          <option value="restaurant">restaurant</option>
+          <option value="hiking">hiking</option>
+          <option value="track_changes">track_changes</option>
+          <option value="star">star</option>
+          <option value="favorite">favorite</option>
+        </select>
+      </div>
+      <div class="mfield"><label class="mlbl" for="b-bg">Fond (dégradé)</label>
+        <select class="msel" id="b-bg">
+          <option value="linear-gradient(135deg,#3D0008,#6B1A0F)">Bordeaux</option>
+          <option value="linear-gradient(135deg,#0A0D1A,#0F2040)">Bleu nuit</option>
+          <option value="linear-gradient(135deg,#1A0008,#3D1000)">Cacao</option>
+          <option value="linear-gradient(135deg,#1A0A0D,#3D2008)">Brun</option>
+          <option value="linear-gradient(135deg,#1A0008,#3D0F0F)">Grenat</option>
+          <option value="linear-gradient(135deg,#0A1A3D,#0F3A6B)">Bleu roi</option>
+          <option value="linear-gradient(135deg,#1A0A1A,#3D0F3D)">Violet</option>
+        </select>
+      </div>
+    </div>
+    <div class="mfield"><label class="mlbl" for="b-excerpt">Résumé (affiché sur la carte)</label><textarea class="mtxt" id="b-excerpt" placeholder="2-3 phrases de résumé..." rows="2"></textarea></div>
+    <div class="mfield"><label class="mlbl" for="b-content">Contenu complet *</label><textarea class="mtxt" id="b-content" placeholder="Texte de l'article..." rows="6"></textarea></div>
+    <div class="mfield"><label class="mlbl" style="display:flex;align-items:center;gap:.5rem;cursor:pointer"><input type="checkbox" id="b-featured" style="accent-color:var(--or)"/> Mettre en avant (article vedette)</label></div>
+    <button class="mbtn" id="blog-modal-btn" onclick="saveBlogPost()">Publier l'article</button>
   </div>
 </div>
 
@@ -1299,6 +1367,120 @@ function switchEmails(btn) {
   document.getElementById('filter-wrap').style.display = 'none';
   document.getElementById('add-btn').style.display = 'none';
   loadEmailDashboard();
+}
+
+// ─── BLOG ───
+function switchBlog(btn) {
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('main-nl').style.display = 'none';
+  document.getElementById('main-analytics').style.display = 'none';
+  document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('main-blog').style.display = 'block';
+  document.getElementById('search-wrap').style.display = 'none';
+  document.getElementById('filter-wrap').style.display = 'none';
+  document.getElementById('add-btn').style.display = 'none';
+  renderBlogPosts();
+}
+
+async function renderBlogPosts() {
+  const wrap = document.getElementById('blog-list');
+  let posts = [];
+  try {
+    posts = await window.firebaseApp.getBlogPosts();
+  } catch(e) { console.warn('getBlogPosts :', e.message); }
+  if (!posts.length) {
+    wrap.innerHTML = '<div class="empty-state"><div class="empty-em"><span class="material-icons">edit_note</span></div><div class="empty-t">Aucun article</div><div class="empty-s">Créez votre premier article avec le bouton « Nouvel article »</div></div>';
+    return;
+  }
+  wrap.innerHTML = posts.map(p => `
+    <div style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid #F0E8F8;flex-wrap:wrap">
+      <div style="width:44px;height:44px;border-radius:10px;background:${p.bg || 'linear-gradient(135deg,#3D0008,#6B1A0F)'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:1.2rem;color:rgba(255,255,255,.85)">${p.emoji || 'newspaper'}</span></div>
+      <div style="flex:1;min-width:200px">
+        <div style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:#1A0030">${p.title}${p.featured ? ' <span style="font-size:.55rem;background:rgba(201,148,58,.15);color:#8B6914;padding:.15rem .5rem;border-radius:100px;margin-left:.4rem">Vedette</span>' : ''}</div>
+        <div style="font-size:.65rem;color:#A98EBF;margin-top:.15rem">${p.date || ''} · ${p.cat || ''}</div>
+      </div>
+      <div style="display:flex;gap:.4rem">
+        <button class="pca-btn pca-edit" onclick="openBlogModal('${p.id}')" style="flex:0;padding:.45rem .9rem">Modifier</button>
+        <button class="pca-btn pca-sold" onclick="deleteBlogPost('${p.id}')" style="flex:0;padding:.45rem .9rem">Supprimer</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openBlogModal(id) {
+  const modal = document.getElementById('blog-modal');
+  document.getElementById('blog-modal-title').textContent = id ? 'Modifier l\'article' : 'Nouvel article';
+  document.getElementById('blog-modal-btn').textContent = id ? 'Enregistrer les modifications' : 'Publier l\'article';
+  document.getElementById('blog-id').value = id || '';
+  document.getElementById('b-title').value = '';
+  document.getElementById('b-cat').value = 'actualite';
+  document.getElementById('b-date').value = new Date().toISOString().slice(0,10);
+  document.getElementById('b-emoji').value = 'newspaper';
+  document.getElementById('b-bg').value = 'linear-gradient(135deg,#3D0008,#6B1A0F)';
+  document.getElementById('b-excerpt').value = '';
+  document.getElementById('b-content').value = '';
+  document.getElementById('b-featured').checked = false;
+  if (id) {
+    window.firebaseApp.getBlogPosts().then(posts => {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('b-title').value = p.title || '';
+      document.getElementById('b-cat').value = p.cat || 'actualite';
+      document.getElementById('b-date').value = p.date || '';
+      document.getElementById('b-emoji').value = p.emoji || 'newspaper';
+      document.getElementById('b-bg').value = p.bg || 'linear-gradient(135deg,#3D0008,#6B1A0F)';
+      document.getElementById('b-excerpt').value = p.excerpt || '';
+      document.getElementById('b-content').value = p.content || '';
+      document.getElementById('b-featured').checked = !!p.featured;
+    });
+  }
+  modal.classList.add('open');
+}
+
+function closeBlogModal() {
+  document.getElementById('blog-modal').classList.remove('open');
+}
+
+async function saveBlogPost() {
+  const id = document.getElementById('blog-id').value;
+  const title = document.getElementById('b-title').value.trim();
+  const content = document.getElementById('b-content').value.trim();
+  if (!title || !content) { showToast('Titre et contenu sont obligatoires'); return; }
+  const data = {
+    title: title,
+    cat: document.getElementById('b-cat').value,
+    date: document.getElementById('b-date').value || new Date().toISOString().slice(0,10),
+    emoji: document.getElementById('b-emoji').value,
+    bg: document.getElementById('b-bg').value,
+    excerpt: document.getElementById('b-excerpt').value.trim(),
+    content: content,
+    featured: document.getElementById('b-featured').checked
+  };
+  try {
+    if (id) {
+      await window.firebaseApp.updateBlogPost(id, data);
+    } else {
+      await window.firebaseApp.addBlogPost(data);
+    }
+    closeBlogModal();
+    showToast(id ? 'Article modifié' : 'Article publié');
+    renderBlogPosts();
+  } catch (e) {
+    showToast('Erreur : ' + (e.message || 'impossible d\'enregistrer'));
+  }
+}
+
+async function deleteBlogPost(id) {
+  if (!confirm('Supprimer cet article ?')) return;
+  try {
+    await window.firebaseApp.deleteBlogPost(id);
+    showToast('Article supprimé');
+    renderBlogPosts();
+  } catch (e) {
+    showToast('Erreur : ' + (e.message || 'impossible de supprimer'));
+  }
 }
 
 function loadEmailDashboard() {
