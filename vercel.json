@@ -48,6 +48,36 @@
       "source": "/blog",
       "destination": "/pages/nadia_co_blog.html",
       "permanent": true
+    },
+    {
+      "source": "/nadia_co_*",
+      "destination": "/pages/nadia_co_$1",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/pages/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/pages/admin.html",
+      "permanent": true
+    },
+    {
+      "source": "/cgv.html",
+      "destination": "/pages/cgv.html",
+      "permanent": true
+    },
+    {
+      "source": "/mentions_legales.html",
+      "destination": "/pages/mentions_legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/politique_confidentialite.html",
+      "destination": "/pages/politique_confidentialite.html",
+      "permanent": true
     }
   ],
   "headers": [
