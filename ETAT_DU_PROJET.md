@@ -1,6 +1,6 @@
 # 📌 ÉTAT DU PROJET — Nadia & co
 
-> **Mémo de reprise** — mis à jour le **7 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
+> **Mémo de reprise** — mis à jour le **9 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
 
 ---
 
@@ -26,6 +26,9 @@
 
 ### Historique des commits
 ```
+7ded829 Upload d'images fiabilise (compression, erreurs FR) + photos reelles boutique/mode + fusion produits locaux + tests E2E
+7ded829 ~ + nettoyage vercel.json (name deprecie) + mise a jour memo + deployment Vercel (voir section 5ter)
+a34f925 Ajout ETAT_DU_PROJET.md : memo de reprise du projet
 9fdad4b Suppression du dossier images/ (31 Mo inutilises) et des derives images-thumb, images-webp
 f7450ae Corrections SEO et coherence : canonicals /pages/, og-image, blog au sitemap, hreflang, vanta fige, port 3456, README
 46ca3e8 Initial commit : site vitrine et boutique Nadia & co (Firebase, traiteur, mode)
@@ -83,7 +86,7 @@ nadia-co/
 4. **Nettoyage** : suppression du dossier `images/` (31 Mo, inutilisé) + `images-thumb/`, `images-webp/` du disque — `og-image.jpg` conservé
 5. **Cohérence doc/code** : port dev-server 3456, `vercel.json` (name `nadia-co` + route `/blog`), README synchronisé (URL clone réelle, blog, collections Firestore)
 
-## 5bis. Travail effectué (session du 8-9 août 2026 — ⚠️ À COMMITER)
+## 5bis. Travail effectué (session du 8-9 août 2026 — ✅ COMMITÉ `7ded829`)
 
 1. **Upload d'images fiabilisé** (`firebase-config.js`) :
    - `uploadImage()` retourne désormais `{ok, url}` (plus un simple string)
@@ -100,11 +103,19 @@ nadia-co/
 5. **`shared.js`** : `mergeLocalProducts()` — les produits ajoutés en mode démo (localStorage) sont fusionnés au catalogue Firestore
 6. **Tests E2E** (`e2e-test.js`, `e2e-debug.js`) : scripts Puppeteer (nécessitent `puppeteer-core`) pour tester le flux « ajouter un produit avec image » en mode démo
 
+## 5ter. Déploiement Vercel (9 août 2026 — ✅ TÂCHE 1 TERMINÉE)
+
+1. **Site en ligne** : https://nadia-co.vercel.app (premier déploiement le 9 août, `Ready in 6s`)
+2. **Projet Vercel** : `rimalazar/nadia-co` — lié via CLI avec jeton `vcp_...` (à révoquer/régénérer si besoin sur https://vercel.com/account/tokens)
+3. **Repo GitHub connecté** : `rimalazar2/nadia-co` → chaque push sur `main` redéploie automatiquement ✅
+4. **Vérifications passées** : `/` (200, 57 Ko), `/boutique` `/mode` `/admin` (redirections 308 → /pages/...), `/pages/*`, `firebase-config.js` (200), headers OK
+5. **Nettoyage** : propriété `name` dépréciée retirée de `vercel.json` ; dossier local `.vercel/` ajouté au `.gitignore` (par le CLI, normal)
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
 |---|---|---|
-| 1 | **Vérifier Vercel** — ✅ **VÉRIFIÉ le 9 août 2026 : NON configuré** | `nadia-co.vercel.app` → 404 DEPLOYMENT_NOT_FOUND · pas de dossier `.vercel` local · CLI vercel absent · repo GitHub OK (push `a34f925`). **À faire : créer le projet Vercel et le connecter au repo** (dashboard → Add New → Project → importer `rimalazar2/nadia-co`, Framework = Other, pas de build, Output `.`) |
+| 1 | **Vérifier Vercel** — ✅ **TERMINÉ le 9 août 2026** | Site déployé : https://nadia-co.vercel.app · projet `rimalazar/nadia-co` · repo GitHub connecté → déploiement auto à chaque push |
 | 2 | **Nettoyer scripts/optimize-images.js + sharp** | Devenus inutiles (plus de dossier `images/`) — `npm uninstall sharp` + suppression du script + du script `optimize` dans package.json |
 | 3 | **OG image de marque** | Recréer `og-image.jpg` avec branding (dégradé bordeaux/or + texte Nadia & co) |
 | 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |

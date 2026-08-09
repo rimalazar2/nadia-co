@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "name": "nadia-co",
   "buildCommand": null,
   "outputDirectory": ".",
   "rewrites": [
