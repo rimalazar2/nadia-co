@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket} {
+
+    // Lecture publique (les photos de produits s'affichent pour tous les visiteurs)
+    match /{allPaths=**} {
+      allow read: if true;
+
+      // Écriture réservée aux emails administrateurs (upload de photos produits)
+      allow write: if request.auth != null &&
+        request.auth.token.email in ['rimalazar224@gmail.com', 'garbanadia09@gmail.com'];
+    }
+  }
+}
