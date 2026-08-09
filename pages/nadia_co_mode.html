@@ -132,6 +132,8 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .cc-img{height:240px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cc-bg{position:absolute;inset:0;transition:transform .6s cubic-bezier(.23,1,.32,1)}
 .cc:hover .cc-bg{transform:scale(1.07)}
+.cc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.cc:hover .cc-photo{transform:scale(1.06)}
 .cc-em{font-size:4.5rem;position:relative;z-index:2;filter:drop-shadow(0 12px 32px rgba(0,0,0,.4));transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .cc:hover .cc-em{transform:scale(1.15) translateY(-8px);filter:drop-shadow(0 24px 48px rgba(201,148,58,.4))}
 .cc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,13,.55),transparent 55%);z-index:1}
@@ -180,6 +182,7 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .qv-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-52%);width:680px;max-width:95vw;max-height:90vh;overflow-y:auto;background:rgba(26,10,13,.97);border:1px solid rgba(201,148,58,.2);border-radius:24px;z-index:801;opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1)}
 .qv-ov.open .qv-modal{opacity:1;transform:translate(-50%,-50%)}
 .qv-head{height:260px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:24px 24px 0 0;overflow:hidden}
+.qv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .qv-close{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
 .qv-close:hover{background:rgba(201,148,58,.3)}
 .qv-body{padding:2.2rem}
@@ -471,13 +474,13 @@ var _newLabel=currentLang==='en'?'New':'Nouveau';var _hotLabel=currentLang==='en
 
 function renderColl(cat){
   const list=cat==='all'?PLIST:PLIST.filter(p=>p.cat===cat);
-  document.getElementById('col-grid').innerHTML=list.map((p,i)=>`<div class="cc reveal" style="animation:scaleIn .5s ease ${i*.07}s both"><div class="cc-img"><div class="cc-bg" style="background:${p.bg}"></div><div class="cc-em">${(p.name||'').charAt(0).toUpperCase()}</div>${p.tag?`<div class="cc-bdg b${p.tag==='new'?'n':'h'}">${p.tag==='new'?_newLabel:_hotLabel}</div>`:''}<div class="cc-wish ${likes.has(p.id)?'liked':''}" onclick="like(${p.id},this)">${likes.has(p.id)?'<span class="material-icons">favorite</span>':'<span class="material-icons">favorite_border</span>'}</div></div><div class="cc-body"><div class="cc-cat">${p.cl}</div><div class="cc-name">${p.name}</div><div class="cc-desc">${p.desc}</div><div class="cc-footer"><div class="cc-price">${p.price.toLocaleString()} FCFA</div><button class="cc-btn" onclick="openQV(${p.id})">${_viewBtn}</button></div></div></div>`).join('');document.querySelectorAll('.reveal').forEach(el=>ro.observe(el))}
+  document.getElementById('col-grid').innerHTML=list.map((p,i)=>`<div class="cc reveal" style="animation:scaleIn .5s ease ${i*.07}s both"><div class="cc-img"><div class="cc-bg" style="background:${p.bg}"></div>${p.image?`<img class="cc-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>`:`<div class="cc-em">${(p.name||'').charAt(0).toUpperCase()}</div>`}${p.tag?`<div class="cc-bdg b${p.tag==='new'?'n':'h'}">${p.tag==='new'?_newLabel:_hotLabel}</div>`:''}<div class="cc-wish ${likes.has(p.id)?'liked':''}" onclick="like(${p.id},this)">${likes.has(p.id)?'<span class="material-icons">favorite</span>':'<span class="material-icons">favorite_border</span>'}</div></div><div class="cc-body"><div class="cc-cat">${p.cl}</div><div class="cc-name">${p.name}</div><div class="cc-desc">${p.desc}</div><div class="cc-footer"><div class="cc-price">${p.price.toLocaleString()} FCFA</div><button class="cc-btn" onclick="openQV(${p.id})">${_viewBtn}</button></div></div></div>`).join('');document.querySelectorAll('.reveal').forEach(el=>ro.observe(el))}
 
 var currentCat='all';
 function ft(cat,btn){currentCat=cat;document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderColl(cat)}
 function like(id,btn){if(likes.has(id)){likes.delete(id);btn.innerHTML='<span class="material-icons">favorite_border</span>';btn.classList.remove('liked')}else{likes.add(id);btn.innerHTML='<span class="material-icons">favorite</span>';btn.classList.add('liked');showToast('Ajouté aux favoris')}}
 let currentQV=null;
-function openQV(id){const p=PRODUCTS[id];if(!p)return;currentQV=p;document.getElementById('qv-head').style.background=p.bg;document.getElementById('qv-head').innerHTML=`<div style="font-size:6rem;filter:drop-shadow(0 20px 48px rgba(201,148,58,.4))">${(p.name||'').charAt(0).toUpperCase()}</div><button class="qv-close" onclick="closeQV()">✕</button>`;document.getElementById('qv-cat').textContent=p.cl;document.getElementById('qv-name').textContent=p.name;document.getElementById('qv-desc').textContent=p.desc;document.getElementById('qv-price').textContent=p.price.toLocaleString()+' FCFA';document.getElementById('qv-add').onclick=()=>{cartAdd({...p,id:p.id,status:'active'});closeQV()};document.getElementById('qv-ov').classList.add('open')}
+function openQV(id){const p=PRODUCTS[id];if(!p)return;currentQV=p;document.getElementById('qv-head').style.background=p.bg;document.getElementById('qv-head').innerHTML=(p.image?`<img class="qv-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>`:`<div style="font-size:6rem;filter:drop-shadow(0 20px 48px rgba(201,148,58,.4))">${(p.name||'').charAt(0).toUpperCase()}</div>`)+`<button class="qv-close" onclick="closeQV()">✕</button>`;document.getElementById('qv-cat').textContent=p.cl;document.getElementById('qv-name').textContent=p.name;document.getElementById('qv-desc').textContent=p.desc;document.getElementById('qv-price').textContent=p.price.toLocaleString()+' FCFA';document.getElementById('qv-add').onclick=()=>{cartAdd({...p,id:p.id,status:'active'});closeQV()};document.getElementById('qv-ov').classList.add('open')}
 function closeQV(){document.getElementById('qv-ov').classList.remove('open')}
 let _tt;
 function showToast(msg,icon='check'){clearTimeout(_tt);document.getElementById('t-msg').textContent=msg;document.getElementById('t-ic').innerHTML=icon?'<span class="material-icons">'+icon+'</span>':'';const t=document.getElementById('toast');t.classList.add('show');_tt=setTimeout(()=>t.classList.remove('show'),3500)}
@@ -489,7 +492,7 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.o
   if (window.initFirebaseProducts) await window.initFirebaseProducts();
   const prods = getCachedProducts();
   // Filtrer uniquement les produits mode (cat: mode, bazin, access) avec les IDs 5-12
-  const modeProds = prods.filter(p => [5,6,7,8,9,10,11,12].includes(p.id));
+  const modeProds = prods.filter(p => ['mode','bazin','access'].includes(p.cat));
   // Convertir en objet indexé par ID pour openQV()
   PRODUCTS = {};
   modeProds.forEach(p => { PRODUCTS[p.id] = p; });
@@ -502,7 +505,7 @@ window.refreshLang=function(){
   _viewBtn=currentLang==='en'?'View product':'Voir le produit';
   // Recharger les produits depuis le cache Firestore
   const prods = getCachedProducts();
-  const modeProds = prods.filter(p => [5,6,7,8,9,10,11,12].includes(p.id));
+  const modeProds = prods.filter(p => ['mode','bazin','access'].includes(p.cat));
   PRODUCTS = {};
   modeProds.forEach(p => { PRODUCTS[p.id] = p; });
   PLIST = modeProds;

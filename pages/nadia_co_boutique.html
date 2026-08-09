@@ -261,6 +261,11 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
   transition:transform .6s cubic-bezier(.23,1,.32,1);
 }
 .pcard:hover .pcard-bg{transform:scale(1.08)}
+.pcard-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+}
+.pcard:hover .pcard-photo{transform:scale(1.06)}
 .pcard-emoji{
   font-size:4rem;position:relative;z-index:2;
   filter:drop-shadow(0 12px 32px rgba(0,0,0,.5));
@@ -874,7 +879,7 @@ function renderProducts(){
   <div class="pcard reveal" style="animation:scaleIn .5s ease ${i*.06}s both;${isOut?'filter:grayscale(.6);opacity:.7':''}">
     <div class="pcard-img">
       <div class="pcard-bg" style="background:${p.bg}"></div>
-      <div class="pcard-emoji">${(p.name||'').charAt(0).toUpperCase()}</div>
+      ${p.image ? `<img class="pcard-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>` : `<div class="pcard-emoji">${(p.name||'').charAt(0).toUpperCase()}</div>`}
       ${badgeTxt?`<div class="pcard-badge badge-${p.tag}">${badgeTxt}</div>`:''}
       ${isOut?`<div class="pcard-badge" style="background:rgba(0,0,0,.75);color:#fff;top:12px;right:12px;z-index:3;padding:.22rem .7rem;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Épuisé</div>`:''}
       ${!isOut?`<div class="pcard-wish ${likes.has(p.id)?'liked':''}" onclick="like(${p.id},this)">${likes.has(p.id)?'<span class="material-icons">favorite</span>':'<span class="material-icons">favorite_border</span>'}</div>`:''}

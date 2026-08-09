@@ -772,8 +772,33 @@ let __productsList = [];
 let __productsLoaded = false;
 
 /**
+ * Fusionne les produits "locaux" (localStorage — mode démo, sauvegardes hors-ligne)
+ * avec une liste distante : les produits locaux qui n'existent pas côté distant
+ * (même id) sont ajoutés à la fin. Cela garantit qu'un produit ajouté en mode démo
+ * apparaît aussi dans la boutique, même quand Firestore répond avec le catalogue de base.
+ */
+function mergeLocalProducts(list) {
+  const merged = Array.isArray(list) ? list.slice() : [];
+  try {
+    const raw = localStorage.getItem('nadia_products');
+    if (!raw) return merged;
+    const local = JSON.parse(raw);
+    if (!Array.isArray(local) || local.length === 0) return merged;
+    const ids = new Set(merged.map(p => String(p && p.id)));
+    local.forEach(p => {
+      if (p && !ids.has(String(p.id))) {
+        merged.push(p);
+        ids.add(String(p.id));
+      }
+    });
+  } catch(e) {}
+  return merged;
+}
+
+/**
  * Initialise et charge les produits depuis Firestore
  * Fallback: localStorage cache → DEFAULT_PRODUCTS (firebase-config.js)
+ * Les produits locaux (mode démo) sont toujours fusionnés à la fin.
  */
 async function initFirebaseProducts() {
   if (__productsLoaded) return;
@@ -785,11 +810,12 @@ async function initFirebaseProducts() {
       await window.firebaseApp.seedProducts();
       const products = await window.firebaseApp.getProducts();
       if (products && products.length > 0) {
-        __productsList = products;
+        __productsList = mergeLocalProducts(products);
         // Cache dans localStorage pour fallback offline
-        try { localStorage.setItem('nadia_products_cache', JSON.stringify(products)); }
+        try { localStorage.setItem('nadia_products_cache', JSON.stringify(__productsList)); }
         catch(e) {}
         __productsLoaded = true;
+        window.__PRODUCTS = __productsList;
         console.log('Produits chargés depuis Firestore (' + products.length + ' produits)');
         return;
       }
@@ -802,8 +828,9 @@ async function initFirebaseProducts() {
   try {
     const cached = JSON.parse(localStorage.getItem('nadia_products_cache'));
     if (cached && cached.length > 0) {
-      __productsList = cached;
+      __productsList = mergeLocalProducts(cached);
       __productsLoaded = true;
+      window.__PRODUCTS = __productsList;
       console.log('Produits chargés depuis le cache localStorage');
       return;
     }
@@ -811,8 +838,9 @@ async function initFirebaseProducts() {
 
   // 3. Fallback DEFAULT_PRODUCTS depuis firebase-config.js
   if (window.firebaseApp && window.firebaseApp.DEFAULT_PRODUCTS) {
-    __productsList = window.firebaseApp.DEFAULT_PRODUCTS;
-    __productsLoaded = true;      console.log('Produits par défaut utilisés');
+    __productsList = mergeLocalProducts(window.firebaseApp.DEFAULT_PRODUCTS);
+    __productsLoaded = true;      window.__PRODUCTS = __productsList;
+    console.log('Produits par défaut utilisés');
   }
 }
 

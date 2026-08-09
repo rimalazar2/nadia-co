@@ -83,11 +83,28 @@ nadia-co/
 4. **Nettoyage** : suppression du dossier `images/` (31 Mo, inutilisé) + `images-thumb/`, `images-webp/` du disque — `og-image.jpg` conservé
 5. **Cohérence doc/code** : port dev-server 3456, `vercel.json` (name `nadia-co` + route `/blog`), README synchronisé (URL clone réelle, blog, collections Firestore)
 
+## 5bis. Travail effectué (session du 8-9 août 2026 — ⚠️ À COMMITER)
+
+1. **Upload d'images fiabilisé** (`firebase-config.js`) :
+   - `uploadImage()` retourne désormais `{ok, url}` (plus un simple string)
+   - Nouvelle `compressImage()` : compression/redimensionnement côté client (1400 px, JPEG 0.82), détection HEIC (iPhone) → message explicite, fond blanc sur PNG transparents
+   - Nouvelle `translateStorageError()` : erreurs Firebase Storage traduites en français clair
+   - `checkFirebaseConnection()` : test d'écriture RÉEL dans Storage si connecté + message d'erreur détaillé
+2. **Admin** (`admin.html`) :
+   - Une vraie connexion Firebase prime sur le mode démo (nettoyage du flag localStorage)
+   - Mode démo : charge directement depuis localStorage
+   - `saveProduct()` : compression avant upload, **blocage de la sauvegarde si l'image échoue** (avec le vrai message), support images base64 en mode démo
+   - Statut Storage du diagnostic : « Accessible / Bloqué » + message français
+3. **Boutique & Mode** : les cartes produits affichent les **vraies photos** (`pcard-photo`, `cc-photo`, `qv-photo`) au lieu de la lettre initiale — avec fallback propre si l'image échoue
+4. **Mode** : filtrage par catégorie (`mode`/`bazin`/`access`) au lieu des IDs 5-12 codés en dur
+5. **`shared.js`** : `mergeLocalProducts()` — les produits ajoutés en mode démo (localStorage) sont fusionnés au catalogue Firestore
+6. **Tests E2E** (`e2e-test.js`, `e2e-debug.js`) : scripts Puppeteer (nécessitent `puppeteer-core`) pour tester le flux « ajouter un produit avec image » en mode démo
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
 |---|---|---|
-| 1 | **Vérifier Vercel** | Confirmer que `nadia-co.vercel.app` pointe bien sur le repo et que le déploiement se déclenche au push |
+| 1 | **Vérifier Vercel** — ✅ **VÉRIFIÉ le 9 août 2026 : NON configuré** | `nadia-co.vercel.app` → 404 DEPLOYMENT_NOT_FOUND · pas de dossier `.vercel` local · CLI vercel absent · repo GitHub OK (push `a34f925`). **À faire : créer le projet Vercel et le connecter au repo** (dashboard → Add New → Project → importer `rimalazar2/nadia-co`, Framework = Other, pas de build, Output `.`) |
 | 2 | **Nettoyer scripts/optimize-images.js + sharp** | Devenus inutiles (plus de dossier `images/`) — `npm uninstall sharp` + suppression du script + du script `optimize` dans package.json |
 | 3 | **OG image de marque** | Recréer `og-image.jpg` avec branding (dégradé bordeaux/or + texte Nadia & co) |
 | 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |

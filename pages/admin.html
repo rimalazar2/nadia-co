@@ -682,6 +682,9 @@ function exitDemoMode() {
 window.firebaseApp.auth.onAuthStateChanged(user => {
   if (user) {
     currentUser = user;
+    // Une vraie connexion prime toujours sur un éventuel mode démo résiduel
+    demoMode = false;
+    localStorage.removeItem('nadia_demo_mode');
     showAdmin();
   } else if (demoMode) {
     // Mode démo — on entre directement sans Firebase Auth
@@ -801,6 +804,8 @@ let allProducts = [];
 let productsLoaded = false;
 
 async function loadProducts() {
+  // Mode démo : pas de connexion Firebase — on charge directement le localStorage
+  if (demoMode) { fallbackToLocal(); return; }
   try {
     await firebaseApp.seedProducts(); // Seed si vide
     allProducts = await firebaseApp.getProducts();
@@ -825,12 +830,17 @@ function fallbackToLocal() {
 
 async function saveProducts(products) {
   // Sauvegarde en local d'abord
-  const data = JSON.stringify(products.map(p => {
-    const { id:docId, ...rest } = p;
-    return { ...rest, id: rest.id || p.id };
-  }));
-  localStorage.setItem('nadia_products', data);
-  localStorage.setItem('nadia_products_cache', data);
+  try {
+    const data = JSON.stringify(products.map(p => {
+      const { id:docId, ...rest } = p;
+      return { ...rest, id: rest.id || p.id };
+    }));
+    localStorage.setItem('nadia_products', data);
+    localStorage.setItem('nadia_products_cache', data);
+  } catch (e) {
+    console.warn('Sauvegarde locale impossible :', e.message);
+    showToast('Stockage local plein — réduisez la taille de l\'image', 'warning');
+  }
   allProducts = products;
   updateStats();
 }
@@ -883,7 +893,8 @@ function renderProducts() {
     const isOut = p.stock === 0 && !isSold;
     const cls = isSold ? 'prod-card sold' : isOut ? 'prod-card sold-out' : 'prod-card';
     const img = p.image || '';
-    const hasImg = img && img.startsWith('http');
+    // Accepter les URLs Firebase Storage (http) et les images base64 du mode démo (data:)
+    const hasImg = img && (img.startsWith('http') || img.startsWith('data:'));
     
     let stockLabel, stockCls;
     if (isSold) { stockLabel = 'Vendu'; stockCls = 'stock-out'; }
@@ -1078,15 +1089,31 @@ async function saveProduct() {
   try {
     // Upload image si un fichier est sélectionné
     if (currentFile) {
+      // Préparation de l'image (compression) — barre affichée immédiatement
+      document.getElementById('upload-progress-wrap').style.display = 'block';
+      document.getElementById('upload-status').textContent = 'Préparation de l\'image...';
+      document.getElementById('upload-pct').textContent = '0%';
+      document.getElementById('upload-progress').style.width = '0%';
+      document.getElementById('upload-progress').style.background = 'linear-gradient(90deg,var(--or),var(--orl))';
+      
+      const compressed = await firebaseApp.compressImage(currentFile);
+      // Format non supporté (ex : photo iPhone en HEIC)
+      if (compressed && compressed.error) {
+        document.getElementById('upload-status').textContent = 'Format non supporté';
+        document.getElementById('upload-progress').style.background = '#D32F2F';
+        const msg = compressed.error === 'heic'
+          ? 'Photos iPhone (HEIC) non supportées par le site — convertissez-la en JPG avant d\'ajouter'
+          : 'Ce format d\'image ne peut pas être affiché — utilisez un JPG ou un PNG';
+        showToast(msg, 'warning');
+        return; // On bloque la sauvegarde tant que l'image n'est pas valide
+      }
+      const fileToRead = compressed || currentFile;
+      
       if (demoMode) {
         // Mode démo : stocker l'image en base64 dans localStorage
         const reader = new FileReader();
-        const fileSizeKB = Math.round(currentFile.size / 1024);
-        document.getElementById('upload-progress-wrap').style.display = 'block';
+        const fileSizeKB = Math.round(fileToRead.size / 1024);
         document.getElementById('upload-status').textContent = 'Lecture de l\'image (' + fileSizeKB + ' Ko)...';
-        document.getElementById('upload-pct').textContent = '0%';
-        document.getElementById('upload-progress').style.width = '0%';
-        document.getElementById('upload-progress').style.background = 'linear-gradient(90deg,var(--or),var(--orl))';
         
         // Animation fluide de la barre pendant la lecture
         let progressAnim = 0;
@@ -1116,28 +1143,33 @@ async function saveProduct() {
             document.getElementById('upload-progress').style.background = '#D32F2F';
             resolve(null);
           };
-          reader.readAsDataURL(currentFile);
+          reader.readAsDataURL(fileToRead);
         });
+        if (!data.image) {
+          showToast('Lecture de l\'image impossible — fichier endommagé ?', 'warning');
+          return; // Cohérent avec le mode réel : on n'enregistre pas sans image
+        }
       } else {
-        const ext = currentFile.name.split('.').pop();
+        const ext = (compressed ? 'jpg' : (currentFile.name.split('.').pop() || 'jpg'));
         const path = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-        document.getElementById('upload-progress-wrap').style.display = 'block';
         document.getElementById('upload-status').textContent = 'Upload en cours...';
-        document.getElementById('upload-pct').textContent = '0%';
-        document.getElementById('upload-progress').style.width = '0%';
-        document.getElementById('upload-progress').style.background = 'linear-gradient(90deg,var(--or),var(--orl))';
-        data.image = await firebaseApp.uploadImage(currentFile, path, function(pct) {
+        const up = await firebaseApp.uploadImage(fileToRead, path, function(pct) {
           document.getElementById('upload-progress').style.width = pct + '%';
           document.getElementById('upload-pct').textContent = pct + '%';
           if (pct < 100) document.getElementById('upload-status').textContent = 'Upload ' + pct + '%';
         });
-        if (data.image) {
+        if (up && up.ok && up.url) {
+          data.image = up.url;
           document.getElementById('upload-status').textContent = 'Upload terminé !';
           document.getElementById('upload-pct').textContent = '100%';
           document.getElementById('upload-progress').style.width = '100%';
         } else {
+          // Échec : on affiche la vraie raison et on N'ENREGISTRE PAS le produit sans image
+          const errMsg = (up && up.message) || 'Erreur inconnue pendant l\'upload';
           document.getElementById('upload-status').textContent = 'Échec de l\'upload';
           document.getElementById('upload-progress').style.background = '#D32F2F';
+          showToast('Image non enregistrée : ' + errMsg, 'warning');
+          return; // On bloque la sauvegarde tant que l'image n'est pas montée
         }
       }
     }
@@ -2229,9 +2261,9 @@ function renderFirebaseStatusContent(status, container, badge, details) {
     },
     {
       label: 'Firebase Storage',
-      value: status.storage ? 'Configuré' : 'Non configuré',
+      value: status.storage ? 'Accessible' : 'Bloqué',
       ok: status.storage,
-      desc: status.storage ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Stockage fichiers OK' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> Storage non configuré'
+      desc: status.storage ? '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">check_circle</span> Stockage fichiers OK' : '<span class="material-icons" style="font-size:.8rem;vertical-align:-2px">warning</span> ' + (status.storageMsg || 'Storage bloque l\'écriture')
     }
   ];
   

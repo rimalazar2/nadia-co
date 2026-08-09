@@ -1022,6 +1022,7 @@ async function addProduct(data) {
  * @param {File} file - Fichier image
  * @param {string} path - Chemin de stockage
  * @param {function} onProgress - Callback de progression (0-100)
+ * @returns {Promise<{ok: boolean, url?: string, code?: string, message?: string}>}
  */
 async function uploadImage(file, path, onProgress) {
   try {
@@ -1040,9 +1041,91 @@ async function uploadImage(file, path, onProgress) {
     
     const snapshot = await uploadTask;
     const url = await snapshot.ref.getDownloadURL();
-    return url;
+    return { ok: true, url: url };
   } catch (e) {
-    console.warn('Erreur uploadImage :', e.message);
+    const code = (e && (e.code || e.code_)) || 'storage/unknown';
+    const message = translateStorageError(code, e && e.message);
+    console.warn('Erreur uploadImage :', code, message);
+    return { ok: false, code: code, message: message };
+  }
+}
+
+/**
+ * Traduit les erreurs Firebase Storage en messages compréhensibles
+ * @param {string} code - Code d'erreur Firebase
+ * @param {string} fallback - Message brut de repli
+ */
+function translateStorageError(code, fallback) {
+  const map = {
+    'storage/unauthorized': 'Accès refusé par les règles de sécurité Firebase Storage. Ouvrez la console Firebase → Storage → Règles et autorisez les utilisateurs connectés à écrire.',
+    'storage/permission-denied': 'Accès refusé par les règles de sécurité Firebase Storage. Ouvrez la console Firebase → Storage → Règles et autorisez les utilisateurs connectés à écrire.',
+    'permission-denied': 'Accès refusé par les règles de sécurité Firebase Storage (vérifiez les règles du bucket dans la console Firebase).',
+    'storage/quota-exceeded': 'Quota de stockage dépassé sur Firebase Storage (5 Go offerts).',
+    'storage/bucket-not-found': 'Bucket Storage introuvable — activez Firebase Storage dans la console Firebase.',
+    'storage/object-not-found': 'Fichier introuvable sur Firebase Storage.',
+    'storage/retry-limit-exceeded': 'Délai dépassé — vérifiez votre connexion internet et réessayez.',
+    'storage/canceled': 'Upload annulé.',
+    'storage/invalid-argument': 'Fichier invalide ou trop volumineux.'
+  };
+  return map[code] || fallback || ('Erreur d\'upload inconnue (' + code + '). Vérifiez les règles Firebase Storage.');
+}
+
+/**
+ * Compresse et redimensionne une image côté client pour un upload rapide
+ * @param {File} file - Fichier image
+ * @param {number} maxDim - Dimension maximale (px)
+ * @param {number} quality - Qualité JPEG (0-1)
+ * @returns {Promise<Blob|null>} Blob compressé, ou null si inutile/impossible
+ */
+async function compressImage(file, maxDim, quality) {
+  try {
+    maxDim = maxDim || 1400;
+    quality = quality || 0.82;
+    // Formats non décodables par le navigateur (ex: HEIC d'iPhone) → échec explicite
+    const name = (file && file.name) || '';
+    const ext = name.split('.').pop().toLowerCase();
+    if (['heic', 'heif'].indexOf(ext) !== -1) return { error: 'heic' };
+    if (!file || !file.type || !String(file.type).startsWith('image/')) return null;
+    
+    const dataUrl = await new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function() { resolve(reader.result); };
+      reader.onerror = function() { reject(new Error('Lecture de l\'image impossible')); };
+      reader.readAsDataURL(file);
+    });
+    
+    const img = new Image();
+    const decoded = await new Promise(function(resolve) {
+      img.onload = function() { resolve(true); };
+      img.onerror = function() { resolve(false); };
+      img.src = dataUrl;
+    });
+    if (!decoded) return { error: 'format' };
+    
+    const w = img.naturalWidth || 0;
+    const h = img.naturalHeight || 0;
+    if (!w || !h) return null;
+    
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    // Image déjà légère : on la garde telle quelle
+    if (scale >= 1 && file.size < 400 * 1024) return null;
+    
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const ctx = canvas.getContext('2d');
+    // Fond blanc avant dessin pour éviter un fond noir sur les PNG transparents
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    
+    const blob = await new Promise(function(resolve) {
+      canvas.toBlob(resolve, 'image/jpeg', quality);
+    });
+    if (!blob || blob.size >= file.size) return null;
+    return blob;
+  } catch (e) {
+    console.warn('Compression d\'image ignorée :', e.message);
     return null;
   }
 }
@@ -1081,6 +1164,7 @@ window.firebaseApp = {
   deleteUserAccount,
   
   uploadImage,
+  compressImage,
   
   trackPageView,
   trackProductView,
@@ -1138,6 +1222,7 @@ async function checkFirebaseConnection() {
     firestore: false,
     auth: false,
     storage: false,
+    storageMsg: '',
     projectExists: false,
     messages: [],
     level: 'ok' // 'ok' | 'warning' | 'error'
@@ -1198,14 +1283,35 @@ async function checkFirebaseConnection() {
         }
     }
 
-    // Tester Storage
+    // Tester Storage (écriture/lecture réelle si connecté)
     try {
       const testRef = firebase.storage().ref('_health_check.txt');
-      status.storage = true;
-      status.messages.push('OK — Firebase Storage configuré');
+      if (auth.currentUser) {
+        const testBlob = new Blob(['nadia-co-ok'], { type: 'text/plain' });
+        await testRef.put(testBlob);
+        await testRef.delete();
+        status.storage = true;
+        status.storageMsg = '';
+        status.messages.push('OK — Firebase Storage accessible (écriture réelle vérifiée)');
+      } else {
+        status.storage = true;
+        status.storageMsg = '';
+        status.messages.push('OK — Firebase Storage configuré (test d\'écriture après connexion)');
+      }
     } catch (e) {
-      status.messages.push('ATTENTION — Storage : ' + e.message);
-      if (status.level === 'ok') status.level = 'warning';
+      status.storage = false;
+      const code = e && (e.code || e.code_);
+      status.storageMsg = translateStorageError(code, e && e.message);
+      if (code === 'storage/unauthorized' || code === 'storage/permission-denied' || code === 'permission-denied') {
+        status.messages.push('ATTENTION — Storage : règles de sécurité bloquant l\'écriture. Ouvrez la console Firebase → Storage → Règles.');
+        if (status.level === 'ok') status.level = 'warning';
+      } else if (code === 'storage/bucket-not-found') {
+        status.messages.push('ERREUR — Storage : bucket introuvable — activez Firebase Storage dans la console Firebase.');
+        status.level = 'error';
+      } else {
+        status.messages.push('ATTENTION — Storage : ' + (e.message || code || 'erreur inconnue'));
+        if (status.level === 'ok') status.level = 'warning';
+      }
     }
 
   } catch (e) {
