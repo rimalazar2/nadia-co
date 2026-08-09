@@ -1,6 +1,6 @@
 # 📌 ÉTAT DU PROJET — Nadia & co
 
-> **Mémo de reprise** — mis à jour le **9 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
+> **Mémo de reprise** — mis à jour le **10 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
 
 ---
 
@@ -111,16 +111,28 @@ nadia-co/
 4. **Vérifications passées** : `/` (200, 57 Ko), `/boutique` `/mode` `/admin` (redirections 308 → /pages/...), `/pages/*`, `firebase-config.js` (200), headers OK
 5. **Nettoyage** : propriété `name` dépréciée retirée de `vercel.json` ; dossier local `.vercel/` ajouté au `.gitignore` (par le CLI, normal)
 
+## 5quater. Session du 10 août 2026 (✅ COMMITÉ)
+
+1. **Site rendu public** — Protection Vercel (Deployment Protection/SSO) désactivée depuis le tableau de bord Vercel → le site est visible sans connexion sur https://nadia-co.vercel.app
+2. **Fix 404 des liens relatifs** (`vercel.json`) — les pages utilisent des liens relatifs (`nadia_co_mode.html` sans `/pages/`) qui 404aient depuis la racine. Ajout de redirections vers `/pages/` : `"/nadia_co_(.*)"` → `"/pages/nadia_co_$1"` (+ index.html, admin.html, cgv, mentions légales, politique). ⚠️ **Leçon** : la syntaxe `"/nadia_co_*"` + `$1` n'est PAS reconnue par Vercel — utiliser `(.*)` + `$1` (commits `3438800` puis `1d72e52`)
+3. **Connexion Google admin réparée** — le domaine `nadia-co.vercel.app` a été ajouté aux **Authorized domains** de Firebase Auth (console Firebase → Authentication → Settings) — sans cela, popup Google refusée (erreur « domaine non autorisé »)
+4. **Sécurité admin renforcée** (`firebase-config.js` + `admin.html`) :
+   - Liste blanche `ADMIN_EMAILS = ['rimalazar224@gmail.com', 'garbanadia09@gmail.com']` + fonction `isAdminEmail()`
+   - `onAuthStateChanged` : tout email non autorisé → **déconnexion immédiate** + message « Accès refusé »
+   - **Mode démo désactivé en ligne** (visible uniquement sur localhost) — il aurait permis à n'importe qui d'accéder à l'interface admin
+   - Commits : `2c506d0`, `05c3775`
+5. **`firestore.rules` créé** — règles de sécurité prêtes : lecture publique (produits, blog, avis), écriture réservée aux 2 emails admin, inscriptions/commandes/analytics publiques en création seule. ⏳ **À publier** : console Firebase → Firestore → Règles → coller + Publier
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
 |---|---|---|
-| 1 | **Vérifier Vercel** — ✅ **TERMINÉ le 9 août 2026** | Site déployé : https://nadia-co.vercel.app · projet `rimalazar/nadia-co` · repo GitHub connecté → déploiement auto à chaque push |
+| 1 | **Vérifier Vercel** — ✅ **TERMINÉ** | Site **public** depuis le 10 août (protection désactivée) : https://nadia-co.vercel.app · repo GitHub connecté → déploiement auto à chaque push |
 | 2 | **Nettoyer scripts/optimize-images.js + sharp** | Devenus inutiles (plus de dossier `images/`) — `npm uninstall sharp` + suppression du script + du script `optimize` dans package.json |
 | 3 | **OG image de marque** | Recréer `og-image.jpg` avec branding (dégradé bordeaux/or + texte Nadia & co) |
 | 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |
-| 5 | **Règles de sécurité Firestore** | Passer du mode test à des règles sécurisées (admin seul en écriture) |
-| 6 | **Créer l'utilisateur admin Firebase** | Console Firebase → Authentication → ajouter l'email/mot de passe admin |
+| 5 | **Publier les règles Firestore** — ⏳ fichier `firestore.rules` prêt | Coller le contenu de `firestore.rules` dans Console Firebase → Firestore → Règles, puis **Publier** (le site gère déjà les refus en mode dégradé) |
+| 6 | **Créer l'utilisateur admin (email/mot de passe)** — Google ✅ | Connexion Google fonctionnelle (domaine `nadia-co.vercel.app` autorisé). Pour le formulaire email/mdp : Console Firebase → Authentication → Users → Add user (ex: `garbanadia09@gmail.com`) |
 | 7 | **Blog fonctionnel** | La page existe mais dépend de Firestore (`blog_posts`) — vérifier la création d'articles via admin |
 | 8 | **SEO : hreflang alternates** | Seul l'index a des alternates FR/EN — à étendre aux autres pages si souhaité |
 
