@@ -275,7 +275,7 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
       Connexion avec Google
     </button>
     <div class="lg-divider"><span>ou</span></div>
-    <button class="lg-btn-demo" onclick="enterDemoMode()">
+    <button class="lg-btn-demo" id="demo-mode-btn" onclick="enterDemoMode()">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       Mode Démo — Test sans connexion
     </button>
@@ -285,6 +285,19 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
     <div style="margin-top:1rem"><a href="index.html" style="color:rgba(255,255,255,.2);font-size:.7rem;text-decoration:none">Retour au site</a></div>
   </div>
 </div>
+<script>
+// Le mode démo n'est disponible qu'en local (localhost) — jamais sur le site en ligne
+(function() {
+  const host = window.location.hostname || '';
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host.indexOf('.local') !== -1;
+  if (!isLocal) {
+    const btn = document.getElementById('demo-mode-btn');
+    if (btn) btn.style.display = 'none';
+    const hint = document.querySelector('.lg-demo-hint');
+    if (hint) hint.style.display = 'none';
+  }
+})();
+</script>
 
 <!-- ═══ HEADER ═══ -->
 <header class="admin-header" id="admin-header" style="display:none">
@@ -653,6 +666,12 @@ let demoMode = localStorage.getItem('nadia_demo_mode') === 'true';  // Mode dém
 
 // ─── MODE DÉMO ───
 function enterDemoMode() {
+  const host = window.location.hostname || '';
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host.indexOf('.local') !== -1;
+  if (!isLocal) {
+    document.getElementById('lg-error').textContent = 'Le mode démo est désactivé sur le site en ligne. Utilisez la connexion Google ou email/mot de passe.';
+    return;
+  }
   demoMode = true;
   localStorage.setItem('nadia_demo_mode', 'true');
   document.getElementById('login-screen').classList.add('hidden');
@@ -692,8 +711,8 @@ window.firebaseApp.auth.onAuthStateChanged(user => {
     window.firebaseApp.auth.signOut();
     showLogin();
     document.getElementById('lg-error').textContent = 'Accès refusé : votre email n\'est pas autorisé à accéder à l\'administration.';
-  } else if (demoMode) {
-    // Mode démo — on entre directement sans Firebase Auth
+  } else if (demoMode && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    // Mode démo — on entre directement sans Firebase Auth (uniquement en local)
     showAdmin();
   } else {
     showLogin();
