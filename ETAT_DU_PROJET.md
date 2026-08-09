@@ -27,7 +27,7 @@
 ### Historique des commits
 ```
 7ded829 Upload d'images fiabilise (compression, erreurs FR) + photos reelles boutique/mode + fusion produits locaux + tests E2E
-7ded829 ~ + nettoyage vercel.json (name deprecie) + mise a jour memo + deployment Vercel (voir section 5ter)
+1cefbd7 Nettoyage vercel.json (name deprecie) + .vercel dans .gitignore + memo a jour (deployment Vercel, tache 1 terminee)
 a34f925 Ajout ETAT_DU_PROJET.md : memo de reprise du projet
 9fdad4b Suppression du dossier images/ (31 Mo inutilises) et des derives images-thumb, images-webp
 f7450ae Corrections SEO et coherence : canonicals /pages/, og-image, blog au sitemap, hreflang, vanta fige, port 3456, README
