@@ -516,7 +516,7 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
               <button class="pca-btn pca-edit" onclick="document.getElementById('f-image').click()" type="button" style="white-space:nowrap">Choisir</button>
             </div>
             <div id="image-preview" style="margin-top:.5rem;display:none">
-              <img id="preview-img" style="width:80px;height:80px;border-radius:8px;object-fit:cover;border:2px solid #E0D6EE"/>
+              <img id="preview-img" style="width:80px;height:80px;border-radius:8px;object-fit:cover;border:2px solid #E0D6EE" onerror="this.style.display='none'"/>
               <button class="pca-btn" onclick="removeImage()" type="button" style="font-size:.6rem;padding:.25rem .5rem;margin-left:.5rem;background:rgba(211,47,47,.1);color:var(--er)">Retirer</button>
               <div id="upload-progress-wrap" style="display:none;margin-top:.5rem;width:100%">
                 <div style="display:flex;justify-content:space-between;font-size:.65rem;color:#7A6090;margin-bottom:.3rem">
@@ -528,7 +528,11 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
                 </div>
               </div>
             </div>
-            <input type="hidden" id="f-image-url"/>
+            <div style="margin-top:.6rem;padding:.65rem .7rem;background:#FAF6EF;border:1px dashed rgba(201,148,58,.45);border-radius:8px">
+              <label class="mlbl" for="f-image-url" style="color:#8B6914;margin-bottom:.25rem">…ou collez le lien direct de la photo (URL)</label>
+              <input class="minput" id="f-image-url" type="text" inputmode="url" placeholder="https://…/ma-photo.jpg" oninput="onImageUrlInput()" style="font-size:.78rem"/>
+              <div style="font-size:.62rem;color:#A98EBF;margin-top:.3rem;line-height:1.5">Sans carte bancaire : hébergez la photo gratuitement (catbox.moe, postimages.org, imgbb.com) et collez le lien ici.</div>
+            </div>
           </div>
     </div>
     <div class="mfield"><label class="mlbl" for="f-desc">Description</label><textarea class="mtxt" id="f-desc" placeholder="Description du produit..." rows="2"></textarea></div>
@@ -870,6 +874,7 @@ document.getElementById('f-image').addEventListener('change', function(e) {
   const file = e.target.files[0];
   if (!file) return;
   currentFile = file;
+  document.getElementById('f-image-url').value = ''; // le fichier choisi remplace tout lien déjà collé
   // Preview
   const reader = new FileReader();
   reader.onload = function(ev) {
@@ -880,6 +885,22 @@ document.getElementById('f-image').addEventListener('change', function(e) {
   };
   reader.readAsDataURL(file);
 });
+
+// Saisie d'un lien d'image direct (alternative sans Firebase Storage)
+function onImageUrlInput() {
+  const url = document.getElementById('f-image-url').value.trim();
+  const preview = document.getElementById('image-preview');
+  const img = document.getElementById('preview-img');
+  if (!url || !/^(https?:\/\/|data:image)/i.test(url)) { preview.style.display = 'none'; return; }
+  // Saisir une URL remplace le fichier éventuellement sélectionné
+  currentFile = null;
+  document.getElementById('f-image').value = '';
+  img.style.display = '';
+  img.src = url;
+  preview.style.display = 'flex';
+  preview.style.alignItems = 'center';
+  document.getElementById('upload-progress-wrap').style.display = 'none';
+}
 
 function removeImage() {
   currentFile = null;
@@ -1176,8 +1197,14 @@ async function saveProduct() {
       access: 'Accessoires'
     }[document.getElementById('f-cat').value] || 'Amuse-bouches',
     status: 'active',
-    image: document.getElementById('f-image-url').value || ''
+    image: document.getElementById('f-image-url').value.trim() || ''
   };
+
+  // Si un lien a été collé, il doit être valide (http(s) ou data:image)
+  if (data.image && !/^(https?:\/\/|data:image)/i.test(data.image)) {
+    showToast('Le lien de la photo doit commencer par https:// — vérifiez l\'URL collée', 'warning');
+    return;
+  }
 
   try {
     // Upload image si un fichier est sélectionné
