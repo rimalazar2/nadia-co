@@ -26,6 +26,10 @@
 
 ### Historique des commits
 ```
+f33098f admin: champ lien d'image visible (photos sans Firebase Storage, sans carte bancaire)
+de671bd securite: regles Storage (upload photos admin uniquement, lecture publique)
+6b61757 securite: firestore.rules (ecriture admin uniquement) + memo du 10/08 a jour
+8ebe338 contenu: og-image branding, nettoyage sharp, hreflang FR/EN (7 pages), onglet Blog admin, memo a jour
 7ded829 Upload d'images fiabilise (compression, erreurs FR) + photos reelles boutique/mode + fusion produits locaux + tests E2E
 1cefbd7 Nettoyage vercel.json (name deprecie) + .vercel dans .gitignore + memo a jour (deployment Vercel, tache 1 terminee)
 a34f925 Ajout ETAT_DU_PROJET.md : memo de reprise du projet
@@ -47,7 +51,6 @@ nadia-co/
 ├── vercel.json                # Déploiement Vercel
 ├── robots.txt / sitemap.xml   # SEO
 ├── Cahier_des_Charges_...     # Cahier des charges
-├── scripts/optimize-images.js # ⚠️ INUTILISÉ (plus de dossier images/)
 └── pages/
     ├── index.html                     # Accueil
     ├── nadia_co_boutique.html         # Boutique
@@ -70,7 +73,7 @@ nadia-co/
 - **Firebase v10 compat SDK** (CDN gstatic, versions 10.14.1) : Firestore, Auth, Storage
 - **EmailJS** (optionnel, non configuré — clés vides dans firebase-config.js)
 - **Anime.js 3.2.2**, **Vanta.js 0.5.24** (figé ✅), **Three.js r134**
-- **Node.js** : dev-server.js (zéro dépendance) · **Sharp** ^0.35.3 (⚠️ désormais inutilisé)
+- **Node.js** : dev-server.js (zéro dépendance) — **aucune dépendance npm** (sharp désinstallé le 10 août)
 - **Vercel** : déploiement statique (`vercel.json`)
 
 ## 5. Travail effectué (session du 7 août 2026)
@@ -127,6 +130,14 @@ nadia-co/
 8. **SEO hreflang** — alternates FR/EN/`x-default` ajoutées aux 7 pages internes (seul l'index les avait)
 9. **Admin : onglet Blog fonctionnel** — création/édition/suppression d'articles (titre, contenu, résumé, catégorie, date, icône, dégradé, vedette) via Firestore `blog_posts`, affichés sur la page Blog
 
+## 5quinquies. Session du 10 août (soir) — photos SANS carte bancaire (✅ COMMITÉ `f33098f`)
+
+1. **Admin : champ « lien d'image » visible** — la modale produit a désormais un champ « …ou collez le lien direct de la photo (URL) » (remplace l'ancien champ caché `f-image-url`). Aperçu instantané au collage + validation du lien à l'enregistrement. → **Les photos produits fonctionnent SANS Firebase Storage, donc SANS carte bancaire** 🎉
+2. **Rappel blocage Storage** — Firebase Storage est réservé au forfait **Blaze** (carte bancaire obligatoire, Google Cloud). Sans carte : impossible d'activer Storage (message « passer votre projet à un forfait supérieur »). Le workaround du lien d'image contourne entièrement ce blocage. Le jour où une carte est disponible (carte bancaire classique avec paiement en ligne international activé — les cartes virtuelles type Eversend sont souvent refusées), l'upload direct fonctionnera — les deux méthodes coexistent.
+3. **`storage.rules` créé** (commit `de671bd`) — règles Storage prêtes (upload réservé aux 2 emails admin, lecture publique). ⏳ Utilisable dès que Storage est activé.
+4. **Tarification recommandée (pour facturer la cliente)** — e-commerce + admin complet à Lomé : **650 000 – 750 000 FCFA** le site + **25 000 – 50 000 FCFA/mois** de maintenance (fourchettes marché UEMOA : vitrine 100-250 k, vitrine+blog 300-600 k, e-commerce avec admin 350-900 k+). Conditions : 50 % signature / 40 % version finale / 10 % mise en ligne.
+5. **Première photo test** — `https://files.catbox.moe/i4ufmi.avif` vérifiée (HTTP 200, AVIF valide, ~10 Ko). ⚠️ Astuce : si un hébergeur gratuit supprime un jour le fichier, il suffit de ré-héberger et recoller le lien.
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
@@ -135,10 +146,11 @@ nadia-co/
 | 2 | **Nettoyer scripts/optimize-images.js + sharp** — ✅ **TERMINÉ le 10 août** | `sharp` désinstallé, script supprimé, script `optimize` retiré de `package.json` |
 | 3 | **OG image de marque** — ✅ **TERMINÉ le 10 août** | `og-image.jpg` recréée (1200×630, branding bordeaux/or) |
 | 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |
-| 5 | **Publier les règles Firestore** — ⏳ fichier `firestore.rules` prêt | Coller le contenu de `firestore.rules` dans Console Firebase → Firestore → Règles, puis **Publier** (le site gère déjà les refus en mode dégradé) |
+| 5 | **Règles Firestore** — ✅ **TERMINÉ le 10 août** | `firestore.rules` publié par l'utilisateur dans la console (écriture admin uniquement) |
 | 6 | **Créer l'utilisateur admin (email/mot de passe)** — Google ✅ | Connexion Google fonctionnelle (domaine `nadia-co.vercel.app` autorisé). Pour le formulaire email/mdp : Console Firebase → Authentication → Users → Add user (ex: `garbanadia09@gmail.com`) |
 | 7 | **Blog fonctionnel** — ✅ **TERMINÉ le 10 août** | Onglet **Blog** ajouté à l'admin (créer/modifier/supprimer, vedette) → articles Firestore `blog_posts` affichés sur la page Blog |
 | 8 | **SEO : hreflang alternates** — ✅ **TERMINÉ le 10 août** | FR/EN/`x-default` ajoutées aux 7 pages internes |
+| 9 | **Activer Firebase Storage** — ⏳ en attente (sans carte) | Nécessite forfait Blaze + carte bancaire. En attendant : **workaround champ « lien d'image »** dans l'admin (commit `f33098f`) — photos via URL gratuite, aucune carte requise |
 
 ## 7. Commandes utiles
 
@@ -159,7 +171,7 @@ git push origin main # pousser
 
 - **Firebase** : déjà configuré dans `firebase-config.js` (projet `nadia-co`, clé API publique OK à committer)
 - **Clés EmailJS** : vides — à saisir dans l'admin (enregistrées en localStorage navigateur)
-- **npm install** : nécessaire seulement pour sharp (sinon le site n'en a pas besoin)
+- **npm install** : plus aucune dépendance — le site et le serveur de dev n'en ont pas besoin
 
 ---
 
