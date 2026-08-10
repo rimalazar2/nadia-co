@@ -639,14 +639,14 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
       <ol style="margin:.5rem 0 0 1.2rem;padding:0">
         <li>Créer un compte gratuit sur <a href="https://www.emailjs.com/" target="_blank" style="color:var(--or);font-weight:600">emailjs.com</a></li>
         <li>Ajouter un service email (Gmail, Outlook, etc.)</li>
-        <li>Créer un template avec les variables : <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_title}}</code>, <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_message}}</code></li>
+        <li>Créer un template avec les variables : <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{to_email}}</code> (destinataire), <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_title}}</code> (objet), <code style="background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:.7rem">{{alert_message}}</code> (contenu)</li>
         <li>Copier les 3 clés ci-dessous et les coller dans les champs</li>
       </ol>
     </div>
 
     <div class="ej-field">
       <label class="ej-label" for="emailjs-pk"><span class="material-icons" style="font-size:.9rem;vertical-align:-2px">key</span> Public Key</label>
-      <input class="ej-input" id="emailjs-pk" placeholder="ex: user_xxxxx_yyyyy" autocomplete="off" oninput="updateEmailStatus()"/>
+      <input class="ej-input" id="emailjs-pk" placeholder="ex: AbCdEfGh123456789 — onglet API Keys" autocomplete="off" oninput="updateEmailStatus()"/>
     </div>
     <div class="ej-field">
       <label class="ej-label" for="emailjs-sid"><span class="material-icons" style="font-size:.9rem;vertical-align:-2px">dns</span> Service ID</label>

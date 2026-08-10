@@ -138,6 +138,7 @@ nadia-co/
 4. **Tarification recommandée (pour facturer la cliente)** — e-commerce + admin complet à Lomé : **650 000 – 750 000 FCFA** le site + **25 000 – 50 000 FCFA/mois** de maintenance (fourchettes marché UEMOA : vitrine 100-250 k, vitrine+blog 300-600 k, e-commerce avec admin 350-900 k+). Conditions : 50 % signature / 40 % version finale / 10 % mise en ligne.
 5. **Première photo test** — `https://files.catbox.moe/i4ufmi.avif` vérifiée (HTTP 200, AVIF valide, ~10 Ko). ⚠️ Astuce : si un hébergeur gratuit supprime un jour le fichier, il suffit de ré-héberger et recoller le lien.
 6. **Premier produit réel ajouté avec photo** — ajouté et **validé par l'utilisateur** sur la boutique en ligne (10 août, soir) ✅
+7. **Guide EmailJS v4 rédigé + admin corrigé** — le champ Public Key de la modale Email affichait l'ancien format v3 (`user_…`) ; corrigé pour la Public Key v4 (onglet API Keys) + variables du template complétées (`{{to_email}}`, `{{alert_title}}`, `{{alert_message}}`). Alerte envoyée à `garbanadia09@gmail.com` sur : produit vendu, stock bas, rapport hebdo, test.
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
@@ -146,7 +147,7 @@ nadia-co/
 | 1 | **Vérifier Vercel** — ✅ **TERMINÉ** | Site **public** depuis le 10 août (protection désactivée) : https://nadia-co.vercel.app · repo GitHub connecté → déploiement auto à chaque push |
 | 2 | **Nettoyer scripts/optimize-images.js + sharp** — ✅ **TERMINÉ le 10 août** | `sharp` désinstallé, script supprimé, script `optimize` retiré de `package.json` |
 | 3 | **OG image de marque** — ✅ **TERMINÉ le 10 août** | `og-image.jpg` recréée (1200×630, branding bordeaux/or) |
-| 4 | **Configurer EmailJS** | Renseigner publicKey/serviceId/templateId dans l'admin (onglet Email) pour les alertes + rapport hebdo |
+| 4 | **Configurer EmailJS** — ⏳ guide fourni le 10/08 (SDK v4) | Créer le compte emailjs.com → service Gmail → template (To = `{{to_email}}`, objet `{{alert_title}}`, contenu `{{alert_message}}`) → coller les 3 clés dans l'admin (bouton **Email**) → **Tester l'envoi** vers garbanadia09@gmail.com |
 | 5 | **Règles Firestore** — ✅ **TERMINÉ le 10 août** | `firestore.rules` publié par l'utilisateur dans la console (écriture admin uniquement) |
 | 6 | **Créer l'utilisateur admin (email/mot de passe)** — Google ✅ | Connexion Google fonctionnelle (domaine `nadia-co.vercel.app` autorisé). Pour le formulaire email/mdp : Console Firebase → Authentication → Users → Add user (ex: `garbanadia09@gmail.com`) |
 | 7 | **Blog fonctionnel** — ✅ **TERMINÉ le 10 août** | Onglet **Blog** ajouté à l'admin (créer/modifier/supprimer, vedette) → articles Firestore `blog_posts` affichés sur la page Blog |
