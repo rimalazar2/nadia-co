@@ -137,6 +137,7 @@ nadia-co/
 3. **`storage.rules` créé** (commit `de671bd`) — règles Storage prêtes (upload réservé aux 2 emails admin, lecture publique). ⏳ Utilisable dès que Storage est activé.
 4. **Tarification recommandée (pour facturer la cliente)** — e-commerce + admin complet à Lomé : **650 000 – 750 000 FCFA** le site + **25 000 – 50 000 FCFA/mois** de maintenance (fourchettes marché UEMOA : vitrine 100-250 k, vitrine+blog 300-600 k, e-commerce avec admin 350-900 k+). Conditions : 50 % signature / 40 % version finale / 10 % mise en ligne.
 5. **Première photo test** — `https://files.catbox.moe/i4ufmi.avif` vérifiée (HTTP 200, AVIF valide, ~10 Ko). ⚠️ Astuce : si un hébergeur gratuit supprime un jour le fichier, il suffit de ré-héberger et recoller le lien.
+6. **Premier produit réel ajouté avec photo** — ajouté et **validé par l'utilisateur** sur la boutique en ligne (10 août, soir) ✅
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
@@ -175,4 +176,34 @@ git push origin main # pousser
 
 ---
 
-*Document de reprise — toute mise à jour importante du projet doit être reportée ici.*
+## 9. 🧭 Culture de travail & conventions (notre façon de faire)
+
+> Ce que nous avons établi ensemble au fil des sessions — à respecter pour toute la suite du projet.
+
+### A. Principes fondamentaux
+
+1. **Le mémo est la mémoire vivante du projet** — chaque session/avancée y est reportée (sections numérotées 5, 5bis, 5ter…), mise à jour **au fur et à mesure**, jamais « à la fin ».
+2. **Git discipliné** — chaque changement = `commit` + `push` sur `main` **immédiatement** (le redéploiement Vercel est automatique). Messages descriptifs courts type `scope: action` (ex : `securite(admin): acces restreint…`).
+3. **Vérification systématique après chaque déploiement** — après un push : attendre le redéploiement, vérifier que le nouveau code est bien en ligne (curl + grep), tester les pages (HTTP 200), contrôler l'absence d'erreurs console.
+4. **Valider avant de pousser** — syntaxe JS vérifiée (analyse des blocs inline) + **revue de code** pour tout changement non trivial (bugs, failles de sécurité).
+5. **Sécurité par défaut** — liste blanche des emails admin, règles Firestore/Storage, accès restreint, mode démo limité au localhost.
+
+### B. Méthodes de travail
+
+- **Simplicité & minimalisme** : changements les plus petits possibles, réutilisation du code existant, nettoyage des dépendances inutiles (ex : sharp supprimé).
+- **Recherche avant de conseiller** : vérifier les faits (tarifs du marché, documentation, tests techniques) avant toute recommandation — jamais de chiffre ou de service cité de mémoire.
+- **Pragmatisme sans blocage** : si un service est bloqué (ex : Firebase Storage sans carte bancaire), trouver une solution de contournement qui fonctionne immédiatement (champ « lien d'image ») plutôt que d'attendre.
+- **Communication claire** : tableaux récapitulatifs, étapes numérotées, statuts ✅ terminé / ⏳ en attente, résumé final concis.
+- **L'utilisateur valide en conditions réelles** : chaque fonctionnalité est testée par ses soins sur le site en ligne avant d'être considérée comme terminée.
+- **Accompagnement métier** : le travail ne s'arrête pas au code — tarification client (FCFA), devis, conditions de paiement, guides pas-à-pas.
+
+### C. Répartition des rôles (implicite)
+
+| Acteur | Rôle |
+|---|---|
+| **Assistant** | Implémente, vérifie, documente, conseille (technique + business) |
+| **Utilisateur** | Valide en conditions réelles, décide, gère les consoles Firebase / Vercel / GitHub |
+
+---
+
+*Document de reprise & culture de travail — toute mise à jour importante du projet doit être reportée ici.*
