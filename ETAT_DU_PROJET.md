@@ -26,6 +26,9 @@
 
 ### Historique des commits
 ```
+b8c4837 admin: placeholder Public Key v4 + variables template EmailJS + memo (guide v4)
+593df88 memo: culture de travail et conventions (section 9) + validation 1er produit avec photo
+43d3ea4 memo: session 10/08 soir — photos sans carte (lien image), tarification client, photo test
 f33098f admin: champ lien d'image visible (photos sans Firebase Storage, sans carte bancaire)
 de671bd securite: regles Storage (upload photos admin uniquement, lecture publique)
 6b61757 securite: firestore.rules (ecriture admin uniquement) + memo du 10/08 a jour
@@ -139,6 +142,7 @@ nadia-co/
 5. **Première photo test** — `https://files.catbox.moe/i4ufmi.avif` vérifiée (HTTP 200, AVIF valide, ~10 Ko). ⚠️ Astuce : si un hébergeur gratuit supprime un jour le fichier, il suffit de ré-héberger et recoller le lien.
 6. **Premier produit réel ajouté avec photo** — ajouté et **validé par l'utilisateur** sur la boutique en ligne (10 août, soir) ✅
 7. **Guide EmailJS v4 rédigé + admin corrigé** — le champ Public Key de la modale Email affichait l'ancien format v3 (`user_…`) ; corrigé pour la Public Key v4 (onglet API Keys) + variables du template complétées (`{{to_email}}`, `{{alert_title}}`, `{{alert_message}}`). Alerte envoyée à `garbanadia09@gmail.com` sur : produit vendu, stock bas, rapport hebdo, test.
+8. **Parcours Blaze testé par l'utilisateur (sans carte)** — il a parcouru l'activation Storage (console → « passer à un forfait supérieur » → compte de facturation Google Cloud → étape 2 « validation des informations de paiement » → « Ajouter une carte de crédit ou de débit »). **Confirmé : sans carte bancaire, impossible d'activer Storage.** Le workaround champ « lien d'image » reste la méthode active (aucune carte requise). Le jour où une carte est disponible, l'activation Blaze débloquera l'upload direct (règles `storage.rules` déjà prêtes).
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
