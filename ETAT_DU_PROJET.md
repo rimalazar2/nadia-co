@@ -156,6 +156,7 @@ nadia-co/
 8. **Bug fix (21 août)** — l'image delices disparaissait après chargement car `shared.js` (fonction i18n) écrasait le contenu des éléments avec `data-i18n="nav.traiteur"` par le texte "Traiteur". Fix : supprimer `data-i18n="nav.traiteur"` des liens contenant l'image (10 occurrences sur 7 pages).
 9. **Commité + pushé** (`ac6a351`) — 15 fichiers, 70 insertions, 38 suppressions. En attente validation utilisateur sur Vercel.
 10. **Footer logos oubliés** (21 août) — 4 footers (index, apropos, contact, mode) avaient encore le texte "Nadia & co" au lieu de l'image. Corrigé + commité.
+11. **Fix animations mobile** (21 août) — `transition:all .5s` sur les navbars causait des déplacements de éléments au toucher/scroll. Remplacé par `transition:background .5s,padding .5s,box-shadow .5s`. Ajout lien Blog navbar apropos. 4 footers suplémentaires (boutique, blog, traiteur, produit) corrigés. Commité + pushé (`e8988f1`, `f716b36`).
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
