@@ -157,6 +157,8 @@ nadia-co/
 9. **Commité + pushé** (`ac6a351`) — 15 fichiers, 70 insertions, 38 suppressions. En attente validation utilisateur sur Vercel.
 10. **Footer logos oubliés** (21 août) — 4 footers (index, apropos, contact, mode) avaient encore le texte "Nadia & co" au lieu de l'image. Corrigé + commité.
 11. **Fix animations mobile** (21 août) — `transition:all .5s` sur les navbars causait des déplacements de éléments au toucher/scroll. Remplacé par `transition:background .5s,padding .5s,box-shadow .5s`. Ajout lien Blog navbar apropos. 4 footers suplémentaires (boutique, blog, traiteur, produit) corrigés. Commité + pushé (`e8988f1`, `f716b36`).
+12. **Suppression badges hero** (22 août) — Pills/badges au-dessus des titres hero supprimés sur 5 pages : traiteur (`✦ Service Traiteur`), boutique (`Collection 2026`), blog (`Inspirations & Actualités`), contact (`Nous sommes à votre écoute`), apropos (`Notre histoire` + bouton Découvrir). Commité + pushé (`697f417`).
+13. **Favicon depuis le logo** (22 août) — `les_logos/nadia&co.png` utilisé pour générer les favicons (16x16, 32x32, apple-touch-icon 180x180, android-chrome 192x192 et 512x512) via `sharp`. Fichiers dans `favicons/`, balises `<link>` ajoutées dans les 12 pages HTML. `site.webmanifest` créé. Commit en cours.
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
