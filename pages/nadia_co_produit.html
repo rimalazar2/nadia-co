@@ -241,10 +241,26 @@ footer{background:#0D0508;padding:3rem 4rem 2rem}
 .toast{position:fixed;bottom:6.5rem;right:2.5rem;z-index:999;background:rgba(26,10,13,.96);backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.22);border-radius:14px;padding:1rem 1.5rem;font-size:.8rem;font-weight:500;color:#fff;transform:translateY(120px) scale(.95);opacity:0;transition:all .45s cubic-bezier(.23,1,.32,1);max-width:320px;display:flex;align-items:center;gap:.8rem}
 .toast.show{transform:translateY(0) scale(1);opacity:1}
 .ti{width:34px;height:34px;border-radius:9px;background:rgba(201,148,58,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+/* HAMBURGER */
+.hamburger{display:none;cursor:pointer;width:28px;height:20px;position:relative;z-index:601;background:none;border:none;padding:0;flex-direction:column;justify-content:space-between}
+.hamburger span{display:block;width:100%;height:2px;background:var(--or);border-radius:2px;transition:all .3s cubic-bezier(.23,1,.32,1);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.hamburger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,10,13,.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.23,1,.32,1)}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,5vw,2rem);font-weight:300;color:#fff;text-decoration:none;transition:color .3s;letter-spacing:.05em}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--or)}
+.mobile-menu .nav-cta-m{background:linear-gradient(135deg,var(--or),var(--orl));color:var(--nr);padding:.85rem 2.2rem;border:none;border-radius:2px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:'Jost',sans-serif;margin-top:.5rem;transition:all .3s;cursor:pointer}
+.mobile-menu .nav-cta-m:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,148,58,.5)}
 @media(max-width:1200px){.pl{grid-template-columns:1fr}.bp{position:static;height:auto;border-left:none;padding:2rem 3rem}}
 @media(max-width:900px){nav{padding:1rem 1.5rem}.gs,.bp{padding:2rem 1.5rem}.sim{padding:4rem 1.5rem}.sg2{grid-template-columns:repeat(2,1fr)}.sb{grid-template-columns:1fr}}
-@media(max-width:500px){.sg2{grid-template-columns:1fr}.sg{grid-template-columns:repeat(4,1fr)}.ts{gap:.4rem}}
+@media(max-width:700px){nav{padding:.8rem 1rem}.hamburger{display:flex}.nav-links{display:none}.hl-name{font-size:1.8rem}.gs{padding:1.5rem}.bp{padding:1.5rem}.ts{flex-wrap:wrap}.th{min-width:70px}.sg{grid-template-columns:repeat(3,1fr)}.footer{padding:3rem 1.5rem 1.5rem}.fm{flex-direction:column;text-align:center}}
+@media(max-width:500px){.sg2{grid-template-columns:1fr}.sg{grid-template-columns:repeat(3,1fr)}.ts{gap:.4rem}.hl-name{font-size:1.5rem}.md{height:350px}.pe{font-size:7rem}}
 @keyframes fU{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.newsletter-sec{background:var(--nr);padding:6rem 4rem;position:relative;overflow:hidden;border-top:1px solid rgba(201,148,58,.08)}
+@media(max-width:800px){.newsletter-sec{padding:4rem 1.5rem}.nl-form{flex-direction:column}}
+@media(max-width:500px){.newsletter-sec{padding:3rem 1.2rem}}
 
 /* Nav links produit */
 #main-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 3.5rem;background:rgba(26,10,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,148,58,.12);transition:background .5s,padding .5s,box-shadow .5s;flex-wrap:wrap;gap:.6rem}
@@ -380,7 +396,7 @@ footer{background:#0D0508;padding:3rem 4rem 2rem}
 </section>
 
 <!-- ═══ NEWSLETTER ═══ -->
-<section class="newsletter-sec" id="newsletter" style="background:var(--nr);padding:6rem 4rem;position:relative;overflow:hidden;border-top:1px solid rgba(201,148,58,.08)">
+<section class="newsletter-sec" id="newsletter">
   <div class="nl-inner" style="max-width:700px;margin:0 auto;position:relative;z-index:2">
     <div class="nl-card" style="background:linear-gradient(160deg,rgba(26,10,13,.6),rgba(20,8,12,.8));backdrop-filter:blur(20px);border:1px solid rgba(201,148,58,.15);border-radius:28px;padding:4rem 3.5rem;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)">
       <div style="font-size:2.8rem;margin-bottom:1rem"><span class="material-icons">email</span></div>
@@ -418,7 +434,7 @@ function subscribeNewsletter(){
 document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('nl-count');if(e)e.textContent=getSubscribers().length});
 </script>
 
-<footer style="background:#0D0508;padding:4rem 4rem 2rem">
+<footer>
   <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1300px;margin:0 auto 2.5rem">
     <div>
       <div style="margin-bottom:.8rem"><img src="../les_logos/nadia&co.png" alt="Nadia & co" class="logo-img"></div>
