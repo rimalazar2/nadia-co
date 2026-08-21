@@ -1,6 +1,6 @@
 # 📌 ÉTAT DU PROJET — Nadia & co
 
-> **Mémo de reprise** — mis à jour le **10 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
+> **Mémo de reprise** — mis à jour le **21 août 2026**. Ce fichier résume tout l'état du projet pour reprendre le travail à tout moment.
 
 ---
 
@@ -143,6 +143,17 @@ nadia-co/
 6. **Premier produit réel ajouté avec photo** — ajouté et **validé par l'utilisateur** sur la boutique en ligne (10 août, soir) ✅
 7. **Guide EmailJS v4 rédigé + admin corrigé** — le champ Public Key de la modale Email affichait l'ancien format v3 (`user_…`) ; corrigé pour la Public Key v4 (onglet API Keys) + variables du template complétées (`{{to_email}}`, `{{alert_title}}`, `{{alert_message}}`). Alerte envoyée à `garbanadia09@gmail.com` sur : produit vendu, stock bas, rapport hebdo, test.
 8. **Parcours Blaze testé par l'utilisateur (sans carte)** — il a parcouru l'activation Storage (console → « passer à un forfait supérieur » → compte de facturation Google Cloud → étape 2 « validation des informations de paiement » → « Ajouter une carte de crédit ou de débit »). **Confirmé : sans carte bancaire, impossible d'activer Storage.** Le workaround champ « lien d'image » reste la méthode active (aucune carte requise). Le jour où une carte est disponible, l'activation Blaze débloquera l'upload direct (règles `storage.rules` déjà prêtes).
+
+## 5sexies. Session du 21 août 2026 — logos image navbar (en cours)
+
+1. **Logo texte → image** — le texte "Nadia & co" dans les navbar a été remplacé par l'image `les_logos/nadia&co.png` (classe CSS `.logo-img`, hauteur 42px). Fichiers concernés : les 12 pages du site (index, apropos, boutique, blog, contact, mode, produit, traiteur, cgv, mentions_légales, politique_confidentialite, admin).
+2. **Onglet Traiteur → image Délices** — le texte "Traiteur" dans les navbar a été remplacé par l'image `les_logos/delices.png` (classe CSS `.delices-img`, hauteur 28px), sans texte à côté. Concerne la navbar desktop, le menu mobile, et les footers navigation.
+3. **Admin** — logo remplacé sur l'écran de login (classe `.login-logo-img`) et dans le header admin (classe `.ah-logo-img`), même taille 42px.
+4. **CGV, mentions légales, politique de confidentialité** — logo texte remplacé par image (classe `.logo-img`).
+5. **Fichier renommé** — `les_logos/délices.png` → `les_logos/delices.png` pour éviter les problèmes d'encodage Unicode avec le serveur de dev.
+6. **⚠️ Leçon** — ne pas surréagir aux demandes de "taille plus grande". Un changement de 42→96px sur le logo a rendu la navbar trop haute et cassé la lisibilité du site. Revert complet (`git checkout -- pages/`) puis refaire proprement depuis la version Vercel.
+7. **Diff final** — 12 fichiers, 58 insertions, 37 suppressions. Changements uniquement sur les éléments visuels (logo + onglet), aucun contenu supprimé.
+8. **En attente** — validation utilisateur du rendu visuel (Ctrl+Shift+R pour vider le cache), puis commit + push.
 
 ## 6. ⏳ Points en attente / prochaines étapes
 

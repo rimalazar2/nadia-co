@@ -45,6 +45,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,148,58,.15);padding:1rem 3.5rem}
 .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:#fff;letter-spacing:.05em}
 .logo span{color:var(--or)}
+.logo-img{height:42px;width:auto;vertical-align:middle}
+.delices-img{height:28px;width:auto;vertical-align:middle}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.23,1,.32,1)}
@@ -207,11 +209,11 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
 <!-- NAV -->
 <nav id="nav">
   <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <div class="logo">Nadia <span>&</span> co</div>
+  <div class="logo"><img src="../les_logos/nadia&co.png" alt="Nadia & co" class="logo-img"></div>
   <ul class="nav-links">
     <li><a href="index.html">Accueil</a></li>
     <li><a href="nadia_co_boutique.html">Boutique</a></li>
-    <li><a href="nadia_co_traiteur.html">Traiteur</a></li>
+    <li><a href="nadia_co_traiteur.html" style="display:flex;align-items:center;gap:.4rem"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a></li>
     <li><a href="nadia_co_mode.html">Mode</a></li>
     <li><a href="nadia_co_blog.html" class="active">Blog</a></li>
     <li><a href="nadia_co_apropos.html">À propos</a></li>
@@ -223,7 +225,7 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html">Accueil</a>
   <a href="nadia_co_boutique.html">Boutique</a>
-  <a href="nadia_co_traiteur.html">Traiteur</a>
+  <a href="nadia_co_traiteur.html" style="display:flex;align-items:center;gap:.5rem"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a>
   <a href="nadia_co_mode.html">Mode</a>
   <a href="nadia_co_blog.html" class="active">Blog</a>
   <a href="nadia_co_apropos.html">À propos</a>
@@ -571,7 +573,7 @@ function subscribeNewsletter(){
       <ul class="fl" style="list-style:none">
         <li><a href="index.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none">Accueil</a></li>
         <li><a href="nadia_co_boutique.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none">Boutique</a></li>
-        <li><a href="nadia_co_traiteur.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none">Traiteur</a></li>
+        <li><a href="nadia_co_traiteur.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;display:flex;align-items:center;gap:.4rem"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a></li>
         <li><a href="nadia_co_apropos.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none">À propos</a></li>
       </ul>
     </div>

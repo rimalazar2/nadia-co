@@ -37,6 +37,8 @@ body{font-family:'Jost',sans-serif;background:var(--cr);color:var(--nr);overflow
 /* NAV */
 nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(250,246,239,.97);border-bottom:1px solid rgba(201,148,58,.2);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:.8rem}
 .logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--bx)}.logo span{color:var(--or)}
+.logo-img{height:42px;width:auto;vertical-align:middle}
+.delices-img{height:28px;width:auto;vertical-align:middle}
 .nav-links{display:flex;gap:1.5rem;list-style:none}
 .nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);text-decoration:none;transition:color .3s}
 .nav-links a.active,.nav-links a:hover{color:var(--bx)}
@@ -238,11 +240,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem
 
 <nav>
   <button class="hamburger" id="hamburger" aria-label="Menu de navigation"><span></span><span></span><span></span></button>
-    <div class="logo">Nadia <span>&</span> co</div>
+    <div class="logo"><img src="../les_logos/nadia&co.png" alt="Nadia & co" class="logo-img"></div>
   <ul class="nav-links">
     <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
     <li><a href="nadia_co_boutique.html" data-i18n="nav.boutique">Boutique</a></li>
-    <li><a href="nadia_co_traiteur.html" class="active" data-i18n="nav.traiteur">Traiteur</a></li>
+    <li><a href="nadia_co_traiteur.html" class="active" data-i18n="nav.traiteur" style="display:flex;align-items:center;gap:.4rem"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a></li>
     <li><a href="nadia_co_mode.html" data-i18n="nav.mode">Mode</a></li>
     <li><a href="nadia_co_blog.html" data-i18n="nav.blog">Blog</a></li><li><a href="nadia_co_apropos.html" data-i18n="nav.apropos">À propos</a></li>
     <li><a href="nadia_co_contact.html" data-i18n="nav.contact">Contact</a></li>
@@ -253,7 +255,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html">Accueil</a>
   <a href="nadia_co_boutique.html">Boutique</a>
-  <a href="nadia_co_traiteur.html" class="active">Traiteur</a>
+  <a href="nadia_co_traiteur.html" class="active" style="display:flex;align-items:center;gap:.5rem"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a>
   <a href="nadia_co_mode.html">Mode</a>
   <a href="nadia_co_blog.html">Blog</a><a href="nadia_co_apropos.html">À propos</a>
   <a href="nadia_co_contact.html">Contact</a>
@@ -606,7 +608,7 @@ document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementByI
       <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
         <li><a href="index.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.accueil">Accueil</a></li>
         <li><a href="nadia_co_boutique.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.boutique">Boutique</a></li>
-        <li><a href="nadia_co_traiteur.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.traiteur">Traiteur</a></li>
+        <li><a href="nadia_co_traiteur.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s;display:flex;align-items:center;gap:.4rem" data-i18n="nav.traiteur"><img src="../les_logos/delices.png" alt="Délices" class="delices-img"></a></li>
         <li><a href="nadia_co_mode.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.mode">Mode</a></li>
         <li><a href="nadia_co_apropos.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.apropos">À propos</a></li>
         <li><a href="nadia_co_contact.html" style="font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;font-weight:300;transition:color .3s" data-i18n="nav.contact">Contact</a></li>
