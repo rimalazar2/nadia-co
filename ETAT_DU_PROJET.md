@@ -153,7 +153,8 @@ nadia-co/
 5. **Fichier renommé** — `les_logos/délices.png` → `les_logos/delices.png` pour éviter les problèmes d'encodage Unicode avec le serveur de dev.
 6. **⚠️ Leçon** — ne pas surréagir aux demandes de "taille plus grande". Un changement de 42→96px sur le logo a rendu la navbar trop haute et cassé la lisibilité du site. Revert complet (`git checkout -- pages/`) puis refaire proprement depuis la version Vercel.
 7. **Diff final** — 12 fichiers, 58 insertions, 37 suppressions. Changements uniquement sur les éléments visuels (logo + onglet), aucun contenu supprimé.
-8. **En attente** — validation utilisateur du rendu visuel (Ctrl+Shift+R pour vider le cache), puis commit + push.
+8. **Bug fix (21 août)** — l'image delices disparaissait après chargement car `shared.js` (fonction i18n) écrasait le contenu des éléments avec `data-i18n="nav.traiteur"` par le texte "Traiteur". Fix : supprimer `data-i18n="nav.traiteur"` des liens contenant l'image (10 occurrences sur 7 pages).
+9. **Commité + pushé** (`ac6a351`) — 15 fichiers, 70 insertions, 38 suppressions. En attente validation utilisateur sur Vercel.
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
