@@ -155,6 +155,7 @@ nadia-co/
 7. **Diff final** — 12 fichiers, 58 insertions, 37 suppressions. Changements uniquement sur les éléments visuels (logo + onglet), aucun contenu supprimé.
 8. **Bug fix (21 août)** — l'image delices disparaissait après chargement car `shared.js` (fonction i18n) écrasait le contenu des éléments avec `data-i18n="nav.traiteur"` par le texte "Traiteur". Fix : supprimer `data-i18n="nav.traiteur"` des liens contenant l'image (10 occurrences sur 7 pages).
 9. **Commité + pushé** (`ac6a351`) — 15 fichiers, 70 insertions, 38 suppressions. En attente validation utilisateur sur Vercel.
+10. **Footer logos oubliés** (21 août) — 4 footers (index, apropos, contact, mode) avaient encore le texte "Nadia & co" au lieu de l'image. Corrigé + commité.
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
