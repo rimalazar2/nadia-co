@@ -346,6 +346,7 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
       <button class="tbf-btn" onclick="switchAnalytics(this)">Analytics</button>
       <button class="tbf-btn" onclick="switchEmails(this)">Emails</button>
       <button class="tbf-btn" onclick="switchBlog(this)">Blog</button>
+      <button class="tbf-btn" onclick="switchReviews(this)">Avis</button>
     </div>
     <div class="tb-search" id="search-wrap">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
@@ -400,6 +401,54 @@ body{font-family:'Inter',sans-serif;background:#F5F0FA;color:#1A0030;min-height:
     <div id="blog-list" style="background:white;border-radius:16px;border:1px solid #E8E0F0;overflow:hidden"></div>
   </div>
 </main>
+
+<!-- ═══ REVIEWS SECTION ═══ -->
+<main class="main" id="main-reviews" style="display:none">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--nr)">Avis Clients</div>
+        <p style="font-size:.8rem;color:#7A6090">Gérez les avis affichés sur la page d'accueil (style Google Reviews)</p>
+      </div>
+      <button class="pca-btn pca-stock-btn" onclick="openReviewModal()" style="padding:.6rem 1.2rem">+ Nouvel avis</button>
+    </div>
+    <div id="reviews-list" style="background:white;border-radius:16px;border:1px solid #E8E0F0;overflow:hidden"></div>
+  </div>
+</main>
+
+<!-- ═══ REVIEW MODAL ═══ -->
+<div class="modal-overlay" id="review-modal">
+  <div class="modal" style="width:520px">
+    <div class="modal-head">
+      <div class="modal-title" id="review-modal-title"><span class="material-icons">rate_review</span> Nouvel avis</div>
+      <button class="modal-close" onclick="closeReviewModal()">Fermer</button>
+    </div>
+    <input type="hidden" id="review-id"/>
+    <div class="mfield"><label class="mlbl" for="r-name">Nom du client *</label><input class="minput" id="r-name" placeholder="Ex: Aminata K."/></div>
+    <div class="mfield"><label class="mlbl" for="r-role">Rôle / Titre</label><input class="minput" id="r-role" placeholder="Ex: Cliente fidèle depuis 2024"/></div>
+    <div class="mfield"><label class="mlbl" for="r-text">Texte de l'avis *</label><textarea class="mtxt" id="r-text" placeholder="L'avis du client..." rows="4"></textarea></div>
+    <div class="mrow">
+      <div class="mfield"><label class="mlbl" for="r-stars">Note (1-5)</label>
+        <select class="msel" id="r-stars">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+      </div>
+      <div class="mfield"><label class="mlbl" for="r-source">Source</label>
+        <select class="msel" id="r-source">
+          <option value="google">Google</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="mfield"><label class="mlbl" for="r-date">Date (AAAA-MM-JJ)</label><input class="minput" id="r-date" placeholder="2026-08-22"/></div>
+    <button class="mbtn" id="review-modal-btn" onclick="saveReview()">Publier l'avis</button>
+  </div>
+</div>
 
 <!-- ═══ ANALYTICS SECTION ═══ -->
 <main class="main" id="main-analytics" style="display:none">
@@ -1367,6 +1416,7 @@ function switchTab(tab, btn) {
   document.getElementById('main-nl').style.display = isProd ? 'none' : 'block';
   document.getElementById('main-analytics').style.display = 'none';
   document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('main-reviews').style.display = 'none';
   document.getElementById('search-wrap').style.display = isProd ? 'flex' : 'none';
   document.getElementById('filter-wrap').style.display = isProd ? 'flex' : 'none';
   document.getElementById('add-btn').style.display = isProd ? 'flex' : 'none';
@@ -1381,6 +1431,7 @@ function switchAnalytics(btn) {
   document.getElementById('main-nl').style.display = 'none';
   document.getElementById('main-analytics').style.display = 'block';
   document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('main-reviews').style.display = 'none';
   document.getElementById('search-wrap').style.display = 'none';
   document.getElementById('filter-wrap').style.display = 'none';
   document.getElementById('add-btn').style.display = 'none';
@@ -1395,6 +1446,7 @@ function switchEmails(btn) {
   document.getElementById('main-nl').style.display = 'none';
   document.getElementById('main-analytics').style.display = 'none';
   document.getElementById('main-emails').style.display = 'block';
+  document.getElementById('main-reviews').style.display = 'none';
   document.getElementById('search-wrap').style.display = 'none';
   document.getElementById('filter-wrap').style.display = 'none';
   document.getElementById('add-btn').style.display = 'none';
@@ -1410,6 +1462,7 @@ function switchBlog(btn) {
   document.getElementById('main-analytics').style.display = 'none';
   document.getElementById('main-emails').style.display = 'none';
   document.getElementById('main-blog').style.display = 'block';
+  document.getElementById('main-reviews').style.display = 'none';
   document.getElementById('search-wrap').style.display = 'none';
   document.getElementById('filter-wrap').style.display = 'none';
   document.getElementById('add-btn').style.display = 'none';
@@ -1511,6 +1564,121 @@ async function deleteBlogPost(id) {
     showToast('Article supprimé');
     renderBlogPosts();
   } catch (e) {
+    showToast('Erreur : ' + (e.message || 'impossible de supprimer'));
+  }
+}
+
+// ─── REVIEWS TAB ───
+function switchReviews(btn) {
+  document.querySelectorAll('.tbf-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('main-nl').style.display = 'none';
+  document.getElementById('main-analytics').style.display = 'none';
+  document.getElementById('main-emails').style.display = 'none';
+  document.getElementById('main-blog').style.display = 'none';
+  document.getElementById('main-reviews').style.display = 'block';
+  document.getElementById('search-wrap').style.display = 'none';
+  document.getElementById('filter-wrap').style.display = 'none';
+  document.getElementById('add-btn').style.display = 'none';
+  renderReviews();
+}
+
+async function renderReviews() {
+  const wrap = document.getElementById('reviews-list');
+  let reviews = [];
+  try {
+    reviews = await window.firebaseApp.getReviews();
+  } catch(e) { console.warn('getReviews :', e.message); }
+  if (!reviews.length) {
+    wrap.innerHTML = '<div class="empty-state"><div class="empty-em"><span class="material-icons">rate_review</span></div><div class="empty-t">Aucun avis</div><div class="empty-s">Ajoutez votre premier avis client avec le bouton « Nouvel avis »</div></div>';
+    return;
+  }
+  wrap.innerHTML = reviews.map(r => {
+    const stars = '★'.repeat(r.stars || 5) + '☆'.repeat(5 - (r.stars || 5));
+    const src = r.source === 'google' ? '🟦 Google' : r.source === 'whatsapp' ? '🟩 WhatsApp' : '⬜ ' + (r.source || 'Autre');
+    return `<div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;border-bottom:1px solid #F0E8F8;flex-wrap:wrap">
+      <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--orl));display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:#fff">${(r.name||'?')[0].toUpperCase()}</div>
+      <div style="flex:1;min-width:200px">
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          <span style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:#1A0030">${r.name||''}</span>
+          <span style="font-size:.6rem;background:rgba(201,148,58,.1);color:#8B6914;padding:.15rem .5rem;border-radius:100px">${src}</span>
+        </div>
+        <div style="color:#C9943A;font-size:.8rem;margin:.2rem 0">${stars}</div>
+        <div style="font-size:.82rem;color:#555;line-height:1.6">${r.text||''}</div>
+        <div style="font-size:.65rem;color:#aaa;margin-top:.3rem">${r.role||''} ${r.date ? '· ' + r.date : ''}</div>
+      </div>
+      <div style="display:flex;gap:.4rem;flex-shrink:0">
+        <button class="pca-btn pca-edit" onclick="openReviewModal('${r.id}')" style="flex:0;padding:.4rem .8rem;font-size:.72rem">Modifier</button>
+        <button class="pca-btn pca-sold" onclick="deleteReview('${r.id}')" style="flex:0;padding:.4rem .8rem;font-size:.72rem">Supprimer</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openReviewModal(id) {
+  const modal = document.getElementById('review-modal');
+  document.getElementById('review-modal-title').innerHTML = id ? '<span class="material-icons">edit</span> Modifier l\'avis' : '<span class="material-icons">rate_review</span> Nouvel avis';
+  document.getElementById('review-modal-btn').textContent = id ? 'Enregistrer' : 'Publier l\'avis';
+  document.getElementById('review-id').value = id || '';
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-role').value = '';
+  document.getElementById('r-text').value = '';
+  document.getElementById('r-stars').value = '5';
+  document.getElementById('r-source').value = 'google';
+  document.getElementById('r-date').value = new Date().toISOString().split('T')[0];
+  if (id) {
+    window.firebaseApp.getReviews().then(reviews => {
+      const r = reviews.find(x => x.id === id);
+      if (r) {
+        document.getElementById('r-name').value = r.name || '';
+        document.getElementById('r-role').value = r.role || '';
+        document.getElementById('r-text').value = r.text || '';
+        document.getElementById('r-stars').value = r.stars || 5;
+        document.getElementById('r-source').value = r.source || 'google';
+        document.getElementById('r-date').value = r.date || '';
+      }
+    });
+  }
+  modal.classList.add('open');
+}
+
+function closeReviewModal() {
+  document.getElementById('review-modal').classList.remove('open');
+}
+
+async function saveReview() {
+  const id = document.getElementById('review-id').value;
+  const name = document.getElementById('r-name').value.trim();
+  const role = document.getElementById('r-role').value.trim();
+  const text = document.getElementById('r-text').value.trim();
+  const stars = parseInt(document.getElementById('r-stars').value);
+  const source = document.getElementById('r-source').value;
+  const date = document.getElementById('r-date').value.trim();
+  if (!name || !text) { showToast('Nom et texte requis'); return; }
+  const data = { name, role, text, stars, source, date };
+  try {
+    if (id) {
+      await window.firebaseApp.db.collection('reviews').doc(id).update(data);
+      showToast('Avis modifié');
+    } else {
+      await window.firebaseApp.addReview(data);
+      showToast('Avis publié');
+    }
+    closeReviewModal();
+    renderReviews();
+  } catch(e) {
+    showToast('Erreur : ' + (e.message || 'impossible de sauvegarder'));
+  }
+}
+
+async function deleteReview(id) {
+  if (!confirm('Supprimer cet avis ?')) return;
+  try {
+    await window.firebaseApp.db.collection('reviews').doc(id).delete();
+    showToast('Avis supprimé');
+    renderReviews();
+  } catch(e) {
     showToast('Erreur : ' + (e.message || 'impossible de supprimer'));
   }
 }

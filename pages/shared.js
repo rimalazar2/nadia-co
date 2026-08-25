@@ -1469,6 +1469,95 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// ─── SEARCH ───
+(function initSearch() {
+  var nav = document.querySelector('nav') || document.querySelector('.nl');
+  if (!nav || document.getElementById('search-toggle')) return;
+  var searchBtn = document.createElement('button');
+  searchBtn.id = 'search-toggle';
+  searchBtn.setAttribute('aria-label', 'Rechercher');
+  searchBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:middle"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
+  searchBtn.style.cssText = 'background:none;border:1px solid rgba(201,148,58,.3);color:rgba(255,255,255,.7);padding:.4rem .7rem;border-radius:8px;cursor:pointer;font-size:.85rem;transition:all .3s;margin-left:.5rem';
+  var navR = nav.querySelector('.nav-r') || nav;
+  navR.insertBefore(searchBtn, navR.firstChild);
+
+  // Overlay
+  var overlay = document.createElement('div');
+  overlay.id = 'search-overlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(10,5,8,.92);backdrop-filter:blur(20px);z-index:9500;display:flex;flex-direction:column;align-items:center;padding:6rem 2rem 3rem;opacity:0;pointer-events:none;transition:opacity .3s';
+  var oc = 'rgba(201,148,58,.5)';
+  var oc2 = 'rgba(201,148,58,.2)';
+  overlay.innerHTML = '<div style="width:100%;max-width:640px">'
+    + '<div style="position:relative;margin-bottom:2rem">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="' + oc + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:20px;height:20px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
+    + '<input id="search-input-global" type="text" placeholder="Rechercher produits, articles, pages..." style="width:100%;padding:1rem 3rem 1rem 3rem;background:rgba(255,255,255,.06);border:1px solid ' + oc2 + ';border-radius:14px;color:#fff;font-size:1rem;font-family:Jost,sans-serif;outline:none;transition:border-color .3s" />'
+    + '<button id="search-close-btn" style="position:absolute;right:.8rem;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.3);font-size:1.2rem;cursor:pointer;padding:.3rem">\u2715</button>'
+    + '</div>'
+    + '<div id="search-results" style="max-height:60vh;overflow-y:auto"></div>'
+    + '</div>';
+  document.body.appendChild(overlay);
+
+  var si = document.getElementById('search-input-global');
+  si.addEventListener('focus', function(){ si.style.borderColor = oc; });
+  si.addEventListener('blur', function(){ si.style.borderColor = oc2; });
+  document.getElementById('search-close-btn').addEventListener('click', function(){ overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none'; });
+
+  searchBtn.addEventListener('click', function(){
+    overlay.style.opacity = '1';
+    overlay.style.pointerEvents = 'all';
+    setTimeout(function(){ si.focus(); }, 100);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none'; }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all'; setTimeout(function(){ si.focus(); }, 100); }
+  });
+
+  var PAGES = [
+    {title:'Accueil',url:'index.html',desc:"Page d'accueil Nadia & co",cat:'page'},
+    {title:'Boutique',url:'nadia_co_boutique.html',desc:'Amuse-bouches, accessoires, tissus',cat:'page'},
+    {title:'Traiteur',url:'nadia_co_traiteur.html',desc:'Service traiteur événementiel',cat:'page'},
+    {title:'Mode',url:'nadia_co_mode.html',desc:'Chaussures, Bazin, foulards',cat:'page'},
+    {title:'Blog',url:'nadia_co_blog.html',desc:'Inspirations et actualités',cat:'page'},
+    {title:'À propos',url:'nadia_co_apropos.html',desc:'Notre histoire et nos valeurs',cat:'page'},
+    {title:'Contact',url:'nadia_co_contact.html',desc:'Formulaire et coordonnées',cat:'page'},
+  ];
+
+  var allProducts = [];
+  var allPosts = [];
+
+  async function loadSearchData() {
+    try { if (window.firebaseApp && window.firebaseApp.getProducts) allProducts = await window.firebaseApp.getProducts(); } catch(e) {}
+    try { if (window.firebaseApp && window.firebaseApp.getBlogPosts) allPosts = await window.firebaseApp.getBlogPosts(); } catch(e) {}
+  }
+
+  function doSearch(q) {
+    var res = document.getElementById('search-results');
+    if (!q || q.length < 2) { res.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,.25);padding:3rem;font-size:.85rem">Tapez au moins 2 caractères...</div>'; return; }
+    var lower = q.toLowerCase();
+    var results = [];
+    PAGES.forEach(function(p){ if (p.title.toLowerCase().indexOf(lower) !== -1 || p.desc.toLowerCase().indexOf(lower) !== -1) results.push({title:p.title,url:p.url,desc:p.desc,icon:'language'}); });
+    allProducts.forEach(function(p){ if ((p.name||'').toLowerCase().indexOf(lower) !== -1 || (p.description||'').toLowerCase().indexOf(lower) !== -1 || (p.category||'').toLowerCase().indexOf(lower) !== -1) results.push({title:p.name,url:'nadia_co_produit.html?id='+(p.id||''),desc:p.description||p.category||'',icon:'inventory_2',price:p.price ? p.price+' FCFA' : ''}); });
+    allPosts.forEach(function(p){ if ((p.title||'').toLowerCase().indexOf(lower) !== -1 || (p.excerpt||'').toLowerCase().indexOf(lower) !== -1) results.push({title:p.title,url:'nadia_co_blog.html',desc:p.excerpt||'',icon:'article'}); });
+    if (!results.length) {
+      res.innerHTML = '<div style="text-align:center;padding:3rem"><div style="font-size:2rem;margin-bottom:.8rem">\uD83D\uDD0D</div><div style="color:rgba(255,255,255,.3);font-size:.85rem">Aucun résultat pour « ' + q + ' »</div></div>';
+      return;
+    }
+    var html = '';
+    results.slice(0, 10).forEach(function(r){
+      html += '<a href="' + r.url + '" style="display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:12px;text-decoration:none;transition:background .2s;border-bottom:1px solid rgba(255,255,255,.04)" onmouseenter="this.style.background=\'rgba(201,148,58,.08)\'" onmouseleave="this.style.background=\'transparent\'">'
+        + '<div style="width:40px;height:40px;border-radius:10px;background:rgba(201,148,58,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="material-icons" style="font-size:1.1rem;color:var(--or)">' + (r.icon||'search') + '</span></div>'
+        + '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.88rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r.title + '</div>'
+        + '<div style="font-size:.72rem;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r.desc + '</div></div>'
+        + (r.price ? '<div style="font-size:.78rem;color:var(--or);font-weight:600;flex-shrink:0">' + r.price + '</div>' : '')
+        + '</a>';
+    });
+    res.innerHTML = html;
+  }
+
+  loadSearchData();
+  si.addEventListener('input', function(e){ doSearch(e.target.value.trim()); });
+})();
+
 // ─── SCROLL TO TOP ───
 (function initScrollToTop() {
   // Éviter le doublon

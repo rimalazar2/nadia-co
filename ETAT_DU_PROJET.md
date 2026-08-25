@@ -162,6 +162,13 @@ nadia-co/
 14. **Suppression indicateurs scroll** (22 août) — Indicateur "Découvrir" + scroll-line supprimé de la page accueil. Indicateur "Défiler" + scroll-line supprimé de la page mode. Commité + pushé (`0fb4d4c`, `958398a`).
 15. **Responsive corrigée** (22 août) — Produit.html : hamburger + mobile-menu CSS ajoutés (manquants). Traiteur.html : CSS hamburger réordonné + breakpoint 700px ajouté. Blog/Boutique/Traiteur/Produit : styles inline newsletter remplacés par CSS responsive. Traiteur : footer CSS ajouté. 4 fichiers, 44 insertions.
 
+## 5septies. Session du 22 août 2026 — Avis Google + Moteur de recherche
+
+1. **Avis Google — admin** (22 août) — Nouvel onglet « Avis » ajouté à l'admin (bouton toolbar + section `main-reviews` + modal `review-modal`). Fonctions : `switchReviews()`, `renderReviews()`, `openReviewModal()`, `saveReview()`, `deleteReview()`. Les avis sont stockés dans Firestore collection `reviews` (fonctions `getReviews()` / `addReview()` existaient déjà dans `firebase-config.js`).
+2. **Avis Google — page accueil** (22 août) — Section témoignages hardcoded remplacée par une section « Avis Google » dynamique. Charge les avis depuis Firestore, affiche note moyenne + grille de 6 avis max avec badge Google. Fallback avec 3 avis par défaut si Firestore vide. CSS `.reviews-sec` + `.r-grid` + `.r-card` responsive (3 colonnes → 2 → 1).
+3. **Moteur de recherche interne** (22 août) — Icône de recherche ajoutée dans la navbar (via `shared.js`, accessible depuis toutes les pages). Overlay plein écran avec champ de recherche. Recherche en temps réel dans : pages statiques (7), produits Firestore, articles blog Firestore. Raccourci clavier `Ctrl+K` / `Échap` pour ouvrir/fermer. Aucune dépendance externe.
+4. **JS validé** — `shared.js`, `index.html`, `admin.html` tous vérifiés (pas d'erreur de syntaxe).
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
