@@ -366,6 +366,18 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
 .empty-emoji{font-size:4rem;margin-bottom:1rem;opacity:.3;display:block}
 .empty-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:rgba(255,255,255,.3)}
 
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:3rem 0}
+.pg-btn{
+  width:38px;height:38px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.08);background:transparent;
+  font-family:'Jost',sans-serif;font-size:.8rem;color:rgba(255,255,255,.35);
+  cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;
+}
+.pg-btn.on{background:var(--or);color:var(--nr);border-color:var(--or)}
+.pg-btn:hover:not(.on){background:rgba(201,148,58,.1);border-color:rgba(201,148,58,.25);color:var(--or)}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+
 /* TOAST */
 .toast{
   position:fixed;bottom:2.5rem;right:2.5rem;z-index:999;
@@ -674,9 +686,9 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
       <div class="toolbar-right">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
-          <input type="text" placeholder="Rechercher..." id="search" aria-label="Rechercher un produit" oninput="renderProducts()"/>
+          <input type="text" placeholder="Rechercher..." id="search" aria-label="Rechercher un produit" oninput="currentPage=1;renderProducts()"/>
         </div>
-        <select class="sort-sel" id="sort" aria-label="Trier par" onchange="renderProducts()">
+        <select class="sort-sel" id="sort" aria-label="Trier par" onchange="currentPage=1;renderProducts()">
           <option>Pertinence</option>
           <option>Prix croissant</option>
           <option>Prix décroissant</option>
@@ -694,6 +706,8 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
     </div>
 
     <div id="products-grid" class="grid-3"></div>
+
+    <div class="pagination" id="pagination"></div>
   </main>
 </div>
 
@@ -843,6 +857,8 @@ function getProducts(){
 }
 let currentCat='all',viewMode='grid';
 const likes=new Set();
+const PAGE_SIZE=8;
+let currentPage=1;
 
 function getFiltered(){
   const all=getProducts();
@@ -865,7 +881,9 @@ function renderProducts(){
     grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><span class="empty-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:4rem;height:4rem;opacity:.3"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg></span><div class="empty-text">Aucun produit trouvé</div></div>`;
     return;
   }
-  grid.innerHTML=list.map((p,i)=>{
+  const start=(currentPage-1)*PAGE_SIZE;
+  const page=list.slice(start,start+PAGE_SIZE);
+  grid.innerHTML=page.map((p,i)=>{
     const isOut=p.stock===0||p.status==='sold';
     const badgeTxt=p.tag==='new'?'Nouveau':p.tag==='hot'?'Populaire':p.tag==='promo'?'Promo':null;
     return `
@@ -899,12 +917,36 @@ function renderProducts(){
 
   /* Re-observe new elements */
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  renderPagination(list.length);
+}
+
+function renderPagination(total){
+  const wrap=document.getElementById('pagination');
+  if(!wrap)return;
+  const pages=Math.ceil(total/PAGE_SIZE);
+  if(pages<=1){wrap.innerHTML='';return;}
+  let html='<button class="pg-btn" onclick="goPage('+(currentPage-1)+')"'+(currentPage<=1?' disabled':'')+'>&#8249;</button>';
+  for(let i=1;i<=pages;i++){
+    html+='<button class="pg-btn'+(i===currentPage?' on':'')+'" onclick="goPage('+i+')">'+i+'</button>';
+  }
+  html+='<button class="pg-btn" onclick="goPage('+(currentPage+1)+')"'+(currentPage>=pages?' disabled':'')+'>&#8250;</button>';
+  wrap.innerHTML=html;
+}
+
+function goPage(p){
+  const list=getFiltered();
+  const pages=Math.ceil(list.length/PAGE_SIZE);
+  if(p<1||p>pages)return;
+  currentPage=p;
+  renderProducts();
+  document.getElementById('products-grid').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function encodeHtml(s){return s.replace(/'/g,'\\x27')}
 
 function filter(cat,btn){
   currentCat=cat;
+  currentPage=1;
   document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   const labels={all:'Tout voir',food:'Amuse-bouches',mode:'Chaussures',bazin:'Pagnes & Bazin',access:'Accessoires'};

@@ -1634,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('nadia-wa-float')) return;
   const style = document.createElement('style');
   style.textContent = `
-    #nadia-wa-float{position:fixed;bottom:1.8rem;right:1.8rem;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+    #nadia-wa-float{position:fixed;bottom:1.8rem;left:1.8rem;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:.4rem}
     #nadia-wa-float .wa-btn{width:60px;height:60px;border:none;background:transparent;padding:0;cursor:pointer;display:block;animation:waSpin 10s linear infinite;transform-style:preserve-3d;filter:drop-shadow(0 6px 20px rgba(37,211,102,.55));transition:filter .3s;position:relative}
     #nadia-wa-float .wa-btn:hover{filter:drop-shadow(0 8px 28px rgba(37,211,102,.8));animation-play-state:paused}
     #nadia-wa-float .wa-btn svg{width:100%;height:100%;display:block}
