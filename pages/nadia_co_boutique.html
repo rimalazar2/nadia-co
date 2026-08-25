@@ -925,10 +925,31 @@ function renderPagination(total){
   if(!wrap)return;
   const pages=Math.ceil(total/PAGE_SIZE);
   if(pages<=1){wrap.innerHTML='';return;}
-  let html='<button class="pg-btn" onclick="goPage('+(currentPage-1)+')"'+(currentPage<=1?' disabled':'')+'>&#8249;</button>';
-  for(let i=1;i<=pages;i++){
-    html+='<button class="pg-btn'+(i===currentPage?' on':'')+'" onclick="goPage('+i+')">'+i+'</button>';
+  var html='<button class="pg-btn" onclick="goPage('+(currentPage-1)+')"'+(currentPage<=1?' disabled':'')+'>&#8249;</button>';
+  var shown=[];
+  function addPage(p){
+    if(shown.indexOf(p)===-1){
+      shown.push(p);
+      html+='<button class="pg-btn'+(p===currentPage?' on':'')+'" onclick="goPage('+p+')">'+p+'</button>';
+    }
   }
+  function addDots(){
+    if(shown[shown.length-1]!=='...'){
+      shown.push('...');
+      html+='<button class="pg-btn" disabled style="cursor:default">…</button>';
+    }
+  }
+  addPage(1);
+  if(pages<=7){
+    for(var i=2;i<pages;i++)addPage(i);
+  } else {
+    if(currentPage>4)addDots();
+    var start=Math.max(2,currentPage-1);
+    var end=Math.min(pages-1,currentPage+1);
+    for(var i=start;i<=end;i++)addPage(i);
+    if(currentPage<pages-3)addDots();
+  }
+  addPage(pages);
   html+='<button class="pg-btn" onclick="goPage('+(currentPage+1)+')"'+(currentPage>=pages?' disabled':'')+'>&#8250;</button>';
   wrap.innerHTML=html;
 }
