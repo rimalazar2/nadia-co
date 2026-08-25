@@ -366,17 +366,6 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
 .empty-emoji{font-size:4rem;margin-bottom:1rem;opacity:.3;display:block}
 .empty-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:rgba(255,255,255,.3)}
 
-/* PAGINATION */
-.pagination{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:3rem 0}
-.pg-btn{
-  width:38px;height:38px;border-radius:8px;
-  border:1px solid rgba(255,255,255,.08);background:transparent;
-  font-family:'Jost',sans-serif;font-size:.8rem;color:rgba(255,255,255,.35);
-  cursor:none;transition:all .25s;display:flex;align-items:center;justify-content:center;
-}
-.pg-btn.on{background:var(--or);color:var(--nr);border-color:var(--or)}
-.pg-btn:hover:not(.on){background:rgba(201,148,58,.1);border-color:rgba(201,148,58,.25);color:var(--or)}
-
 /* TOAST */
 .toast{
   position:fixed;bottom:2.5rem;right:2.5rem;z-index:999;
@@ -705,13 +694,6 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
     </div>
 
     <div id="products-grid" class="grid-3"></div>
-
-    <div class="pagination" id="pagination">
-      <button class="pg-btn">‹</button>
-      <button class="pg-btn on">1</button>
-      <button class="pg-btn">2</button>
-      <button class="pg-btn">›</button>
-    </div>
   </main>
 </div>
 
