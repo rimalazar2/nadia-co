@@ -90,15 +90,6 @@ nav.sc{background:rgba(26,10,13,.93);backdrop-filter:blur(20px);border-bottom:1p
   position:relative;z-index:10;text-align:center;
   max-width:700px;padding:0 2rem;
 }
-.shop-hero-pill{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:rgba(201,148,58,.1);border:1px solid rgba(201,148,58,.3);
-  backdrop-filter:blur(12px);padding:.4rem 1.2rem;border-radius:100px;
-  font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  margin-bottom:2rem;animation:fadeDown .7s .2s both;
-}
-.shop-hero-pill span{width:6px;height:6px;border-radius:50%;background:var(--or);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .shop-hero-h1{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(2.8rem,6vw,5rem);font-weight:300;color:#fff;line-height:1.1;
@@ -890,7 +881,7 @@ function renderProducts(){
   <div class="pcard reveal" style="animation:scaleIn .5s ease ${i*.06}s both;${isOut?'filter:grayscale(.6);opacity:.7':''}">
     <div class="pcard-img">
       <div class="pcard-bg" style="background:${p.bg}"></div>
-      ${p.image ? `<img class="pcard-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>` : `<div class="pcard-emoji">${(p.name||'').charAt(0).toUpperCase()}</div>`}
+      ${p.image ? `<img class="pcard-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling&&this.nextElementSibling.classList.contains('pcard-emoji')||this.insertAdjacentHTML('afterend','<div class=\'pcard-emoji\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'rgba(201,148,58,.5)\' stroke-width=\'1.2\' style=\'width:3.5rem;height:3.5rem\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'/><path d=\'m21 15-5-5L5 21\'/></svg></div>')"/>` : `<div class="pcard-emoji">${(p.name||'').charAt(0).toUpperCase()}</div>`}
       ${badgeTxt?`<div class="pcard-badge badge-${p.tag}">${badgeTxt}</div>`:''}
       ${isOut?`<div class="pcard-badge" style="background:rgba(0,0,0,.75);color:#fff;top:12px;right:12px;z-index:3;padding:.22rem .7rem;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Épuisé</div>`:''}
       ${!isOut?`<div class="pcard-wish ${likes.has(p.id)?'liked':''}" onclick="like(${p.id},this)">${likes.has(p.id)?'<span class="material-icons">favorite</span>':'<span class="material-icons">favorite_border</span>'}</div>`:''}
@@ -1268,6 +1259,8 @@ document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementByI
   animation: waSpinFull .9s linear infinite !important;
   filter: drop-shadow(0 10px 28px rgba(37,211,102,.8)) !important;
 }
+/* WhatsApp au-dessus du sidebar */
+@media(min-width:801px){#nadia-wa-float{bottom:5rem !important;left:1.8rem !important}}
 </style>
 
 </html>

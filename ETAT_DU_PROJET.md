@@ -175,6 +175,12 @@ nadia-co/
 9. **Traduction nav.blog** (25 août) — Clé `nav.blog` ajoutée aux traductions shared.js (manquait → affichait "NAV.BLOG" en brut).
 10. **Section « Notre Collection » mode** (25 août) — Remplacée par 3 cartes informatives (Chaussures, Pagnes & Bazin, Accessoires) avec liens vers la boutique. Chargement Firestore produit supprimé (inutile).
 
+## 5octies. Session du 25 août (suite) — Nettoyage CSS + placeholder + WhatsApp
+
+1. **Placeholder image produit** (25 août) — Quand l'image d'un produit échoue au chargement, un SVG placeholder (appareil photo doré) s'affiche au lieu d'un fond noir vide. Fichier : `nadia_co_boutique.html` (onerror sur `<img>`).
+2. **CSS orphelins nettoyés** (25 août) — Supprimés : `.hero-pill` + `.pill-dot` (index, blog, contact, mode), `.shop-hero-pill` + `@keyframes pulse` (boutique), `.hero-tag` (traiteur), `.scroll-hint` + `.scroll-line` + `.scroll-lbl` + `@keyframes scrollPulse` (apropos, mode, index), HTML commenté hero-pill (index). 7 fichiers, ~28 lignes supprimées.
+3. **WhatsApp ne chevauche plus le sidebar** (25 août) — Sur la page boutique (desktop), le bouton WhatsApp flottant est repoussé à `bottom:5rem` pour éviter la superposition avec la sidebar filtres. Fichier : `nadia_co_boutique.html` (media query).
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
