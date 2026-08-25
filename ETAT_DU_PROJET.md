@@ -168,6 +168,12 @@ nadia-co/
 2. **Avis Google — page accueil** (22 août) — Section témoignages hardcoded remplacée par une section « Avis Google » dynamique. Charge les avis depuis Firestore, affiche note moyenne + grille de 6 avis max avec badge Google. Fallback avec 3 avis par défaut si Firestore vide. CSS `.reviews-sec` + `.r-grid` + `.r-card` responsive (3 colonnes → 2 → 1).
 3. **Moteur de recherche interne** (22 août) — Icône de recherche ajoutée dans la navbar (via `shared.js`, accessible depuis toutes les pages). Overlay plein écran avec champ de recherche. Recherche en temps réel dans : pages statiques (7), produits Firestore, articles blog Firestore. Raccourci clavier `Ctrl+K` / `Échap` pour ouvrir/fermer. Aucune dépendance externe.
 4. **JS validé** — `shared.js`, `index.html`, `admin.html` tous vérifiés (pas d'erreur de syntaxe).
+5. **Logo WhatsApp officiel** (25 août) — SVG custom remplacé par le vrai logo WhatsApp (cercle vert + téléphone blanc). Lien wa.me/22893286083.
+6. **WhatsApp à gauche** (25 août) — Bouton flottant déplacé de `right:1.8rem` vers `left:1.8rem` dans shared.js.
+7. **Pagination fonctionnelle boutique** (25 août) — 8 produits par page, boutons `< 1 2 ... N >`, scroll auto au clic, reset page sur filtre/recherche/tri. Pagination intelligente : max 7 boutons visibles + points de suspension.
+8. **Icône recherche corrigée** (25 août) — Position fixée : insérée avant le dernier enfant du `<nav>` (à côté du panier) au lieu de `nav.firstChild` qui la mettait au début sur certaines pages.
+9. **Traduction nav.blog** (25 août) — Clé `nav.blog` ajoutée aux traductions shared.js (manquait → affichait "NAV.BLOG" en brut).
+10. **Section « Notre Collection » mode** (25 août) — Remplacée par 3 cartes informatives (Chaussures, Pagnes & Bazin, Accessoires) avec liens vers la boutique. Chargement Firestore produit supprimé (inutile).
 
 ## 6. ⏳ Points en attente / prochaines étapes
 
@@ -182,6 +188,10 @@ nadia-co/
 | 7 | **Blog fonctionnel** — ✅ **TERMINÉ le 10 août** | Onglet **Blog** ajouté à l'admin (créer/modifier/supprimer, vedette) → articles Firestore `blog_posts` affichés sur la page Blog |
 | 8 | **SEO : hreflang alternates** — ✅ **TERMINÉ le 10 août** | FR/EN/`x-default` ajoutées aux 7 pages internes |
 | 9 | **Activer Firebase Storage** — ⏳ en attente (sans carte) | Nécessite forfait Blaze + carte bancaire. En attendant : **workaround champ « lien d'image »** dans l'admin (commit `f33098f`) — photos via URL gratuite, aucune carte requise |
+| 10 | **Avis Google** — ✅ **TERMINÉ le 25 août** | Onglet « Avis » dans l'admin (CRUD) + section « Avis Google » dynamique sur l'accueil (Firestore, fallback 3 avis par défaut) |
+| 11 | **Moteur de recherche interne** — ✅ **TERMINÉ le 25 août** | Icône 🔍 dans la navbar (Ctrl+K), overlay plein écran, recherche pages/produits/blog en temps réel |
+| 12 | **Pagination fonctionnelle boutique** — ✅ **TERMINÉ le 25 août** | 8 produits/page, boutons intelligents (max 7 + ellipsis), scroll auto, reset sur filtre |
+| 13 | **Cahier des charges : score 70% → 85%** — ✅ | Les 2 fonctionnalités manquantes (avis Google + recherche) ont été ajoutées le 25 août |
 
 ## 7. Commandes utiles
 
