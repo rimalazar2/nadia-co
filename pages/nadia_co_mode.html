@@ -326,13 +326,26 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
 <section class="col-sec" id="collection">
   <div class="col-inner">
     <div class="reveal"><div class="s-lbl" style="color:var(--or)">Notre collection</div><div class="s-ttl" style="color:var(--bx)">Pièces de <em>caractère</em></div><p class="s-sub" style="color:var(--mt)">Sélectionnées pour leur authenticité, qualité et élégance intemporelle.</p></div>
-    <div class="col-tabs">
-      <button class="ctab on" onclick="ft('all',this)">Tout voir</button>
-      <button class="ctab" onclick="ft('chaussures',this)">Chaussures</button>
-      <button class="ctab" onclick="ft('pagnes',this)">Pagnes & Bazin</button>
-      <button class="ctab" onclick="ft('accessoires',this)">Accessoires</button>
+    <div class="col-grid" style="grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem">
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0A0D1A,#1A2840);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">checkroom</span></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Chaussures</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Savates, escarpins, balerines et sandales artisanales</div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+      </a>
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0D1A0A,#1A3D10);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">palette</span></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Pagnes & Bazin</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Tissus premium wax, bogolan et Bazin ricrac</div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+      </a>
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#1A150A,#3D2D0A);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">diamond</span></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Accessoires</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Bijoux, foulards, sacs et pièces uniques</div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+      </a>
     </div>
-    <div class="col-grid" id="col-grid"></div>
   </div>
 </section>
 
@@ -472,50 +485,13 @@ document.getElementById('hamburger')?.addEventListener('click',function(){this.c
 document.querySelectorAll('.mobile-menu a')?.forEach(function(a){a.addEventListener('click',function(){document.getElementById('hamburger')?.classList.remove('open');document.getElementById('mobile-menu')?.classList.remove('open');});});
 window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('sc',window.scrollY>60));
 // Produits chargés depuis Firestore
-let PRODUCTS = {};
-let PLIST = [];
-const likes=new Set();
-var _newLabel=currentLang==='en'?'New':'Nouveau';var _hotLabel=currentLang==='en'?'Popular':'Populaire';var _viewBtn=currentLang==='en'?'View product':'Voir le produit';
-
-function renderColl(cat){
-  const list=cat==='all'?PLIST:PLIST.filter(p=>p.cat===cat);
-  document.getElementById('col-grid').innerHTML=list.map((p,i)=>`<div class="cc reveal" style="animation:scaleIn .5s ease ${i*.07}s both"><div class="cc-img"><div class="cc-bg" style="background:${p.bg}"></div>${p.image?`<img class="cc-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>`:`<div class="cc-em">${(p.name||'').charAt(0).toUpperCase()}</div>`}${p.tag?`<div class="cc-bdg b${p.tag==='new'?'n':'h'}">${p.tag==='new'?_newLabel:_hotLabel}</div>`:''}<div class="cc-wish ${likes.has(p.id)?'liked':''}" onclick="like(${p.id},this)">${likes.has(p.id)?'<span class="material-icons">favorite</span>':'<span class="material-icons">favorite_border</span>'}</div></div><div class="cc-body"><div class="cc-cat">${p.cl}</div><div class="cc-name">${p.name}</div><div class="cc-desc">${p.desc}</div><div class="cc-footer"><div class="cc-price">${p.price.toLocaleString()} FCFA</div><button class="cc-btn" onclick="openQV(${p.id})">${_viewBtn}</button></div></div></div>`).join('');document.querySelectorAll('.reveal').forEach(el=>ro.observe(el))}
-
-var currentCat='all';
-function ft(cat,btn){currentCat=cat;document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderColl(cat)}
-function like(id,btn){if(likes.has(id)){likes.delete(id);btn.innerHTML='<span class="material-icons">favorite_border</span>';btn.classList.remove('liked')}else{likes.add(id);btn.innerHTML='<span class="material-icons">favorite</span>';btn.classList.add('liked');showToast('Ajouté aux favoris')}}
-let currentQV=null;
-function openQV(id){const p=PRODUCTS[id];if(!p)return;currentQV=p;document.getElementById('qv-head').style.background=p.bg;document.getElementById('qv-head').innerHTML=(p.image?`<img class="qv-photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"/>`:`<div style="font-size:6rem;filter:drop-shadow(0 20px 48px rgba(201,148,58,.4))">${(p.name||'').charAt(0).toUpperCase()}</div>`)+`<button class="qv-close" onclick="closeQV()">✕</button>`;document.getElementById('qv-cat').textContent=p.cl;document.getElementById('qv-name').textContent=p.name;document.getElementById('qv-desc').textContent=p.desc;document.getElementById('qv-price').textContent=p.price.toLocaleString()+' FCFA';document.getElementById('qv-add').onclick=()=>{cartAdd({...p,id:p.id,status:'active'});closeQV()};document.getElementById('qv-ov').classList.add('open')}
-function closeQV(){document.getElementById('qv-ov').classList.remove('open')}
+// La section collection affiche des liens vers la boutique (pas de chargement produits)
 let _tt;
 function showToast(msg,icon='check'){clearTimeout(_tt);document.getElementById('t-msg').textContent=msg;document.getElementById('t-ic').innerHTML=icon?'<span class="material-icons">'+icon+'</span>':'';const t=document.getElementById('toast');t.classList.add('show');_tt=setTimeout(()=>t.classList.remove('show'),3500)}
 const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
 
-// Chargement asynchrone depuis Firestore puis rendu
-(async function initMode(){
-  if (window.initFirebaseProducts) await window.initFirebaseProducts();
-  const prods = getCachedProducts();
-  // Filtrer uniquement les produits mode (cat: mode, bazin, access) avec les IDs 5-12
-  const modeProds = prods.filter(p => ['mode','bazin','access'].includes(p.cat));
-  // Convertir en objet indexé par ID pour openQV()
-  PRODUCTS = {};
-  modeProds.forEach(p => { PRODUCTS[p.id] = p; });
-  PLIST = modeProds;
-  renderColl('all');
-})();
-window.refreshLang=function(){
-  _newLabel=currentLang==='en'?'New':'Nouveau';
-  _hotLabel=currentLang==='en'?'Popular':'Populaire';
-  _viewBtn=currentLang==='en'?'View product':'Voir le produit';
-  // Recharger les produits depuis le cache Firestore
-  const prods = getCachedProducts();
-  const modeProds = prods.filter(p => ['mode','bazin','access'].includes(p.cat));
-  PRODUCTS = {};
-  modeProds.forEach(p => { PRODUCTS[p.id] = p; });
-  PLIST = modeProds;
-  renderColl(currentCat);
-};
+// La section collection est maintenant statique (liens vers la boutique)
 </script>
 </body>
 </html>

@@ -1479,8 +1479,13 @@ document.addEventListener('DOMContentLoaded', () => {
   searchBtn.setAttribute('aria-label', 'Rechercher');
   searchBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:middle"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
   searchBtn.style.cssText = 'background:none;border:1px solid rgba(201,148,58,.3);color:rgba(255,255,255,.7);padding:.4rem .7rem;border-radius:8px;cursor:pointer;font-size:.85rem;transition:all .3s;margin-left:.5rem';
-  var navR = nav.querySelector('.nav-r') || nav;
-  navR.insertBefore(searchBtn, navR.firstChild);
+  var navR = nav.querySelector('.nav-r');
+  if (navR) {
+    navR.insertBefore(searchBtn, navR.firstChild);
+  } else {
+    var lastChild = nav.lastElementChild;
+    nav.insertBefore(searchBtn, lastChild);
+  }
 
   // Overlay
   var overlay = document.createElement('div');
