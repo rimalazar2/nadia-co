@@ -181,6 +181,13 @@ nadia-co/
 2. **CSS orphelins nettoyés** (25 août) — Supprimés : `.hero-pill` + `.pill-dot` (index, blog, contact, mode), `.shop-hero-pill` + `@keyframes pulse` (boutique), `.hero-tag` (traiteur), `.scroll-hint` + `.scroll-line` + `.scroll-lbl` + `@keyframes scrollPulse` (apropos, mode, index), HTML commenté hero-pill (index). 7 fichiers, ~28 lignes supprimées.
 3. **WhatsApp ne chevauche plus le sidebar** (25 août) — Sur la page boutique (desktop), le bouton WhatsApp flottant est repoussé à `bottom:5rem` pour éviter la superposition avec la sidebar filtres. Fichier : `nadia_co_boutique.html` (media query).
 
+## 5nonies. Session du 25 août (suite 2) — Responsive mobile corrigé
+
+1. **Footer boutique** (25 août) — Tous les styles inline remplacés par des classes CSS (`.fg`, `.fb`, `.f-title`, `.social`, `.f-bottom`). Grid `2fr 1fr 1fr` → `1fr` sur mobile (800px). Footer centré et empilé sur mobile.
+2. **Newsletters inline** (25 août) — Blog, traiteur, produit : styles inline `nl-email`/`nl-btn` remplacés par classes CSS (`.nl-input`, `.nl-btn`). Responsive ajouté : bouton et input pleine largeur sur mobile (500px).
+3. **Hero mode padding** (25 août) — `@media(max-width:800px)` : `.hero-wrap{padding:0 1.5rem;padding-top:90px}` ajouté pour réduire le padding horizontal sur mobile.
+4. **5 fichiers modifiés** — boutique, blog, traiteur, produit, mode. +71/-34 lignes. JS validé sur toutes les pages.
+
 ## 6. ⏳ Points en attente / prochaines étapes
 
 | # | Tâche | Détail |
