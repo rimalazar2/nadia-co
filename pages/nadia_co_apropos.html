@@ -79,7 +79,7 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 
 /* ═══ PORTRAIT SECTION ═══ */
 .portrait-sec{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;overflow:hidden}
-.portrait-left{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1A0008,var(--bx),#2D0A00);overflow:hidden}
+.portrait-left{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1A0008,var(--bx),#2D0A00);overflow:hidden}.portrait-left img.pr-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.2}
 .portrait-left::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9943A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
 /* Anneaux orbitaux */
 .pr-ring1{position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(201,148,58,.15);top:50%;left:50%;transform:translate(-50%,-50%)}
@@ -122,7 +122,7 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .serv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bx),var(--or));transform:scaleX(0);transform-origin:left;transition:transform .45s}
 .serv-card:hover::after{transform:scaleX(1)}
 .serv-card:hover{transform:translateY(-8px)}
-.sc-food{background:linear-gradient(135deg,rgba(107,15,26,.4),rgba(107,15,26,.15));border:1px solid rgba(201,148,58,.2)}
+.sc-food{background:linear-gradient(135deg,rgba(107,15,26,.4),rgba(107,15,26,.15));border:1px solid rgba(201,148,58,.2)}.serv-card img.sc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.15;transition:transform .6s cubic-bezier(.23,1,.32,1)}.serv-card:hover img.sc-photo{transform:scale(1.05)}
 .sc-food:hover{box-shadow:0 24px 48px rgba(107,15,26,.3);border-color:rgba(201,148,58,.4)}
 .sc-mode{background:linear-gradient(135deg,rgba(10,60,20,.4),rgba(10,60,20,.15));border:1px solid rgba(37,211,102,.15)}
 .sc-mode:hover{box-shadow:0 24px 48px rgba(10,60,20,.3);border-color:rgba(37,211,102,.3)}
@@ -132,8 +132,8 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .serv-card:hover .sc-icon{transform:scale(1.15) rotate(-5deg)}
 .sc-ttl{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.6rem}
 .sc-ttl em{font-style:italic;color:var(--orl)}
-.sc-desc{font-size:.8rem;color:rgba(255,255,255,.45);font-weight:300;line-height:1.8;margin-bottom:1.4rem}
-.sc-link{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--or);text-transform:uppercase;transition:opacity .3s;display:inline-block}
+.sc-desc{font-size:.8rem;color:rgba(255,255,255,.45);font-weight:300;line-height:1.8;margin-bottom:1.4rem;position:relative;z-index:1}
+.sc-link{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--or);text-transform:uppercase;transition:opacity .3s;display:inline-block;position:relative;z-index:1}
 .sc-link:hover{opacity:.7}
 
 /* ═══ TIMELINE INTERACTIVE ═══ */
@@ -315,6 +315,7 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
 <!-- ═══ PORTRAIT ═══ -->
 <section class="portrait-sec">
   <div class="portrait-left reveal-left">
+    <img class="pr-photo" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Nadia & co" loading="lazy">
     <div class="pr-ring1"></div>
     <div class="pr-ring2"></div>
     <div class="pr-ring3"></div>
@@ -376,21 +377,23 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
       <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:300;color:#fff;line-height:1.2" data-i18n="about.servicet">Tout ce que nous <em style="font-style:italic;color:var(--orl)" data-i18n="about.servicet2">faisons pour vous</em></div>
     </div>
     <div class="serv-grid">
-      <div class="serv-card sc-food reveal d1">
-        <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
-        <div class="sc-ttl" data-i18n="about.serv1t">Traiteur <em data-i18n="about.serv1t2">d'exception</em></div>
+      <div class="serv-card sc-food reveal d1" style="position:relative">
+        <img class="sc-photo" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Traiteur" loading="lazy">
+        <span class="sc-icon" style="position:relative;z-index:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
+        <div class="sc-ttl" style="position:relative;z-index:1" data-i18n="about.serv1t">Traiteur <em data-i18n="about.serv1t2">d'exception</em></div>
         <p class="sc-desc" data-i18n="about.serv1d">Amuse-bouches, canapés, verrines — préparés le jour J avec des ingrédients frais. Parfait pour mariages, baptêmes, événements professionnels et réceptions privées.</p>
         <span class="sc-link" onclick="window.location='nadia_co_traiteur.html'" data-i18n="about.serv1l">Voir nos menus</span>
       </div>
-      <div class="serv-card sc-mode reveal d2">
-        <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
-        <div class="sc-ttl" data-i18n="about.serv2t">Mode <em data-i18n="about.serv2t2">authentique</em></div>
+      <div class="serv-card sc-mode reveal d2" style="position:relative">
+        <img class="sc-photo" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Mode" loading="lazy">
+        <span class="sc-icon" style="position:relative;z-index:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.5rem;height:2.5rem;color:var(--or)"><path d="M7.5 21l2.25-6.75h4.5L16.5 21M10.5 9.75l-6 10.5M13.5 9.75l6 10.5M12 3a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
+        <div class="sc-ttl" style="position:relative;z-index:1" data-i18n="about.serv2t">Mode <em data-i18n="about.serv2t2">authentique</em></div>
         <p class="sc-desc" data-i18n="about.serv2d">Chaussures artisanales, pagnes Bazin, foulards bogolan et accessoires de prestige. Chaque pièce célèbre l'élégance africaine contemporaine.</p>
         <span class="sc-link" onclick="window.location='nadia_co_mode.html'" data-i18n="about.serv2l">Explorer la mode</span>
       </div>
-      <div class="serv-card sc-livr reveal d3">
-
-        <div class="sc-ttl" data-i18n="about.serv3t">Livraison <em data-i18n="about.serv3t2">rapide</em></div>
+      <div class="serv-card sc-livr reveal d3" style="position:relative">
+        <img class="sc-photo" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Livraison" loading="lazy">
+        <div class="sc-ttl" style="position:relative;z-index:1" data-i18n="about.serv3t">Livraison <em data-i18n="about.serv3t2">rapide</em></div>
         <p class="sc-desc" data-i18n="about.serv3d">Commandez aujourd'hui, recevez sous 48h à Lomé. Nadia gère personnellement chaque livraison pour garantir la perfection jusqu'à votre porte.</p>
         <span class="sc-link" onclick="window.location='nadia_co_boutique.html'" data-i18n="about.serv3l">Commander</span>
       </div>
