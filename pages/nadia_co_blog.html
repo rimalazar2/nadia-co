@@ -388,8 +388,16 @@ function getFilteredPosts() {
   return allPosts.filter(p => p.cat === currentCat);
 }
 
+const DEFAULT_PHOTOS = {
+  actualite: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80',
+  mode: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80',
+  traiteur: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',
+  conseil: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'
+};
+function getPhoto(p) { return p.photo || DEFAULT_PHOTOS[p.cat] || DEFAULT_PHOTOS.actualite; }
+
 function renderPosts() {
-  const filtered = getFilteredPosts();
+  const filtered = getFilteredPosts().map(p => ({...p, photo: getPhoto(p)}));
   document.getElementById('post-count').textContent = filtered.length;
 
   // Featured post
