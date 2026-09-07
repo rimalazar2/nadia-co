@@ -81,6 +81,8 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .lc1{width:265px;height:370px;right:10px;top:20px;background:linear-gradient(160deg,#1A0A0D,#3D2008);z-index:3}
 .lc2{width:225px;height:315px;right:190px;top:75px;background:linear-gradient(160deg,#0A0D1A,#1A2840);z-index:2;transform:rotate(-4deg)}
 .lc3{width:205px;height:285px;right:320px;top:145px;background:linear-gradient(160deg,#0A1A0D,#1A3D10);z-index:1;transform:rotate(-8deg)}
+.lc img.lc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.lc:hover img.lc-photo{transform:scale(1.06)}
 .lstack:hover .lc1{transform:translateX(20px) rotate(3deg)}
 .lstack:hover .lc2{transform:rotate(0deg) translateY(-10px)}
 .lstack:hover .lc3{transform:rotate(-3deg) translateX(-15px)}
@@ -114,6 +116,8 @@ nav.sc{background:rgba(26,10,13,.95);backdrop-filter:blur(20px);border-bottom:1p
 .li6{grid-column:1/4;grid-row:3/4;background:linear-gradient(160deg,#0A1A0D,#1A3D10)}
 .li7{grid-column:4/8;grid-row:3/4;background:linear-gradient(160deg,#1A0A0D,#4D1508)}
 .li8{grid-column:8/13;grid-row:3/4;background:linear-gradient(160deg,#0A0D1A,#1A2840)}
+.lb-item img.lb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.lb-item:hover img.lb-photo{transform:scale(1.06)}
 .lb-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 55%);transition:background .4s}
 .lb-item:hover .lb-ov{background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 70%)}
 .lb-em{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:3.5rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5));transition:transform .5s}
@@ -245,8 +249,8 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
 .mobile-menu .nav-cta-m:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,148,58,.5)}
 /* RESPONSIVE */
 @media(max-width:1100px){.hero-wrap{grid-template-columns:1fr;padding:0 2.5rem;padding-top:100px}.hero-right{display:none}.guide-grid{grid-template-columns:1fr}.guide-vis{display:none}.fg{grid-template-columns:1fr 1fr}}
-@media(max-width:800px){nav{padding:1rem 1.5rem}.hamburger{display:flex}.nl{display:none}.hero-wrap{padding:0 1.5rem;padding-top:90px}.sec,.col-sec,.guide-sec,.cta-sec{padding:4rem 1.5rem}.lb-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.li1,.li2,.li3,.li4,.li5,.li6,.li7,.li8{grid-column:span 1;grid-row:span 1;height:180px}}
-@media(max-width:500px){.fg{grid-template-columns:1fr}.col-grid{grid-template-columns:1fr}}
+@media(max-width:800px){nav{padding:1rem 1.5rem}.hamburger{display:flex}.nl{display:none}.hero-wrap{padding:0 1.5rem;padding-top:90px}.sec,.col-sec,.guide-sec,.cta-sec{padding:4rem 1.5rem}.lb-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.li1,.li2,.li3,.li4,.li5,.li6,.li7,.li8{grid-column:span 1;grid-row:span 1;height:180px}footer{padding:4rem 1.5rem 2rem}}
+@media(max-width:500px){.fg{grid-template-columns:1fr}.col-grid{grid-template-columns:1fr}footer{padding:3rem 1.5rem 2rem}.fg{gap:2rem}}
 </style>
 </head>
 <body>
@@ -289,9 +293,9 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
     </div>
     <div class="hero-right">
       <div class="lstack">
-        <div class="lc lc3"><div class="lc-emoji" style="font-size:3.5rem;animation-delay:1s"></div><div class="lc-label"><div class="lc-top">Pagnes</div><div class="lc-name">Bazin Riche</div></div></div>
-        <div class="lc lc2"><div class="lc-emoji" style="font-size:3.5rem;animation-delay:.6s"></div><div class="lc-label"><div class="lc-top">Foulards</div><div class="lc-name">Bogolan Premium</div></div></div>
-        <div class="lc lc1"><div class="lc-price">35 000 FCFA</div><div class="lc-label"><div class="lc-top">Chaussures</div><div class="lc-name">Escarpins Élégance</div></div></div>
+        <div class="lc lc3"><img class="lc-photo" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Pagnes Bazin" loading="lazy"><div class="lc-label"><div class="lc-top">Pagnes</div><div class="lc-name">Bazin Riche</div></div></div>
+        <div class="lc lc2"><img class="lc-photo" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80" alt="Foulards Bogolan" loading="lazy"><div class="lc-label"><div class="lc-top">Foulards</div><div class="lc-name">Bogolan Premium</div></div></div>
+        <div class="lc lc1"><img class="lc-photo" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Escarpins Élégance" loading="lazy"><div class="lc-price">35 000 FCFA</div><div class="lc-label"><div class="lc-top">Chaussures</div><div class="lc-name">Escarpins Élégance</div></div></div>
       </div>
     </div>
   </div>
@@ -308,14 +312,14 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
   <div class="s-inner">
     <div class="reveal"><div class="s-lbl">Lookbook 2026</div><div class="s-ttl">Nos créations <em>en scène</em></div><p class="s-sub">Chaque pièce mérite d'être mise en lumière. Explorez notre univers visuel.</p></div>
     <div class="lb-grid reveal">
-      <div class="lb-item li1"><div class="lb-ov"></div><div class="lb-in"><div class="lb-tag">Chaussures</div><div class="lb-name">Escarpins Élégance</div><div class="lb-price">35 000 FCFA</div></div><button class="lb-btn" onclick="openQV(5)">Voir</button></div>
-      <div class="lb-item li2"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Pagne</div><div class="lb-name">Bazin Riche</div><div class="lb-price">18 000 FCFA</div></div><button class="lb-btn" onclick="openQV(8)">Voir</button></div>
-      <div class="lb-item li3"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Bijoux</div><div class="lb-name">Perles Royales</div><div class="lb-price">14 000 FCFA</div></div><button class="lb-btn" onclick="openQV(11)">Voir</button></div>
-      <div class="lb-item li4"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Sandales</div><div class="lb-name">Artisanales</div><div class="lb-price">22 000 FCFA</div></div><button class="lb-btn" onclick="openQV(6)">Voir</button></div>
-      <div class="lb-item li5"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Foulard</div><div class="lb-name">Bogolan</div><div class="lb-price">9 500 FCFA</div></div><button class="lb-btn" onclick="openQV(9)">Voir</button></div>
-      <div class="lb-item li6"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Pagne</div><div class="lb-name">Wax 6 Yards</div><div class="lb-price">25 000 FCFA</div></div><button class="lb-btn" onclick="openQV(10)">Voir</button></div>
-      <div class="lb-item li7"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Sac</div><div class="lb-name">Cuir Prestige</div><div class="lb-price">32 000 FCFA</div></div><button class="lb-btn" onclick="openQV(12)">Voir</button></div>
-      <div class="lb-item li8"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Mocassins</div><div class="lb-name">Prestige</div><div class="lb-price">28 000 FCFA</div></div><button class="lb-btn" onclick="openQV(7)">Voir</button></div>
+      <div class="lb-item li1"><img class="lb-photo" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80" alt="Escarpins Élégance" loading="lazy"><div class="lb-ov"></div><div class="lb-in"><div class="lb-tag">Chaussures</div><div class="lb-name">Escarpins Élégance</div><div class="lb-price">35 000 FCFA</div></div><button class="lb-btn" onclick="openQV(5)">Voir</button></div>
+      <div class="lb-item li2"><img class="lb-photo" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80" alt="Bazin Riche" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Pagne</div><div class="lb-name">Bazin Riche</div><div class="lb-price">18 000 FCFA</div></div><button class="lb-btn" onclick="openQV(8)">Voir</button></div>
+      <div class="lb-item li3"><img class="lb-photo" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80" alt="Perles Royales" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Bijoux</div><div class="lb-name">Perles Royales</div><div class="lb-price">14 000 FCFA</div></div><button class="lb-btn" onclick="openQV(11)">Voir</button></div>
+      <div class="lb-item li4"><img class="lb-photo" src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80" alt="Sandales Artisanales" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Sandales</div><div class="lb-name">Artisanales</div><div class="lb-price">22 000 FCFA</div></div><button class="lb-btn" onclick="openQV(6)">Voir</button></div>
+      <div class="lb-item li5"><img class="lb-photo" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&q=80" alt="Foulard Bogolan" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Foulard</div><div class="lb-name">Bogolan</div><div class="lb-price">9 500 FCFA</div></div><button class="lb-btn" onclick="openQV(9)">Voir</button></div>
+      <div class="lb-item li6"><img class="lb-photo" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Wax 6 Yards" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Pagne</div><div class="lb-name">Wax 6 Yards</div><div class="lb-price">25 000 FCFA</div></div><button class="lb-btn" onclick="openQV(10)">Voir</button></div>
+      <div class="lb-item li7"><img class="lb-photo" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80" alt="Sac Cuir Prestige" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Sac</div><div class="lb-name">Cuir Prestige</div><div class="lb-price">32 000 FCFA</div></div><button class="lb-btn" onclick="openQV(12)">Voir</button></div>
+      <div class="lb-item li8"><img class="lb-photo" src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&q=80" alt="Mocassins Prestige" loading="lazy"><div class="lb-ov"></div><div class="lb-em"></div><div class="lb-in"><div class="lb-tag">Mocassins</div><div class="lb-name">Prestige</div><div class="lb-price">28 000 FCFA</div></div><button class="lb-btn" onclick="openQV(7)">Voir</button></div>
     </div>
   </div>
 </section>
@@ -324,23 +328,26 @@ footer{background:#0D0508;padding:5rem 4rem 2.5rem}
   <div class="col-inner">
     <div class="reveal"><div class="s-lbl" style="color:var(--or)">Notre collection</div><div class="s-ttl" style="color:var(--bx)">Pièces de <em>caractère</em></div><p class="s-sub" style="color:var(--mt)">Sélectionnées pour leur authenticité, qualité et élégance intemporelle.</p></div>
     <div class="col-grid" style="grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem">
-      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0A0D1A,#1A2840);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">checkroom</span></div>
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0A0D1A,#1A2840);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1);position:relative" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Chaussures" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.25" loading="lazy">
+        <div style="position:relative;z-index:1"><div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">checkroom</span></div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Chaussures</div>
         <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Savates, escarpins, balerines et sandales artisanales</div>
-        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div></div>
       </a>
-      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0D1A0A,#1A3D10);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">palette</span></div>
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#0D1A0A,#1A3D10);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1);position:relative" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Pagnes Bazin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.25" loading="lazy">
+        <div style="position:relative;z-index:1"><div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">palette</span></div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Pagnes & Bazin</div>
         <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Tissus premium wax, bogolan et Bazin ricrac</div>
-        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div></div>
       </a>
-      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#1A150A,#3D2D0A);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1)" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-        <div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">diamond</span></div>
+      <a href="nadia_co_boutique.html" class="reveal" style="display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(160deg,#1A150A,#3D2D0A);padding:3rem 2rem;text-align:center;transition:transform .4s,box-shadow .4s;border:1px solid rgba(201,148,58,.1);position:relative" onmouseenter="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.3)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Accessoires" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.25" loading="lazy">
+        <div style="position:relative;z-index:1"><div style="font-size:3rem;margin-bottom:1rem"><span class="material-icons" style="font-size:3rem;color:rgba(201,148,58,.7)">diamond</span></div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:.5rem">Accessoires</div>
         <div style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem">Bijoux, foulards, sacs et pièces uniques</div>
-        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)">Voir la collection <span>→</span></div></div>
       </a>
     </div>
   </div>
